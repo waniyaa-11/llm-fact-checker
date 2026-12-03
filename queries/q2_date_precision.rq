@@ -1,0 +1,10 @@
+# Q2. Birth dates with their precision (9 = year, 10 = month, 11 = day).
+# Albert Einstein (Q937) and Marie Curie (Q7186). Run at https://query.wikidata.org
+# Rule R8 compares dates at the coarser precision, so "1879" matches 1879-03-14.
+SELECT ?person ?personLabel ?date ?precision WHERE {
+  VALUES ?person { wd:Q937 wd:Q7186 }
+  ?person p:P569/psv:P569 ?node .
+  ?node wikibase:timeValue ?date ;
+        wikibase:timePrecision ?precision .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}

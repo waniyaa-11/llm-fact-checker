@@ -1,0 +1,11 @@
+# Q4. Capitals of France (Q142), Australia (Q408) and Germany (Q183), with the
+# country each capital lies in. Rules R1/R2 compare the capital; rule R6 checks
+# that a claimed capital lies inside the claimed country ("Berlin is the capital
+# of France" fails because Berlin's country is Germany).
+# Run at https://query.wikidata.org
+SELECT ?countryLabel ?capitalLabel ?capitalCountryLabel WHERE {
+  VALUES ?country { wd:Q142 wd:Q408 wd:Q183 }
+  ?country wdt:P36 ?capital .
+  ?capital wdt:P17 ?capitalCountry .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}

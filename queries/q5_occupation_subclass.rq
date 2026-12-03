@@ -1,0 +1,11 @@
+# Q5. Albert Einstein's occupations, and whether each one is a kind of
+# researcher (Q1650915) through "subclass of" (P279), any number of steps.
+# Wikidata never says "Einstein was a researcher", but rule R3 supports that
+# claim because his occupation "professor" is a subclass of researcher.
+# Run at https://query.wikidata.org
+SELECT ?occupationLabel ?isResearcher WHERE {
+  wd:Q937 wdt:P106 ?occupation .
+  BIND(EXISTS { ?occupation wdt:P279* wd:Q1650915 } AS ?isResearcher)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+ORDER BY DESC(?isResearcher)

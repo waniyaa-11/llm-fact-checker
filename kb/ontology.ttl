@@ -1,0 +1,161 @@
+@prefix fc:   <http://example.org/factchecker#> .
+@prefix wd:   <http://www.wikidata.org/entity/> .
+@prefix wdt:  <http://www.wikidata.org/prop/direct/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =====================================================================
+#  LLM Hallucination Fact-Checker ontology (people and places)
+#
+#  Every relation the system can check is declared here and mapped to
+#  Wikidata. The code in factchecker/kb.py READS these axioms to decide
+#  how a claim is checked, so the ontology drives the reasoning:
+#
+#    fc:closedWorld true            -> rule R2 (a different value contradicts)
+#    owl:propertyChainAxiom         -> rule R3 (match through a transitive property)
+#    rdfs:subPropertyOf [owl:inverseOf fc:locatedIn] -> rule R6 (capital must lie in its country)
+#
+#  To add a relation: declare it here, give it a domain, range and Wikidata
+#  mapping, then add a sentence pattern for it in factchecker/extractor.py.
+# =====================================================================
+
+<http://example.org/factchecker> a owl:Ontology ;
+    rdfs:label "LLM Hallucination Fact-Checker ontology" ;
+    rdfs:comment "People-and-places domain, mapped to Wikidata (https://www.wikidata.org)." .
+
+# ---------------------------------------------------------------------
+#  Annotation used by the rules
+# ---------------------------------------------------------------------
+
+fc:closedWorld a owl:AnnotationProperty ;
+    rdfs:comment """true  = Wikidata is assumed complete for this property, so a claimed value that
+                differs from every stored value is CONTRADICTED (rule R2).
+       false = open world: a different value only makes the claim UNVERIFIABLE (rule R7),
+                because the person may have more values than Wikidata lists.""" .
+
+# ---------------------------------------------------------------------
+#  Classes
+# ---------------------------------------------------------------------
+
+fc:Person     a owl:Class ; rdfs:label "person" ;     rdfs:seeAlso wd:Q5 .
+fc:Place      a owl:Class ; rdfs:label "place" .
+fc:Country    a owl:Class ; rdfs:label "country" ;    rdfs:subClassOf fc:Place .
+fc:City       a owl:Class ; rdfs:label "city" ;       rdfs:subClassOf fc:Place .
+fc:Occupation a owl:Class ; rdfs:label "occupation" ; rdfs:seeAlso wd:Q12737077 .
+
+fc:Person owl:disjointWith fc:Place .
+
+# ---------------------------------------------------------------------
+#  Helper (transitive) properties used inside property chains
+# ---------------------------------------------------------------------
+
+fc:locatedIn a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "located in" ;
+    rdfs:domain fc:Place ;
+    rdfs:range fc:Place ;
+    fc:closedWorld true .
+
+# Wikidata's "located in the administrative territorial entity" and "country"
+# both imply our general, transitive fc:locatedIn.
+wdt:P131 rdfs:subPropertyOf fc:locatedIn .
+wdt:P17  rdfs:subPropertyOf fc:locatedIn .
+
+fc:broaderClass a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "subclass of" .
+
+wdt:P279 rdfs:subPropertyOf fc:broaderClass .
+
+# ---------------------------------------------------------------------
+#  Relations about people
+# ---------------------------------------------------------------------
+
+fc:birthDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "date of birth" ;
+    rdfs:domain fc:Person ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty wdt:P569 ;
+    fc:closedWorld true .
+
+fc:deathDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "date of death" ;
+    rdfs:domain fc:Person ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty wdt:P570 ;
+    fc:closedWorld true .
+
+# born in Ulm + Ulm located in Germany  =>  born in Germany   (rule R3)
+fc:birthPlace a owl:ObjectProperty ;
+    rdfs:label "place of birth" ;
+    rdfs:domain fc:Person ;
+    rdfs:range fc:Place ;
+    owl:equivalentProperty wdt:P19 ;
+    owl:propertyChainAxiom ( fc:birthPlace fc:locatedIn ) ;
+    fc:closedWorld true .
+
+fc:deathPlace a owl:ObjectProperty ;
+    rdfs:label "place of death" ;
+    rdfs:domain fc:Person ;
+    rdfs:range fc:Place ;
+    owl:equivalentProperty wdt:P20 ;
+    owl:propertyChainAxiom ( fc:deathPlace fc:locatedIn ) ;
+    fc:closedWorld true .
+
+fc:citizenship a owl:ObjectProperty ;
+    rdfs:label "country of citizenship" ;
+    rdfs:domain fc:Person ;
+    rdfs:range fc:Country ;
+    owl:equivalentProperty wdt:P27 ;
+    fc:closedWorld false .
+
+# occupation professor + professor subclass of researcher  =>  occupation researcher   (rule R3)
+fc:occupation a owl:ObjectProperty ;
+    rdfs:label "occupation" ;
+    rdfs:domain fc:Person ;
+    rdfs:range fc:Occupation ;
+    owl:equivalentProperty wdt:P106 ;
+    owl:propertyChainAxiom ( fc:occupation fc:broaderClass ) ;
+    fc:closedWorld false .
+
+fc:spouse a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "spouse" ;
+    rdfs:domain fc:Person ;
+    rdfs:range fc:Person ;
+    owl:equivalentProperty wdt:P26 ;
+    fc:closedWorld false .
+
+# ---------------------------------------------------------------------
+#  Relations about places
+# ---------------------------------------------------------------------
+
+# capital(Country, City)  implies  locatedIn(City, Country)   (rule R6)
+fc:capital a owl:ObjectProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain fc:Country ;
+    rdfs:range fc:City ;
+    owl:equivalentProperty wdt:P36 ;
+    rdfs:subPropertyOf [ owl:inverseOf fc:locatedIn ] ;
+    fc:closedWorld true .
+
+# ---------------------------------------------------------------------
+#  Checked claims (written to kb/claims.ttl by the system)
+# ---------------------------------------------------------------------
+
+fc:Claim   a owl:Class ; rdfs:label "claim extracted from a paragraph" .
+fc:Verdict a owl:Class ; rdfs:label "verdict" .
+
+fc:Supported    a fc:Verdict ; rdfs:label "SUPPORTED" .
+fc:Contradicted a fc:Verdict ; rdfs:label "CONTRADICTED" .
+fc:Unverifiable a fc:Verdict ; rdfs:label "UNVERIFIABLE" .
+
+fc:about          a owl:ObjectProperty ;   rdfs:domain fc:Claim ; rdfs:label "about entity" .
+fc:relation       a owl:ObjectProperty ;   rdfs:domain fc:Claim ; rdfs:label "checked relation" .
+fc:verdict        a owl:ObjectProperty ;   rdfs:domain fc:Claim ; rdfs:range fc:Verdict ; rdfs:label "verdict" .
+fc:subjectText    a owl:DatatypeProperty ; rdfs:domain fc:Claim ; rdfs:label "subject as written" .
+fc:claimedValue   a owl:DatatypeProperty ; rdfs:domain fc:Claim ; rdfs:label "value as written" .
+fc:sourceSentence a owl:DatatypeProperty ; rdfs:domain fc:Claim ; rdfs:label "source sentence" .
+fc:firedRule      a owl:DatatypeProperty ; rdfs:domain fc:Claim ; rdfs:label "rule that fired" .
+fc:explanation    a owl:DatatypeProperty ; rdfs:domain fc:Claim ; rdfs:label "explanation" .
+fc:fetched        a owl:AnnotationProperty ;
+    rdfs:comment "Bookkeeping: (entity fc:fetched property) means that property was already downloaded from Wikidata for that entity." .

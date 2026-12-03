@@ -1,0 +1,8 @@
+# Q3. Every place that Ulm (Q3012) lies in: the transitive closure of
+# "located in the administrative territorial entity" (P131) and "country" (P17).
+# Rule R3 uses this: born in Ulm => born in Baden-Wuerttemberg => born in Germany.
+# Run at https://query.wikidata.org
+SELECT DISTINCT ?place ?placeLabel WHERE {
+  wd:Q3012 (wdt:P131|wdt:P17)+ ?place .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}

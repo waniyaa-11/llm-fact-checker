@@ -1,0 +1,16 @@
+# Q7. (local knowledge base + OWL 2 RL reasoner) Birth places the ontology ENTAILS.
+# The stored fact is only  wd:Q937 wdt:P19 wd:Q3012  (Einstein born in Ulm). The reasoner adds:
+#   fc:birthPlace owl:equivalentProperty wdt:P19          => Einstein fc:birthPlace Ulm
+#   fc:birthPlace owl:propertyChainAxiom (fc:birthPlace fc:locatedIn)
+#   + Ulm fc:locatedIn Germany                            => Einstein fc:birthPlace Germany
+# Run (check "Albert Einstein was born in Germany." first so the facts are in the KB):
+#   python -m factchecker --query queries/q7_local_inferred_birthplaces.rq --reason
+PREFIX fc:   <http://example.org/factchecker#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?personLabel ?placeLabel WHERE {
+  ?person fc:birthPlace ?place ;
+          rdfs:label ?personLabel .
+  ?place rdfs:label ?placeLabel .
+}
+ORDER BY ?personLabel ?placeLabel

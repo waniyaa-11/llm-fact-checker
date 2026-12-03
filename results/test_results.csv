@@ -1,0 +1,21 @@
+id,category,input,expected,actual,expected_rule,rules_fired,result,triples
+T01,normal,Albert Einstein was born in 1879.,SUPPORTED,SUPPORTED,R8,R1 R8,PASS,"(Albert Einstein, birthDate, 1879) = SUPPORTED"
+T02,normal,Albert Einstein was born on 14 March 1879.,SUPPORTED,SUPPORTED,R1,R1,PASS,"(Albert Einstein, birthDate, 14 March 1879) = SUPPORTED"
+T03,normal,Albert Einstein was born in Ulm.,SUPPORTED,SUPPORTED,R1,R1,PASS,"(Albert Einstein, birthPlace, Ulm) = SUPPORTED"
+T04,reasoning,Albert Einstein was born in Germany.,SUPPORTED,SUPPORTED,R3,R3,PASS,"(Albert Einstein, birthPlace, Germany) = SUPPORTED"
+T05,contradiction,Albert Einstein died in 1965.,CONTRADICTED,CONTRADICTED,R2,R2,PASS,"(Albert Einstein, deathDate, 1965) = CONTRADICTED"
+T06,contradiction,Albert Einstein was born on 15 March 1879.,CONTRADICTED,CONTRADICTED,R2,R2,PASS,"(Albert Einstein, birthDate, 15 March 1879) = CONTRADICTED"
+T07,normal,Albert Einstein was born in Ulm in 1879 and died in Princeton in 1955.,SUPPORTED,SUPPORTED,R1,R1 R8,PASS,"(Albert Einstein, birthDate, 1879) = SUPPORTED; (Albert Einstein, birthPlace, Ulm) = SUPPORTED; (Albert Einstein, deathDate, 1955) = SUPPORTED; (Albert Einstein, deathPlace, Princeton) = SUPPORTED"
+T08,normal,Paris is the capital of France.,SUPPORTED,SUPPORTED,R1,R1,PASS,"(France, capital, Paris) = SUPPORTED"
+T09,contradiction,Berlin is the capital of France.,CONTRADICTED,CONTRADICTED,R6,R2 R6,PASS,"(France, capital, Berlin) = CONTRADICTED"
+T10,contradiction,Sydney is the capital of Australia.,CONTRADICTED,CONTRADICTED,R2,R2,PASS,"(Australia, capital, Sydney) = CONTRADICTED"
+T11,normal,Ulm is a city in Germany.,SUPPORTED,SUPPORTED,R1,R1,PASS,"(Ulm, locatedIn, Germany) = SUPPORTED"
+T12,reasoning,Albert Einstein was a researcher.,SUPPORTED,SUPPORTED,R3,R3,PASS,"(Albert Einstein, occupation, researcher) = SUPPORTED"
+T13,open world,Albert Einstein was a chemist.,UNVERIFIABLE,UNVERIFIABLE,R7,R3 R7,PASS,"(Albert Einstein, occupation, chemist) = UNVERIFIABLE"
+T14,missing entity,Zorblax Quintavius was born in 1950.,UNVERIFIABLE,UNVERIFIABLE,R7,R7,PASS,"(Zorblax Quintavius, birthDate, 1950) = UNVERIFIABLE"
+T15,conflicting,Zorblax Quintavius was born in 1950 and died in 1940.,CONTRADICTED,CONTRADICTED,R4,R4 R7,PASS,"(Zorblax Quintavius, birthDate, 1950) = CONTRADICTED; (Zorblax Quintavius, deathDate, 1940) = CONTRADICTED"
+T16,conflicting,Albert Einstein married Mileva Maric in 1960.,CONTRADICTED,CONTRADICTED,R5,R1 R5,PASS,"(Albert Einstein, spouse, Mileva Maric) (in 1960) = CONTRADICTED"
+T17,pronoun,Marie Curie was born in Warsaw. She died in 1934.,SUPPORTED,SUPPORTED,R1,R1 R8,PASS,"(Marie Curie, birthPlace, Warsaw) = SUPPORTED; (Marie Curie, deathDate, 1934) = SUPPORTED"
+T18,invalid,,NO CLAIMS,NO CLAIMS,,,PASS,
+T19,invalid,Einstein was the greatest genius who ever lived.,NO CLAIMS,NO CLAIMS,,,PASS,
+T20,invalid,asdf qwerty 12345,NO CLAIMS,NO CLAIMS,,,PASS,

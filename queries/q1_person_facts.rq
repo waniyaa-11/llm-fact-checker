@@ -1,0 +1,9 @@
+# Q1. Birth and death facts about a person (Albert Einstein, wd:Q937).
+# Run at https://query.wikidata.org   Used by rules R1, R2 and R8.
+SELECT ?birthDate ?birthPlaceLabel ?deathDate ?deathPlaceLabel WHERE {
+  wd:Q937 wdt:P569 ?birthDate ;
+          wdt:P19  ?birthPlace ;
+          wdt:P570 ?deathDate ;
+          wdt:P20  ?deathPlace .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}

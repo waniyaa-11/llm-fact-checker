@@ -1,0 +1,14 @@
+# Q6. (local knowledge base) Every claim the system judged CONTRADICTED,
+# with the rule that fired. Run:
+#   python -m factchecker --query queries/q6_local_contradicted_claims.rq
+PREFIX fc: <http://example.org/factchecker#>
+
+SELECT ?sentence ?relation ?value ?rule WHERE {
+  ?claim a fc:Claim ;
+         fc:verdict fc:Contradicted ;
+         fc:sourceSentence ?sentence ;
+         fc:relation ?relation ;
+         fc:claimedValue ?value ;
+         fc:firedRule ?rule .
+}
+ORDER BY ?sentence

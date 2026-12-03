@@ -1,0 +1,21 @@
+id,category,input,expected,expected_rule,note
+T01,normal,Albert Einstein was born in 1879.,SUPPORTED,R8,year matches 1879-03-14 at year precision
+T02,normal,Albert Einstein was born on 14 March 1879.,SUPPORTED,R1,exact day
+T03,normal,Albert Einstein was born in Ulm.,SUPPORTED,R1,exact place
+T04,reasoning,Albert Einstein was born in Germany.,SUPPORTED,R3,Ulm is located in Germany
+T05,contradiction,Albert Einstein died in 1965.,CONTRADICTED,R2,he died in 1955
+T06,contradiction,Albert Einstein was born on 15 March 1879.,CONTRADICTED,R2,off by one day
+T07,normal,Albert Einstein was born in Ulm in 1879 and died in Princeton in 1955.,SUPPORTED,R1,four claims in one sentence
+T08,normal,Paris is the capital of France.,SUPPORTED,R1,
+T09,contradiction,Berlin is the capital of France.,CONTRADICTED,R6,Berlin is not in France
+T10,contradiction,Sydney is the capital of Australia.,CONTRADICTED,R2,Sydney is in Australia but the capital is Canberra
+T11,normal,Ulm is a city in Germany.,SUPPORTED,R1,
+T12,reasoning,Albert Einstein was a researcher.,SUPPORTED,R3,Wikidata lists professor; professor is a subclass of researcher
+T13,open world,Albert Einstein was a chemist.,UNVERIFIABLE,R7,occupation is open-world
+T14,missing entity,Zorblax Quintavius was born in 1950.,UNVERIFIABLE,R7,not in Wikidata
+T15,conflicting,Zorblax Quintavius was born in 1950 and died in 1940.,CONTRADICTED,R4,death before birth in the same paragraph
+T16,conflicting,Albert Einstein married Mileva Maric in 1960.,CONTRADICTED,R5,true spouse but 1960 is after his death
+T17,pronoun,Marie Curie was born in Warsaw. She died in 1934.,SUPPORTED,R1,She refers to Marie Curie
+T18,invalid,,NO CLAIMS,,empty input
+T19,invalid,Einstein was the greatest genius who ever lived.,NO CLAIMS,,an opinion has no checkable triple
+T20,invalid,asdf qwerty 12345,NO CLAIMS,,gibberish

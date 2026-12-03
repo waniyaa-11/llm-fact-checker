@@ -1,0 +1,2124 @@
+@prefix fc: <http://example.org/factchecker#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wd:Q29999 a fc:Country ;
+    rdfs:label "Kingdom of the Netherlands"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q727 .
+
+wd:Q3130 fc:locatedIn wd:Q408 .
+
+wd:Q593644 a fc:Occupation ;
+    rdfs:label "chemist"@en ;
+    fc:broaderClass wd:Q901 .
+
+wd:Q7186 a fc:Person ;
+    rdfs:label "Marie Curie"@en ;
+    fc:fetched wdt:P19,
+        wdt:P570 ;
+    wdt:P19 wd:Q270 ;
+    wdt:P570 "1934-07-04"^^xsd:date .
+
+wd:Q756617 a fc:Country ;
+    rdfs:label "Kingdom of Denmark"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1748 .
+
+wd:Q932261 a fc:City ;
+    rdfs:label "Sydney"@en .
+
+wd:Q937 a fc:Person ;
+    rdfs:label "Albert Einstein"@en ;
+    fc:fetched wdt:P106,
+        wdt:P19,
+        wdt:P20,
+        wdt:P26,
+        wdt:P569,
+        wdt:P570 ;
+    wdt:P106 wd:Q121594,
+        wd:Q1231865,
+        wd:Q16003550,
+        wd:Q1622272,
+        wd:Q16389557,
+        wd:Q169470,
+        wd:Q170790,
+        wd:Q19350898,
+        wd:Q205375,
+        wd:Q2896489,
+        wd:Q36180,
+        wd:Q3745071,
+        wd:Q4964182,
+        wd:Q901 ;
+    wdt:P19 wd:Q3012 ;
+    wdt:P20 wd:Q138518 ;
+    wdt:P26 wd:Q68761,
+        wd:Q76346 ;
+    wdt:P569 "1879-03-14"^^xsd:date ;
+    wdt:P570 "1955-04-18"^^xsd:date .
+
+wd:Q1000 a fc:Country ;
+    rdfs:label "Gabon"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3825 .
+
+wd:Q1005 a fc:Country ;
+    rdfs:label "The Gambia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3726 .
+
+wd:Q1006 a fc:Country ;
+    rdfs:label "Guinea"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3733 .
+
+wd:Q1007 a fc:Country ;
+    rdfs:label "Guinea-Bissau"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3739 .
+
+wd:Q1008 a fc:Country ;
+    rdfs:label "Ivory Coast"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3768 .
+
+wd:Q1009 a fc:Country ;
+    rdfs:label "Cameroon"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3808 .
+
+wd:Q1011 a fc:Country ;
+    rdfs:label "Cape Verde"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3751 .
+
+wd:Q1013 a fc:Country ;
+    rdfs:label "Lesotho"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3909 .
+
+wd:Q1014 a fc:Country ;
+    rdfs:label "Liberia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3748 .
+
+wd:Q101418 a fc:City ;
+    rdfs:label "Lobamba"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1050 .
+
+wd:Q1016 a fc:Country ;
+    rdfs:label "Libya"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3579 .
+
+wd:Q1019 a fc:Country ;
+    rdfs:label "Madagascar"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3915 .
+
+wd:Q1020 a fc:Country ;
+    rdfs:label "Malawi"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3876 .
+
+wd:Q1025 a fc:Country ;
+    rdfs:label "Mauritania"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3688 .
+
+wd:Q1027 a fc:Country ;
+    rdfs:label "Mauritius"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3929 .
+
+wd:Q1028 a fc:Country ;
+    rdfs:label "Morocco"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3551 .
+
+wd:Q1029 a fc:Country ;
+    rdfs:label "Mozambique"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3889 .
+
+wd:Q1030 a fc:Country ;
+    rdfs:label "Namibia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3935 .
+
+wd:Q1032 a fc:Country ;
+    rdfs:label "Niger"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3674 .
+
+wd:Q1033 a fc:Country ;
+    rdfs:label "Nigeria"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3787 .
+
+wd:Q1036 a fc:Country ;
+    rdfs:label "Uganda"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3894 .
+
+wd:Q1037 a fc:Country ;
+    rdfs:label "Rwanda"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3859 .
+
+wd:Q1039 a fc:Country ;
+    rdfs:label "São Tomé and Príncipe"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3932 .
+
+wd:Q1041 a fc:Country ;
+    rdfs:label "Senegal"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3718 .
+
+wd:Q1042 a fc:Country ;
+    rdfs:label "Seychelles"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3940 .
+
+wd:Q1044 a fc:Country ;
+    rdfs:label "Sierra Leone"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3780 .
+
+wd:Q1045 a fc:Country ;
+    rdfs:label "Somalia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q2449 .
+
+wd:Q1049 a fc:Country ;
+    rdfs:label "Sudan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1963 .
+
+wd:Q10717 a fc:City ;
+    rdfs:label "Georgetown"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q734 .
+
+wd:Q1085 a fc:City ;
+    rdfs:label "Prague"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q213 .
+
+wd:Q11194 a fc:City ;
+    rdfs:label "Sarajevo"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q225 .
+
+wd:Q114 a fc:Country ;
+    rdfs:label "Kenya"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3870 .
+
+wd:Q1140136 a fc:City ;
+    rdfs:label "Ciudad de la Paz"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q983 .
+
+wd:Q115 a fc:Country ;
+    rdfs:label "Ethiopia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3624 .
+
+wd:Q117 a fc:Country ;
+    rdfs:label "Ghana"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3761 .
+
+wd:Q121594 rdfs:label "professor"@en ;
+    fc:broaderClass wd:Q1650915,
+        wd:Q974144 .
+
+wd:Q1218 a fc:City ;
+    rdfs:label "Jerusalem"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q219060,
+        wd:Q801 .
+
+wd:Q1231865 rdfs:label "pedagogue"@en .
+
+wd:Q1246 a fc:Country ;
+    rdfs:label "Kosovo"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q25270 .
+
+wd:Q12919 a fc:City ;
+    rdfs:label "Majuro"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q709 .
+
+wd:Q131233 a fc:City ;
+    rdfs:label "South Tarawa"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q710 .
+
+wd:Q131546626 a fc:City ;
+    rdfs:label "Managua"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q811 .
+
+wd:Q131694 a fc:City ;
+    rdfs:label "Aden"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q805 .
+
+wd:Q1335 a fc:City ;
+    rdfs:label "Montevideo"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q77 .
+
+wd:Q1354 a fc:City ;
+    rdfs:label "Dhaka"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q902 .
+
+wd:Q1362 a fc:City ;
+    rdfs:label "Islamabad"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q843 .
+
+wd:Q138518 a fc:Place ;
+    rdfs:label "Princeton"@en .
+
+wd:Q1435 a fc:City ;
+    rdfs:label "Zagreb"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q224 .
+
+wd:Q145 a fc:Country ;
+    rdfs:label "United Kingdom"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q84 .
+
+wd:Q1461 a fc:City ;
+    rdfs:label "Manila"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q928 .
+
+wd:Q148 a fc:Country ;
+    rdfs:label "People's Republic of China"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q956 .
+
+wd:Q1486 a fc:City ;
+    rdfs:label "Buenos Aires"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q414 .
+
+wd:Q1489 a fc:City ;
+    rdfs:label "Mexico City"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q96 .
+
+wd:Q1490 a fc:City ;
+    rdfs:label "Tokyo"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q17 .
+
+wd:Q1491 a fc:City ;
+    rdfs:label "La Paz"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q750 .
+
+wd:Q1519 a fc:City ;
+    rdfs:label "Abu Dhabi"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q878 .
+
+wd:Q1520 a fc:City ;
+    rdfs:label "Astana"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q232 .
+
+wd:Q1524 a fc:City ;
+    rdfs:label "Athens"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q41 .
+
+wd:Q1530 a fc:City ;
+    rdfs:label "Baghdad"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q796 .
+
+wd:Q1533 a fc:City ;
+    rdfs:label "Caracas"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q717 .
+
+wd:Q155 a fc:Country ;
+    rdfs:label "Brazil"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q2844 .
+
+wd:Q1555 a fc:City ;
+    rdfs:label "Guatemala City"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q774 .
+
+wd:Q1563 a fc:City ;
+    rdfs:label "Havana"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q241 .
+
+wd:Q158119 a fc:City ;
+    rdfs:label "Ramallah"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q219060 .
+
+wd:Q159 a fc:Country ;
+    rdfs:label "Russia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q649 .
+
+wd:Q16 a fc:Country ;
+    rdfs:label "Canada"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1930 .
+
+wd:Q16003550 rdfs:label "pacifist"@en .
+
+wd:Q1622272 rdfs:label "university teacher"@en .
+
+wd:Q16389557 rdfs:label "philosopher of science"@en .
+
+wd:Q1650915 a fc:Occupation ;
+    rdfs:label "researcher"@en .
+
+wd:Q167551 a fc:City ;
+    rdfs:label "Gitega"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q967 .
+
+wd:Q169470 rdfs:label "physicist"@en .
+
+wd:Q17 a fc:Country ;
+    rdfs:label "Japan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1490 .
+
+wd:Q170790 rdfs:label "mathematician"@en .
+
+wd:Q1741 a fc:City ;
+    rdfs:label "Vienna"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q40 .
+
+wd:Q1748 a fc:City ;
+    rdfs:label "Copenhagen"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q35 .
+
+wd:Q1754 a fc:City ;
+    rdfs:label "Stockholm"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q34 .
+
+wd:Q1757 a fc:City ;
+    rdfs:label "Helsinki"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q33 .
+
+wd:Q1761 a fc:City ;
+    rdfs:label "Dublin"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q27 .
+
+wd:Q1764 a fc:City ;
+    rdfs:label "Reykjavík"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q189 .
+
+wd:Q1770 a fc:City ;
+    rdfs:label "Tallinn"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q191 .
+
+wd:Q1773 a fc:City ;
+    rdfs:label "Riga"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q211 .
+
+wd:Q1780 a fc:City ;
+    rdfs:label "Bratislava"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q214 .
+
+wd:Q1781 a fc:City ;
+    rdfs:label "Budapest"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q28 .
+
+wd:Q184 a fc:Country ;
+    rdfs:label "Belarus"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q2280 .
+
+wd:Q1842 a fc:City ;
+    rdfs:label "Luxembourg"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q32 .
+
+wd:Q1844 a fc:City ;
+    rdfs:label "Vaduz"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q347 .
+
+wd:Q1848 a fc:City ;
+    rdfs:label "San Marino"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q238 .
+
+wd:Q1850 a fc:City ;
+    rdfs:label "Phnom Penh"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q424 .
+
+wd:Q1858 a fc:City ;
+    rdfs:label "Hanoi"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q881 .
+
+wd:Q1861 a fc:City ;
+    rdfs:label "Bangkok"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1062422,
+        wd:Q1115291,
+        wd:Q1155700,
+        wd:Q841364,
+        wd:Q869 .
+
+wd:Q1863 a fc:City ;
+    rdfs:label "Andorra la Vella"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q228 .
+
+wd:Q1865 a fc:City ;
+    rdfs:label "Kuala Lumpur"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q833 .
+
+wd:Q1867 a fc:City ;
+    rdfs:label "Taipei"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q865 .
+
+wd:Q18808 a fc:City ;
+    rdfs:label "Pyongyang"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q423 .
+
+wd:Q189 a fc:Country ;
+    rdfs:label "Iceland"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1764 .
+
+wd:Q1899 a fc:City ;
+    rdfs:label "Kyiv"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q212 .
+
+wd:Q191 a fc:Country ;
+    rdfs:label "Estonia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1770 .
+
+wd:Q1930 a fc:City ;
+    rdfs:label "Ottawa"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q16 .
+
+wd:Q19350898 a fc:Occupation ;
+    rdfs:label "theoretical physicist"@en .
+
+wd:Q1947 a fc:City ;
+    rdfs:label "Juba"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q958 .
+
+wd:Q1953 a fc:City ;
+    rdfs:label "Yerevan"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q399 .
+
+wd:Q1963 a fc:City ;
+    rdfs:label "Khartoum"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1049 .
+
+wd:Q19660 a fc:City ;
+    rdfs:label "Bucharest"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q218 .
+
+wd:Q19689 a fc:City ;
+    rdfs:label "Tirana"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q222 .
+
+wd:Q20 a fc:Country ;
+    rdfs:label "Norway"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q585 .
+
+wd:Q205375 rdfs:label "inventor"@en .
+
+wd:Q211 a fc:Country ;
+    rdfs:label "Latvia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1773 .
+
+wd:Q21197 a fc:City ;
+    rdfs:label "Chișinău"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q217 .
+
+wd:Q212 a fc:Country ;
+    rdfs:label "Ukraine"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1899 .
+
+wd:Q212938 a fc:City ;
+    rdfs:label "East Jerusalem"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q219060 .
+
+wd:Q213 a fc:Country ;
+    rdfs:label "Czech Republic"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1085 .
+
+wd:Q214 a fc:Country ;
+    rdfs:label "Slovakia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1780 .
+
+wd:Q215 a fc:Country ;
+    rdfs:label "Slovenia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q437 .
+
+wd:Q216 a fc:City ;
+    rdfs:label "Vilnius"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q37 .
+
+wd:Q217 a fc:Country ;
+    rdfs:label "Moldova"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q21197 .
+
+wd:Q218 a fc:Country ;
+    rdfs:label "Romania"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q19660 .
+
+wd:Q219 a fc:Country ;
+    rdfs:label "Bulgaria"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q472 .
+
+wd:Q220 a fc:City ;
+    rdfs:label "Rome"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q38 .
+
+wd:Q221 a fc:Country ;
+    rdfs:label "North Macedonia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q384 .
+
+wd:Q222 a fc:Country ;
+    rdfs:label "Albania"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q19689 .
+
+wd:Q224 a fc:Country ;
+    rdfs:label "Croatia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1435 .
+
+wd:Q225 a fc:Country ;
+    rdfs:label "Bosnia and Herzegovina"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q11194 .
+
+wd:Q227 a fc:Country ;
+    rdfs:label "Azerbaijan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q9248 .
+
+wd:Q228 a fc:Country ;
+    rdfs:label "Andorra"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1863 .
+
+wd:Q2280 a fc:City ;
+    rdfs:label "Minsk"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q184 .
+
+wd:Q229 a fc:Country ;
+    rdfs:label "Cyprus"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3856 .
+
+wd:Q230 a fc:Country ;
+    rdfs:label "Georgia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q994 .
+
+wd:Q232 a fc:Country ;
+    rdfs:label "Kazakhstan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1520 .
+
+wd:Q233 a fc:Country ;
+    rdfs:label "Malta"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q23800 .
+
+wd:Q23430 a fc:City ;
+    rdfs:label "Ulaanbaatar"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q711 .
+
+wd:Q23438 a fc:City ;
+    rdfs:label "Ashgabat"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q874 .
+
+wd:Q23564 a fc:City ;
+    rdfs:label "Podgorica"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q236 .
+
+wd:Q236 a fc:Country ;
+    rdfs:label "Montenegro"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q23564 .
+
+wd:Q23661 a fc:City ;
+    rdfs:label "Wellington"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q664 .
+
+wd:Q238 a fc:Country ;
+    rdfs:label "San Marino"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1848 .
+
+wd:Q23800 a fc:City ;
+    rdfs:label "Valletta"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q233 .
+
+wd:Q239 a fc:City ;
+    rdfs:label "Brussels"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q31 .
+
+wd:Q241 a fc:Country ;
+    rdfs:label "Cuba"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1563 .
+
+wd:Q242 a fc:Country ;
+    rdfs:label "Belize"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3043 .
+
+wd:Q244 a fc:Country ;
+    rdfs:label "Barbados"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q36168 .
+
+wd:Q2449 a fc:City ;
+    rdfs:label "Mogadishu"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1045 .
+
+wd:Q2467 a fc:City ;
+    rdfs:label "Nassau"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q778 .
+
+wd:Q2471 a fc:City ;
+    rdfs:label "Sanaa"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q805 .
+
+wd:Q252 a fc:Country ;
+    rdfs:label "Indonesia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3630 .
+
+wd:Q25270 a fc:City ;
+    rdfs:label "Pristina"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1246 .
+
+wd:Q262 a fc:Country ;
+    rdfs:label "Algeria"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3561 .
+
+wd:Q265 a fc:Country ;
+    rdfs:label "Uzbekistan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q269 .
+
+wd:Q269 a fc:City ;
+    rdfs:label "Tashkent"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q265 .
+
+wd:Q27 a fc:Country ;
+    rdfs:label "Ireland"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1761 .
+
+wd:Q28 a fc:Country ;
+    rdfs:label "Hungary"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1781 .
+
+wd:Q2807 a fc:City ;
+    rdfs:label "Madrid"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q29 .
+
+wd:Q2841 a fc:City ;
+    rdfs:label "Bogotá"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q739 .
+
+wd:Q2844 a fc:City ;
+    rdfs:label "Brasília"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q155 .
+
+wd:Q2868 a fc:City ;
+    rdfs:label "Lima"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q419 .
+
+wd:Q2887 a fc:City ;
+    rdfs:label "Santiago"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q298 .
+
+wd:Q2896489 rdfs:label "patent examiner"@en .
+
+wd:Q29 a fc:Country ;
+    rdfs:label "Spain"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q2807 .
+
+wd:Q2900 a fc:City ;
+    rdfs:label "Quito"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q736 .
+
+wd:Q2907 a fc:City ;
+    rdfs:label "Sucre"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q750 .
+
+wd:Q2933 a fc:City ;
+    rdfs:label "Asunción"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q733 .
+
+wd:Q298 a fc:Country ;
+    rdfs:label "Chile"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q2887 .
+
+wd:Q30 a fc:Country ;
+    rdfs:label "United States"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q61 .
+
+wd:Q3001 a fc:City ;
+    rdfs:label "Paramaribo"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q730 .
+
+wd:Q3012 a fc:Place ;
+    rdfs:label "Ulm"@en ;
+    fc:fetched wdt:P131,
+        wdt:P17 ;
+    fc:locatedIn wd:Q183 ;
+    wdt:P131 wd:Q8170 ;
+    wdt:P17 wd:Q183 .
+
+wd:Q3037 a fc:City ;
+    rdfs:label "Kathmandu"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q837 .
+
+wd:Q3043 a fc:City ;
+    rdfs:label "Belmopan"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q242 .
+
+wd:Q3070 a fc:City ;
+    rdfs:label "San José"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q800 .
+
+wd:Q31 a fc:Country ;
+    rdfs:label "Belgium"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q239 .
+
+wd:Q31026 a fc:City ;
+    rdfs:label "Yaren District"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q697 .
+
+wd:Q3110 a fc:City ;
+    rdfs:label "San Salvador"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q792 .
+
+wd:Q3114 a fc:City ;
+    rdfs:label "Canberra"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q408 .
+
+wd:Q32 a fc:Country ;
+    rdfs:label "Luxembourg"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1842 .
+
+wd:Q3238 a fc:City ;
+    rdfs:label "Tegucigalpa"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q783 .
+
+wd:Q33 a fc:Country ;
+    rdfs:label "Finland"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1757 .
+
+wd:Q3306 a fc:City ;
+    rdfs:label "Panama City"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q804 .
+
+wd:Q34 a fc:Country ;
+    rdfs:label "Sweden"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1754 .
+
+wd:Q34126 a fc:City ;
+    rdfs:label "Funafuti"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q672 .
+
+wd:Q34261 a fc:City ;
+    rdfs:label "Port-au-Prince"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q790 .
+
+wd:Q34692 a fc:City ;
+    rdfs:label "Kingston"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q766 .
+
+wd:Q347 a fc:Country ;
+    rdfs:label "Liechtenstein"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1844 .
+
+wd:Q34820 a fc:City ;
+    rdfs:label "Santo Domingo"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q786 .
+
+wd:Q35178 a fc:City ;
+    rdfs:label "Kuwait City"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q817 .
+
+wd:Q35381 a fc:City ;
+    rdfs:label "Colombo"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q854 .
+
+wd:Q3551 a fc:City ;
+    rdfs:label "Rabat"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1028 .
+
+wd:Q3561 a fc:City ;
+    rdfs:label "Algiers"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q262 .
+
+wd:Q3572 a fc:City ;
+    rdfs:label "Tunis"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q948 .
+
+wd:Q3579 a fc:City ;
+    rdfs:label "Tripoli"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1016,
+        wd:Q284568,
+        wd:Q3433694 .
+
+wd:Q36 a fc:Country ;
+    rdfs:label "Poland"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q270 .
+
+wd:Q3604 a fc:City ;
+    rdfs:label "Djibouti"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q977 .
+
+wd:Q3616 a fc:City ;
+    rdfs:label "Tehran"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q794 .
+
+wd:Q36168 a fc:City ;
+    rdfs:label "Bridgetown"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q244 .
+
+wd:Q36180 a fc:Occupation ;
+    rdfs:label "writer"@en .
+
+wd:Q3624 a fc:City ;
+    rdfs:label "Addis Ababa"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q115 .
+
+wd:Q36260 a fc:City ;
+    rdfs:label "Apia"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q683 .
+
+wd:Q36262 a fc:City ;
+    rdfs:label "St. John's"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q781 .
+
+wd:Q36281 a fc:City ;
+    rdfs:label "Roseau"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q784 .
+
+wd:Q3630 a fc:City ;
+    rdfs:label "Jakarta"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q252 .
+
+wd:Q3640 a fc:City ;
+    rdfs:label "Ankara"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q43 .
+
+wd:Q3642 a fc:City ;
+    rdfs:label "Asmara"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q986 .
+
+wd:Q36526 a fc:City ;
+    rdfs:label "Port Moresby"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q691 .
+
+wd:Q3659 a fc:City ;
+    rdfs:label "N'Djamena"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q657 .
+
+wd:Q3674 a fc:City ;
+    rdfs:label "Niamey"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1032 .
+
+wd:Q3688 a fc:City ;
+    rdfs:label "Nouakchott"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1025 .
+
+wd:Q3692 a fc:City ;
+    rdfs:label "Riyadh"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q851 .
+
+wd:Q37 a fc:Country ;
+    rdfs:label "Lithuania"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q216 .
+
+wd:Q3703 a fc:City ;
+    rdfs:label "Bamako"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q912 .
+
+wd:Q3711 a fc:City ;
+    rdfs:label "Belgrade"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q403 .
+
+wd:Q3718 a fc:City ;
+    rdfs:label "Dakar"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1041 .
+
+wd:Q3726 a fc:City ;
+    rdfs:label "Banjul"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1005 .
+
+wd:Q3733 a fc:City ;
+    rdfs:label "Conakry"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1006 .
+
+wd:Q3739 a fc:City ;
+    rdfs:label "Bissau"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1007 .
+
+wd:Q37400 a fc:City ;
+    rdfs:label "Naypyidaw"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q836 .
+
+wd:Q3745071 rdfs:label "science writer"@en .
+
+wd:Q3748 a fc:City ;
+    rdfs:label "Monrovia"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1014 .
+
+wd:Q3751 a fc:City ;
+    rdfs:label "Praia"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1011 .
+
+wd:Q3761 a fc:City ;
+    rdfs:label "Accra"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q117 .
+
+wd:Q3766 a fc:City ;
+    rdfs:label "Damascus"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q858 .
+
+wd:Q3768 a fc:City ;
+    rdfs:label "Yamoussoukro"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1008 .
+
+wd:Q37701 a fc:City ;
+    rdfs:label "Bloemfontein"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q258 .
+
+wd:Q3777 a fc:City ;
+    rdfs:label "Ouagadougou"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q965 .
+
+wd:Q3780 a fc:City ;
+    rdfs:label "Freetown"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1044 .
+
+wd:Q37806 a fc:City ;
+    rdfs:label "Port Vila"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q686 .
+
+wd:Q3787 a fc:City ;
+    rdfs:label "Abuja"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1033 .
+
+wd:Q3792 a fc:City ;
+    rdfs:label "Lomé"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q945 .
+
+wd:Q3799 a fc:City ;
+    rdfs:label "Porto-Novo"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q962 .
+
+wd:Q38 a fc:Country ;
+    rdfs:label "Italy"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q220 .
+
+wd:Q3805 a fc:City ;
+    rdfs:label "Amman"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q810 .
+
+wd:Q3808 a fc:City ;
+    rdfs:label "Yaoundé"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1009 .
+
+wd:Q3820 a fc:City ;
+    rdfs:label "Beirut"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q822 .
+
+wd:Q3825 a fc:City ;
+    rdfs:label "Libreville"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1000 .
+
+wd:Q3826 a fc:City ;
+    rdfs:label "Muscat"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q842 .
+
+wd:Q3832 a fc:City ;
+    rdfs:label "Bangui"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q929 .
+
+wd:Q3838 a fc:City ;
+    rdfs:label "Kinshasa"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q974 .
+
+wd:Q384 a fc:City ;
+    rdfs:label "Skopje"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q221 .
+
+wd:Q3844 a fc:City ;
+    rdfs:label "Brazzaville"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q971 .
+
+wd:Q3856 a fc:City ;
+    rdfs:label "Nicosia"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q229 .
+
+wd:Q3859 a fc:City ;
+    rdfs:label "Kigali"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1037 .
+
+wd:Q3861 a fc:City ;
+    rdfs:label "Doha"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q846 .
+
+wd:Q3866 a fc:City ;
+    rdfs:label "Dodoma"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q924 .
+
+wd:Q3870 a fc:City ;
+    rdfs:label "Nairobi"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q114 .
+
+wd:Q3876 a fc:City ;
+    rdfs:label "Lilongwe"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1020 .
+
+wd:Q38807 a fc:City ;
+    rdfs:label "Suva"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q712 .
+
+wd:Q3881 a fc:City ;
+    rdfs:label "Lusaka"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q953 .
+
+wd:Q3882 a fc:City ;
+    rdfs:label "Manama"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q398 .
+
+wd:Q38834 a fc:City ;
+    rdfs:label "Nukuʻalofa"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q678 .
+
+wd:Q3889 a fc:City ;
+    rdfs:label "Maputo"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1029 .
+
+wd:Q3894 a fc:City ;
+    rdfs:label "Kampala"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1036 .
+
+wd:Q3897 a fc:City ;
+    rdfs:label "Luanda"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q916 .
+
+wd:Q39 a fc:Country ;
+    rdfs:label "Switzerland"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q70 .
+
+wd:Q3901 a fc:City ;
+    rdfs:label "Moroni"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q970 .
+
+wd:Q3904 a fc:City ;
+    rdfs:label "Mbabane"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1050 .
+
+wd:Q3909 a fc:City ;
+    rdfs:label "Maseru"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1013 .
+
+wd:Q3915 a fc:City ;
+    rdfs:label "Antananarivo"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1019 .
+
+wd:Q39178 a fc:City ;
+    rdfs:label "Port of Spain"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q754 .
+
+wd:Q3919 a fc:City ;
+    rdfs:label "Gaborone"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q963 .
+
+wd:Q3921 a fc:City ;
+    rdfs:label "Harare"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q954 .
+
+wd:Q3926 a fc:City ;
+    rdfs:label "Pretoria"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q258 .
+
+wd:Q3929 a fc:City ;
+    rdfs:label "Port Louis"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1027 .
+
+wd:Q3932 a fc:City ;
+    rdfs:label "São Tomé"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1039 .
+
+wd:Q3935 a fc:City ;
+    rdfs:label "Windhoek"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1030 .
+
+wd:Q3940 a fc:City ;
+    rdfs:label "Victoria"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q1042 .
+
+wd:Q398 a fc:Country ;
+    rdfs:label "Bahrain"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3882 .
+
+wd:Q399 a fc:Country ;
+    rdfs:label "Armenia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1953 .
+
+wd:Q40 a fc:Country ;
+    rdfs:label "Austria"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1741 .
+
+wd:Q403 a fc:Country ;
+    rdfs:label "Serbia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3711 .
+
+wd:Q40921 a fc:City ;
+    rdfs:label "Honiara"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q685 .
+
+wd:Q41 a fc:Country ;
+    rdfs:label "Greece"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1524 .
+
+wd:Q41295 a fc:City ;
+    rdfs:label "Basseterre"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q763 .
+
+wd:Q414 a fc:Country ;
+    rdfs:label "Argentina"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1486 .
+
+wd:Q41474 a fc:City ;
+    rdfs:label "Kingstown"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q757 .
+
+wd:Q41547 a fc:City ;
+    rdfs:label "St. George's"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q769 .
+
+wd:Q41699 a fc:City ;
+    rdfs:label "Castries"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q760 .
+
+wd:Q419 a fc:Country ;
+    rdfs:label "Peru"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q2868 .
+
+wd:Q41963 a fc:City ;
+    rdfs:label "Sri Jayawardenepura Kotte"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q854 .
+
+wd:Q423 a fc:Country ;
+    rdfs:label "North Korea"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q18808 .
+
+wd:Q424 a fc:Country ;
+    rdfs:label "Cambodia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1850 .
+
+wd:Q42751 a fc:City ;
+    rdfs:label "Palikir"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q702 .
+
+wd:Q43 a fc:Country ;
+    rdfs:label "Turkey"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3640 .
+
+wd:Q437 a fc:City ;
+    rdfs:label "Ljubljana"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q215 .
+
+wd:Q45 a fc:Country ;
+    rdfs:label "Portugal"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q597 .
+
+wd:Q472 a fc:City ;
+    rdfs:label "Sofia"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q219 .
+
+wd:Q4964182 rdfs:label "philosopher"@en .
+
+wd:Q515229 a fc:City ;
+    rdfs:label "Ngerulmud"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q695 .
+
+wd:Q5465 a fc:City ;
+    rdfs:label "Cape Town"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q258 .
+
+wd:Q574 a fc:Country ;
+    rdfs:label "Timor-Leste"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q9310 .
+
+wd:Q5838 a fc:City ;
+    rdfs:label "Kabul"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q889 .
+
+wd:Q585 a fc:City ;
+    rdfs:label "Q585"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q20 .
+
+wd:Q597 a fc:City ;
+    rdfs:label "Lisbon"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q45 .
+
+wd:Q61 a fc:City ;
+    rdfs:label "Washington, D.C."@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q30 .
+
+wd:Q64 a fc:City ;
+    rdfs:label "Berlin"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q183 .
+
+wd:Q649 a fc:City ;
+    rdfs:label "Moscow"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q159 .
+
+wd:Q657 a fc:Country ;
+    rdfs:label "Chad"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3659 .
+
+wd:Q664 a fc:Country ;
+    rdfs:label "New Zealand"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q23661 .
+
+wd:Q668 a fc:Country ;
+    rdfs:label "India"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q987 .
+
+wd:Q672 a fc:Country ;
+    rdfs:label "Tuvalu"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q34126 .
+
+wd:Q678 a fc:Country ;
+    rdfs:label "Tonga"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q38834 .
+
+wd:Q683 a fc:Country ;
+    rdfs:label "Samoa"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q36260 .
+
+wd:Q685 a fc:Country ;
+    rdfs:label "Solomon Islands"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q40921 .
+
+wd:Q686 a fc:Country ;
+    rdfs:label "Vanuatu"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q37806 .
+
+wd:Q68761 rdfs:label "Elsa Einstein"@en .
+
+wd:Q691 a fc:Country ;
+    rdfs:label "Papua New Guinea"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q36526 .
+
+wd:Q695 a fc:Country ;
+    rdfs:label "Palau"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q515229 .
+
+wd:Q697 a fc:Country ;
+    rdfs:label "Nauru"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q31026 .
+
+wd:Q70 a fc:City ;
+    rdfs:label "Bern"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q39 .
+
+wd:Q702 a fc:Country ;
+    rdfs:label "Federated States of Micronesia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q42751 .
+
+wd:Q709 a fc:Country ;
+    rdfs:label "Marshall Islands"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q12919 .
+
+wd:Q710 a fc:Country ;
+    rdfs:label "Kiribati"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q131233 .
+
+wd:Q711 a fc:Country ;
+    rdfs:label "Mongolia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q23430 .
+
+wd:Q712 a fc:Country ;
+    rdfs:label "Fiji"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q38807 .
+
+wd:Q717 a fc:Country ;
+    rdfs:label "Venezuela"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1533 .
+
+wd:Q727 a fc:City ;
+    rdfs:label "Amsterdam"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q55 .
+
+wd:Q730 a fc:Country ;
+    rdfs:label "Suriname"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3001 .
+
+wd:Q733 a fc:Country ;
+    rdfs:label "Paraguay"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q2933 .
+
+wd:Q734 a fc:Country ;
+    rdfs:label "Guyana"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q10717 .
+
+wd:Q736 a fc:Country ;
+    rdfs:label "Ecuador"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q2900 .
+
+wd:Q739 a fc:Country ;
+    rdfs:label "Colombia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q2841 .
+
+wd:Q754 a fc:Country ;
+    rdfs:label "Trinidad and Tobago"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q39178 .
+
+wd:Q757 a fc:Country ;
+    rdfs:label "Saint Vincent and the Grenadines"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q41474 .
+
+wd:Q760 a fc:Country ;
+    rdfs:label "Saint Lucia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q41699 .
+
+wd:Q763 a fc:Country ;
+    rdfs:label "Saint Kitts and Nevis"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q41295 .
+
+wd:Q76346 a fc:Person ;
+    rdfs:label "Mileva Marić"@en .
+
+wd:Q766 a fc:Country ;
+    rdfs:label "Jamaica"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q34692 .
+
+wd:Q769 a fc:Country ;
+    rdfs:label "Grenada"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q41547 .
+
+wd:Q77 a fc:Country ;
+    rdfs:label "Uruguay"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1335 .
+
+wd:Q774 a fc:Country ;
+    rdfs:label "Guatemala"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1555 .
+
+wd:Q778 a fc:Country ;
+    rdfs:label "The Bahamas"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q2467 .
+
+wd:Q781 a fc:Country ;
+    rdfs:label "Antigua and Barbuda"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q36262 .
+
+wd:Q783 a fc:Country ;
+    rdfs:label "Honduras"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3238 .
+
+wd:Q784 a fc:Country ;
+    rdfs:label "Dominica"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q36281 .
+
+wd:Q786 a fc:Country ;
+    rdfs:label "Dominican Republic"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q34820 .
+
+wd:Q79 a fc:Country ;
+    rdfs:label "Egypt"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q85 .
+
+wd:Q790 a fc:Country ;
+    rdfs:label "Haiti"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q34261 .
+
+wd:Q792 a fc:Country ;
+    rdfs:label "El Salvador"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3110 .
+
+wd:Q794 a fc:Country ;
+    rdfs:label "Iran"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3616 .
+
+wd:Q796 a fc:Country ;
+    rdfs:label "Iraq"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1530 .
+
+wd:Q800 a fc:Country ;
+    rdfs:label "Costa Rica"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3070 .
+
+wd:Q801 a fc:Country ;
+    rdfs:label "Israel"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1218 .
+
+wd:Q804 a fc:Country ;
+    rdfs:label "Panama"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3306 .
+
+wd:Q810 a fc:Country ;
+    rdfs:label "Jordan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3805 .
+
+wd:Q811 a fc:Country ;
+    rdfs:label "Nicaragua"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q131546626 .
+
+wd:Q813 a fc:Country ;
+    rdfs:label "Kyrgyzstan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q9361 .
+
+wd:Q817 a fc:Country ;
+    rdfs:label "Kuwait"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q35178 .
+
+wd:Q8170 rdfs:label "Tübingen Government Region"@en .
+
+wd:Q819 a fc:Country ;
+    rdfs:label "Laos"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q9326 .
+
+wd:Q822 a fc:Country ;
+    rdfs:label "Lebanon"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3820 .
+
+wd:Q826 a fc:Country ;
+    rdfs:label "Maldives"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q9347 .
+
+wd:Q833 a fc:Country ;
+    rdfs:label "Malaysia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1865 .
+
+wd:Q836 a fc:Country ;
+    rdfs:label "Myanmar"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q37400 .
+
+wd:Q837 a fc:Country ;
+    rdfs:label "Nepal"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3037 .
+
+wd:Q84 a fc:City ;
+    rdfs:label "London"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q145 .
+
+wd:Q842 a fc:Country ;
+    rdfs:label "Oman"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3826 .
+
+wd:Q843 a fc:Country ;
+    rdfs:label "Pakistan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1362 .
+
+wd:Q846 a fc:Country ;
+    rdfs:label "Qatar"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3861 .
+
+wd:Q85 a fc:City ;
+    rdfs:label "Cairo"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q79 .
+
+wd:Q851 a fc:Country ;
+    rdfs:label "Saudi Arabia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3692 .
+
+wd:Q858 a fc:Country ;
+    rdfs:label "Syria"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3766 .
+
+wd:Q863 a fc:Country ;
+    rdfs:label "Tajikistan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q9365 .
+
+wd:Q865 a fc:Country ;
+    rdfs:label "Taiwan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1867 .
+
+wd:Q8684 a fc:City ;
+    rdfs:label "Seoul"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q884 .
+
+wd:Q869 a fc:Country ;
+    rdfs:label "Thailand"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1861 .
+
+wd:Q874 a fc:Country ;
+    rdfs:label "Turkmenistan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q23438 .
+
+wd:Q878 a fc:Country ;
+    rdfs:label "United Arab Emirates"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1519 .
+
+wd:Q881 a fc:Country ;
+    rdfs:label "Vietnam"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1858 .
+
+wd:Q884 a fc:Country ;
+    rdfs:label "South Korea"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q8684 .
+
+wd:Q889 a fc:Country ;
+    rdfs:label "Afghanistan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q5838 .
+
+wd:Q90 a fc:City ;
+    rdfs:label "Paris"@en ;
+    fc:fetched wdt:P17 ;
+    fc:locatedIn wd:Q142 ;
+    wdt:P17 wd:Q142 .
+
+wd:Q902 a fc:Country ;
+    rdfs:label "Bangladesh"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1354 .
+
+wd:Q912 a fc:Country ;
+    rdfs:label "Mali"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3703 .
+
+wd:Q916 a fc:Country ;
+    rdfs:label "Angola"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3897 .
+
+wd:Q917 a fc:Country ;
+    rdfs:label "Bhutan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q9270 .
+
+wd:Q921 a fc:Country ;
+    rdfs:label "Brunei"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q9279 .
+
+wd:Q924 a fc:Country ;
+    rdfs:label "Tanzania"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3866 .
+
+wd:Q9248 a fc:City ;
+    rdfs:label "Baku"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q227 .
+
+wd:Q9270 a fc:City ;
+    rdfs:label "Thimphu"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q917 .
+
+wd:Q9279 a fc:City ;
+    rdfs:label "Bandar Seri Begawan"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q921 .
+
+wd:Q928 a fc:Country ;
+    rdfs:label "Philippines"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1461 .
+
+wd:Q929 a fc:Country ;
+    rdfs:label "Central African Republic"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3832 .
+
+wd:Q9310 a fc:City ;
+    rdfs:label "Dili"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q574 .
+
+wd:Q9326 a fc:City ;
+    rdfs:label "Vientiane"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q819 .
+
+wd:Q9347 a fc:City ;
+    rdfs:label "Malé"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q826 .
+
+wd:Q9361 a fc:City ;
+    rdfs:label "Bishkek"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q813 .
+
+wd:Q9365 a fc:City ;
+    rdfs:label "Dushanbe"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q863 .
+
+wd:Q945 a fc:Country ;
+    rdfs:label "Togo"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3792 .
+
+wd:Q948 a fc:Country ;
+    rdfs:label "Tunisia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3572 .
+
+wd:Q953 a fc:Country ;
+    rdfs:label "Zambia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3881 .
+
+wd:Q954 a fc:Country ;
+    rdfs:label "Zimbabwe"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3921 .
+
+wd:Q956 a fc:City ;
+    rdfs:label "Beijing"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q148 .
+
+wd:Q958 a fc:Country ;
+    rdfs:label "South Sudan"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1947 .
+
+wd:Q96 a fc:Country ;
+    rdfs:label "Mexico"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1489 .
+
+wd:Q962 a fc:Country ;
+    rdfs:label "Benin"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3799 .
+
+wd:Q963 a fc:Country ;
+    rdfs:label "Botswana"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3919 .
+
+wd:Q965 a fc:Country ;
+    rdfs:label "Burkina Faso"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3777 .
+
+wd:Q967 a fc:Country ;
+    rdfs:label "Burundi"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q167551 .
+
+wd:Q970 a fc:Country ;
+    rdfs:label "Comoros"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3901 .
+
+wd:Q971 a fc:Country ;
+    rdfs:label "Republic of the Congo"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3844 .
+
+wd:Q974 a fc:Country ;
+    rdfs:label "Democratic Republic of the Congo"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3838 .
+
+wd:Q974144 a fc:Occupation ;
+    rdfs:label "educator"@en .
+
+wd:Q977 a fc:Country ;
+    rdfs:label "Djibouti"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3604 .
+
+wd:Q983 a fc:Country ;
+    rdfs:label "Equatorial Guinea"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1140136 .
+
+wd:Q986 a fc:Country ;
+    rdfs:label "Eritrea"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3642 .
+
+wd:Q987 a fc:City ;
+    rdfs:label "New Delhi"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q668 .
+
+wd:Q994 a fc:City ;
+    rdfs:label "Tbilisi"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q230 .
+
+wd:Q1050 a fc:Country ;
+    rdfs:label "Eswatini"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q101418,
+        wd:Q3904 .
+
+wd:Q142 a fc:Country ;
+    rdfs:label "France"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q90 .
+
+wd:Q235 a fc:City,
+        fc:Country ;
+    rdfs:label "Monaco"@en ;
+    fc:fetched wdt:P17,
+        wdt:P36 ;
+    wdt:P17 wd:Q235 ;
+    wdt:P36 wd:Q235 .
+
+wd:Q237 a fc:City,
+        fc:Country ;
+    rdfs:label "Vatican City"@en ;
+    fc:fetched wdt:P17,
+        wdt:P36 ;
+    wdt:P17 wd:Q237 ;
+    wdt:P36 wd:Q237 .
+
+wd:Q270 a fc:City,
+        fc:Place ;
+    rdfs:label "Warsaw"@en ;
+    fc:fetched wdt:P17 ;
+    wdt:P17 wd:Q36 .
+
+wd:Q334 a fc:City,
+        fc:Country ;
+    rdfs:label "Singapore"@en ;
+    fc:fetched wdt:P17,
+        wdt:P36 ;
+    wdt:P17 wd:Q334 ;
+    wdt:P36 wd:Q334 .
+
+wd:Q408 a fc:Country ;
+    rdfs:label "Australia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3114 .
+
+wd:Q750 a fc:Country ;
+    rdfs:label "Bolivia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1491,
+        wd:Q2907 .
+
+wd:Q805 a fc:Country ;
+    rdfs:label "Yemen"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q131694,
+        wd:Q2471 .
+
+wd:Q854 a fc:Country ;
+    rdfs:label "Sri Lanka"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q35381,
+        wd:Q41963 .
+
+wd:Q901 a fc:Occupation ;
+    rdfs:label "scientist"@en .
+
+wd:Q183 a fc:Country,
+        fc:Place ;
+    rdfs:label "Germany"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q64 .
+
+wd:Q219060 a fc:Country ;
+    rdfs:label "Palestine"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q158119,
+        wd:Q212938 .
+
+wd:Q258 a fc:Country ;
+    rdfs:label "South Africa"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q37701,
+        wd:Q3926,
+        wd:Q5465 .
+
