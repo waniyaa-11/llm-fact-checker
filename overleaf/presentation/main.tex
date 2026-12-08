@@ -89,15 +89,15 @@ Einstein died in Princeton in \textcolor{concol}{\textbf{1965}}. \textcolor{conc
 \begin{frame}{Four steps from text to verdict}
 \centering
 \begin{tikzpicture}[
-  step/.style={card, text width=2.75cm, minimum height=3.3cm, anchor=north},
+  stepbox/.style={card, text width=2.75cm, minimum height=3.3cm, anchor=north},
   arr/.style={-{Stealth[length=2.2mm]}, thick, accent}]
-  \node[step] (a) at (0,0) {\textbf{\color{accent}1 Extract}\\[2pt]\textbf{Claims as triples}\\[3pt]
+  \node[stepbox] (a) at (0,0) {\textbf{\color{accent}1 Extract}\\[2pt]\textbf{Claims as triples}\\[3pt]
     \footnotesize Sentence patterns read names, dates, places and ``not''.\\[4pt]\code{(Einstein,}\\\code{birthPlace,}\\\code{Germany)}};
-  \node[step] (b) at (3.4,0) {\textbf{\color{accent}2 Link}\\[2pt]\textbf{Names to items}\\[3pt]
+  \node[stepbox] (b) at (3.4,0) {\textbf{\color{accent}2 Link}\\[2pt]\textbf{Names to items}\\[3pt]
     \footnotesize Wikidata search, then a type check: a person must be a human.\\[4pt]\code{Einstein -> Q937}\\\code{Germany -> Q183}};
-  \node[step] (c) at (6.8,0) {\textbf{\color{accent}3 Look up}\\[2pt]\textbf{Facts in the KB}\\[3pt]
+  \node[stepbox] (c) at (6.8,0) {\textbf{\color{accent}3 Look up}\\[2pt]\textbf{Facts in the KB}\\[3pt]
     \footnotesize Local RDF knowledge base; Wikidata SPARQL only the first time.\\[4pt]\code{Q937 wdt:P19}\\\code{-> Ulm (Q3012)}};
-  \node[step] (d) at (10.2,0) {\textbf{\color{accent}4 Reason}\\[2pt]\textbf{Rules R1--R9}\\[3pt]
+  \node[stepbox] (d) at (10.2,0) {\textbf{\color{accent}4 Reason}\\[2pt]\textbf{Rules R1--R9}\\[3pt]
     \footnotesize Ulm lies in Germany, so the chain rule R3 applies.\\[6pt]\SUP};
   \draw[arr] (a.east |- 0,-1.6) -- (b.west |- 0,-1.6);
   \draw[arr] (b.east |- 0,-1.6) -- (c.west |- 0,-1.6);
@@ -185,11 +185,11 @@ R9 & A negated claim (``was not born in\dots'') flips the verdict & flips R1 / R
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
 \centering
-\begin{tikzpicture}[l/.style={card, text width=5.6cm, align=center}, arr/.style={-{Stealth[length=2mm]}, thick, accent}]
+\begin{tikzpicture}[l/.style={card, text width=6.3cm, align=center, inner sep=4pt}, arr/.style={-{Stealth[length=2mm]}, thick, accent}]
   \node[l] (a) {\textbf{Interfaces}\\\footnotesize Streamlit web app \textperiodcentered{} command line};
-  \node[l, below=0.32cm of a] (b) {\textbf{factchecker package}\\\footnotesize extractor \textperiodcentered{} linker \textperiodcentered{} rules R1--R9 \textperiodcentered{} pipeline};
-  \node[l, below=0.32cm of b] (c) {\textbf{Knowledge base (RDF)}\\\footnotesize ontology.ttl \textperiodcentered{} facts.ttl \textperiodcentered{} claims.ttl \textperiodcentered{} OWL 2 RL};
-  \node[l, below=0.32cm of c] (d) {\textbf{Wikidata}\\\footnotesize SPARQL endpoint and search API, cached};
+  \node[l, below=0.25cm of a] (b) {\textbf{factchecker package}\\\footnotesize extractor \textperiodcentered{} linker \textperiodcentered{} rules R1--R9 \textperiodcentered{} pipeline};
+  \node[l, below=0.25cm of b] (c) {\textbf{Knowledge base (RDF)}\\\footnotesize ontology.ttl \textperiodcentered{} facts.ttl \textperiodcentered{} claims.ttl \textperiodcentered{} OWL 2 RL};
+  \node[l, below=0.25cm of c] (d) {\textbf{Wikidata}\\\footnotesize SPARQL endpoint and search API, cached};
   \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
 \end{tikzpicture}
 \end{column}
