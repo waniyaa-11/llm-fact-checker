@@ -98,7 +98,8 @@ If `activate` is blocked, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSign
 | Query with the OWL 2 RL reasoner | `python -m factchecker --query queries/q7_local_inferred_birthplaces.rq --reason` |
 | KRR demonstration: facts, 7 queries, one example per rule (writes `results/krr_demo.md`) | `python demo_krr.py` |
 | FEVER evaluation (see `data/README.md`; writes `results/fever_report.txt`) | `python evaluate.py data/shared_task_dev.jsonl --limit 300` |
-| Report: screenshots, then the PDF (needs `pip install -r report/requirements.txt` and Microsoft Edge) | `python report/capture_screenshots.py` then `python report/build_report.py` |
+| Report: LaTeX source, compile in Overleaf (see `overleaf/README.md`) | `overleaf/report/main.tex` |
+| Retake the app screenshots (needs `pip install -r report/requirements.txt` and Microsoft Edge) | `python report/capture_screenshots.py` |
 
 Queries `q1`-`q5` in `queries/` run on Wikidata: paste them into
 https://query.wikidata.org. Queries `q6`-`q7` run on our local knowledge base.
@@ -129,7 +130,8 @@ queries/                    SPARQL queries for the KRR demonstration
 tests/                      pytest tests + test_cases.csv
 data/                       FEVER download instructions
 results/                    test, FEVER and KRR-demo outputs (evidence for the report)
-report/                     report builder, screenshots, report.pdf
+overleaf/report/            the project report in LaTeX (open in Overleaf)
+report/                     app screenshot tool and screenshots
 ```
 
 ## Suggested split of work
