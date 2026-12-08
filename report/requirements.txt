@@ -1,0 +1,2 @@
+# Only needed to rebuild the report and its screenshots (uses the installed Microsoft Edge)
+playwright>=1.45

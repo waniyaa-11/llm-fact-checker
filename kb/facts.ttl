@@ -4,16 +4,570 @@
 @prefix wdt: <http://www.wikidata.org/prop/direct/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+wd:Q1064912 a fc:Person ;
+    rdfs:label "Charles Howard Hinton"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1853"^^xsd:gYear .
+
+wd:Q10665 a fc:Person ;
+    rdfs:label "Kim Jong-il"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "2011-12-17"^^xsd:date .
+
+wd:Q113569963 a fc:Person ;
+    rdfs:label "Afrodite"@en ;
+    fc:fetched wdt:P26 .
+
+wd:Q1145814 a fc:Place ;
+    rdfs:label "University of Illinois System"@en ;
+    fc:fetched wdt:P131,
+        wdt:P17 ;
+    wdt:P131 wd:Q462184 ;
+    wdt:P17 wd:Q30 .
+
+wd:Q115110849 a fc:Person ;
+    rdfs:label "Hera"@en .
+
+wd:Q1151944 a fc:Person ;
+    rdfs:label "Mary-Kate Olsen"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1986-06-13"^^xsd:date .
+
+wd:Q1154246 a fc:Person ;
+    rdfs:label "DJ Quik"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1970-01-18"^^xsd:date .
+
+wd:Q11666 a fc:Person ;
+    rdfs:label "Maria Sharapova"@en .
+
+wd:Q12439 a fc:Place ;
+    rdfs:label "Detroit"@en .
+
+wd:Q124739 a fc:Place ;
+    rdfs:label "Tijuana"@en ;
+    fc:fetched wdt:P131,
+        wdt:P17 ;
+    wdt:P131 wd:Q2360428 ;
+    wdt:P17 wd:Q96 .
+
+wd:Q1286383 a fc:Person ;
+    rdfs:label "Edmund H. North"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1911-03-12"^^xsd:date .
+
+wd:Q128985 a fc:Person ;
+    rdfs:label "Harold Macmillan"@en ;
+    fc:fetched wdt:P569,
+        wdt:P570 ;
+    wdt:P569 "1894-02-10"^^xsd:date ;
+    wdt:P570 "1986-12-29"^^xsd:date .
+
+wd:Q129857 a fc:Person ;
+    rdfs:label "Francis I of France"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "1547-04-10"^^xsd:date .
+
+wd:Q130586 a fc:Person ;
+    rdfs:label "George IV of the United Kingdom"@en .
+
+wd:Q130843622 a fc:Person ;
+    rdfs:label "Anne Sullivan"@en ;
+    fc:fetched wdt:P569,
+        wdt:P570 .
+
+wd:Q1320403 fc:locatedIn wd:Q30 .
+
+wd:Q133556 a fc:Person ;
+    rdfs:label "Ashley Cole"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569 ;
+    wdt:P19 wd:Q123627 ;
+    wdt:P569 "1980-12-20"^^xsd:date .
+
+wd:Q138576 a fc:Person ;
+    rdfs:label "Bea Arthur"@en ;
+    fc:fetched wdt:P26,
+        wdt:P569,
+        wdt:P570 ;
+    wdt:P26 wd:Q1388109,
+        wd:Q1519933 ;
+    wdt:P569 "1922-05-13"^^xsd:date ;
+    wdt:P570 "2009-04-25"^^xsd:date .
+
+wd:Q1405 a fc:Person ;
+    rdfs:label "Augustus"@en ;
+    fc:fetched wdt:P20,
+        wdt:P569 ;
+    wdt:P20 wd:Q72288 ;
+    wdt:P569 "-0062-09-21"^^xsd:date,
+        "-0062"^^xsd:gYear .
+
+wd:Q1413 a fc:Person ;
+    rdfs:label "Nero"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "0068-06-07"^^xsd:date .
+
+wd:Q1428 a fc:Place ;
+    rdfs:label "Georgia"@en .
+
+wd:Q1569097 a fc:Person ;
+    rdfs:label "Shomu Mukherjee"@en ;
+    fc:fetched wdt:P20,
+        wdt:P570 ;
+    wdt:P20 wd:Q1156 ;
+    wdt:P570 "2008-04-10"^^xsd:date .
+
+wd:Q15897 a fc:Person ;
+    rdfs:label "Amy Winehouse"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "2011-07-23"^^xsd:date .
+
+wd:Q160009 a fc:Person ;
+    rdfs:label "Pink"@en ;
+    fc:fetched wdt:P569,
+        wdt:P570 ;
+    wdt:P569 "1979-09-08"^^xsd:date .
+
+wd:Q1603 a fc:Place ;
+    rdfs:label "Kentucky"@en .
+
+wd:Q16235952 a fc:Person ;
+    rdfs:label "Vic Mensa"@en ;
+    fc:fetched wdt:P570 .
+
+wd:Q16635 a fc:Place ;
+    rdfs:label "Guam"@en .
+
+wd:Q16867338 a fc:Person ;
+    rdfs:label "Jack Falahee"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1989-02-20"^^xsd:date .
+
+wd:Q170606 a fc:Person ;
+    rdfs:label "Eva Mendes"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1974-03-05"^^xsd:date .
+
+wd:Q172684 a fc:Person ;
+    rdfs:label "Aleister Crowley"@en ;
+    fc:fetched wdt:P569,
+        wdt:P570 ;
+    wdt:P569 "1875-10-12"^^xsd:date ;
+    wdt:P570 "1947-12-01"^^xsd:date .
+
+wd:Q179150 a fc:Person ;
+    rdfs:label "Sonny Bono"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1935-02-16"^^xsd:date .
+
+wd:Q18125 a fc:Place ;
+    rdfs:label "Manchester"@en .
+
+wd:Q184785 a fc:Person ;
+    rdfs:label "Anne Rice"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1941-10-04"^^xsd:date .
+
+wd:Q189526 a fc:Person ;
+    rdfs:label "Brian De Palma"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1940-09-11"^^xsd:date .
+
+wd:Q190162 a fc:Person ;
+    rdfs:label "Zoe Saldaña"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1978-06-19"^^xsd:date .
+
+wd:Q205230 a fc:Person ;
+    rdfs:label "Ian Gillan"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1945-08-19"^^xsd:date .
+
+wd:Q207953 a fc:Person ;
+    rdfs:label "Elizabeth of York"@en ;
+    fc:fetched wdt:P26 ;
+    wdt:P26 wd:Q675493 .
+
+wd:Q212068 a fc:Person ;
+    rdfs:label "Jean-Jacques Dessalines"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1758-09-20"^^xsd:date .
+
+wd:Q2150649 a fc:Person ;
+    rdfs:label "R. Stanley Williams"@en ;
+    fc:fetched wdt:P570 .
+
+wd:Q216896 a fc:Person ;
+    rdfs:label "L. Ron Hubbard"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "1986-01-24"^^xsd:date .
+
+wd:Q218279 a fc:Person ;
+    rdfs:label "Zoey Deutch"@en ;
+    fc:fetched wdt:P570 .
+
+wd:Q22117381 a fc:Person ;
+    rdfs:label "Ding Yanyuhang"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569 ;
+    wdt:P19 wd:Q658240 ;
+    wdt:P569 "1993-08-20"^^xsd:date .
+
+wd:Q230138 a fc:Person ;
+    rdfs:label "Tatum O'Neal"@en ;
+    fc:fetched wdt:P26 ;
+    wdt:P26 wd:Q16474 .
+
+wd:Q23016530 a fc:Person ;
+    rdfs:label "David Packouz"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1982-02-16"^^xsd:date .
+
+wd:Q230728 a fc:Person ;
+    rdfs:label "Vera Wang"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1949-06-27"^^xsd:date .
+
+wd:Q231556 a fc:Person ;
+    rdfs:label "Alexandra Daddario"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1986-03-16"^^xsd:date .
+
+wd:Q231690 a fc:Person ;
+    rdfs:label "B. R. Ambedkar"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "1956-12-06"^^xsd:date .
+
+wd:Q234207 a fc:Person ;
+    rdfs:label "Natasha Lyonne"@en ;
+    fc:fetched wdt:P19 ;
+    wdt:P19 wd:Q60 .
+
+wd:Q234356 a fc:Person ;
+    rdfs:label "Janelle Monáe"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569 ;
+    wdt:P19 wd:Q486472 ;
+    wdt:P569 "1985-12-01"^^xsd:date .
+
+wd:Q234644 a fc:Person ;
+    rdfs:label "Elizabeth Olsen"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1989-02-16"^^xsd:date .
+
+wd:Q237817 a fc:Person ;
+    rdfs:label "Justine Bateman"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569 ;
+    wdt:P19 wd:Q1379757 ;
+    wdt:P569 "1966-02-19"^^xsd:date .
+
+wd:Q240082 a fc:Person ;
+    rdfs:label "Seo Joo-hyun"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1991-06-28"^^xsd:date .
+
+wd:Q251865 a fc:Person ;
+    rdfs:label "Duff McKagan"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569 ;
+    wdt:P19 wd:Q5083 ;
+    wdt:P569 "1964-02-05"^^xsd:date .
+
+wd:Q254 a fc:Person ;
+    rdfs:label "Wolfgang Amadeus Mozart"@en ;
+    fc:fetched wdt:P19 ;
+    wdt:P19 wd:Q34713 .
+
+wd:Q255 a fc:Person ;
+    rdfs:label "Ludwig van Beethoven"@en ;
+    fc:fetched wdt:P19 ;
+    wdt:P19 wd:Q586 .
+
+wd:Q2637487 a fc:Person ;
+    rdfs:label "Rob Sheridan"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1979-10-11"^^xsd:date .
+
+wd:Q2643 a fc:Person ;
+    rdfs:label "George Harrison"@en ;
+    fc:fetched wdt:P26,
+        wdt:P569,
+        wdt:P570 ;
+    wdt:P26 wd:Q234074,
+        wd:Q442991 ;
+    wdt:P569 "1943-02-25"^^xsd:date,
+        "1943"^^xsd:gYear ;
+    wdt:P570 "2001-11-29"^^xsd:date .
+
+wd:Q2659353 a fc:Person ;
+    rdfs:label "Augustus Prew"@en ;
+    fc:fetched wdt:P19 ;
+    wdt:P19 wd:Q277162 .
+
+wd:Q26703280 a fc:Person ;
+    rdfs:label "Jack Dylan Grazer"@en ;
+    fc:fetched wdt:P19 ;
+    wdt:P19 wd:Q65 .
+
+wd:Q26926382 a fc:Person ;
+    rdfs:label "Caleb McLaughlin"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "2001-10-13"^^xsd:date .
+
+wd:Q2706805 a fc:Person ;
+    rdfs:label "Taran Killam"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1982-04-01"^^xsd:date .
+
+wd:Q272069 a fc:Person ;
+    rdfs:label "Damon Albarn"@en ;
+    fc:fetched wdt:P26 .
+
+wd:Q2748506 a fc:Person ;
+    rdfs:label "Harris Jayaraj"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1975-01-07"^^xsd:date .
+
+wd:Q280490 a fc:Person ;
+    rdfs:label "Albert S. Ruddy"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569 ;
+    wdt:P19 wd:Q340 ;
+    wdt:P569 "1930-03-28"^^xsd:date .
+
+wd:Q294531 a fc:Person ;
+    rdfs:label "Neil Diamond"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1941-01-24"^^xsd:date .
+
+wd:Q2964775 a fc:Person ;
+    rdfs:label "Chris Kyle"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "2013-02-02"^^xsd:date .
+
 wd:Q29999 a fc:Country ;
     rdfs:label "Kingdom of the Netherlands"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q727 .
 
+wd:Q311093 a fc:Person ;
+    rdfs:label "Cary Elwes"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1962-10-26"^^xsd:date,
+        "1962"^^xsd:gYear .
+
 wd:Q3130 fc:locatedIn wd:Q408 .
+
+wd:Q315051 a fc:Person ;
+    rdfs:label "James Brolin"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569 ;
+    wdt:P19 wd:Q65 ;
+    wdt:P569 "1940-07-18"^^xsd:date .
+
+wd:Q315340 a fc:Person ;
+    rdfs:label "Matt Bomer"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569 ;
+    wdt:P19 wd:Q943352 ;
+    wdt:P569 "1977-10-11"^^xsd:date .
+
+wd:Q319121 a fc:Person ;
+    rdfs:label "Alex Jones"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1974-02-11"^^xsd:date .
+
+wd:Q3304418 a fc:Person ;
+    rdfs:label "Meghan, Duchess of Sussex"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1981-08-04"^^xsd:date .
+
+wd:Q333595 a fc:Person ;
+    rdfs:label "Ricardo Montalbán"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569,
+        wdt:P570 ;
+    wdt:P19 wd:Q386991 ;
+    wdt:P569 "1920-11-25"^^xsd:date ;
+    wdt:P570 "2009-01-14"^^xsd:date .
+
+wd:Q3341932 a fc:Person ;
+    rdfs:label "Nina Jacobson"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1965-09-15"^^xsd:date .
+
+wd:Q33605 a fc:Person ;
+    rdfs:label "Kesha"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1987-03-01"^^xsd:date .
+
+wd:Q37682 a fc:Person ;
+    rdfs:label "Sejong the Great"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "1450-02-26"^^xsd:date,
+        "1450-03-30"^^xsd:date .
+
+wd:Q38193 a fc:Person ;
+    rdfs:label "Arthur Schopenhauer"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1788-02-22"^^xsd:date .
+
+wd:Q3869637 a fc:Place ;
+    rdfs:label "NRG Recording Studios"@en ;
+    fc:fetched wdt:P131,
+        wdt:P17 ;
+    wdt:P131 wd:Q99 ;
+    wdt:P17 wd:Q30 .
+
+wd:Q40248 a fc:Person ;
+    rdfs:label "Julie Bowen"@en ;
+    fc:fetched wdt:P569,
+        wdt:P570 ;
+    wdt:P569 "1970-03-03"^^xsd:date .
+
+wd:Q430932 a fc:Person ;
+    rdfs:label "Scotty Moore"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1931-12-27"^^xsd:date .
+
+wd:Q438580 a fc:Person ;
+    rdfs:label "Sidse Babett Knudsen"@en ;
+    fc:fetched wdt:P570 .
+
+wd:Q439404 a fc:Person ;
+    rdfs:label "Lalla Ward"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1951-06-28"^^xsd:date,
+        "1951"^^xsd:gYear .
+
+wd:Q43999 a fc:Person ;
+    rdfs:label "Saint James the Elder"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569 ;
+    wdt:P19 wd:Q501773 ;
+    wdt:P569 "0001"^^fc:century .
+
+wd:Q44292 a fc:Person ;
+    rdfs:label "Chris Benoit"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "2007-06-24"^^xsd:date .
+
+wd:Q4440 a fc:Person ;
+    rdfs:label "Eric Bana"@en ;
+    fc:fetched wdt:P570 .
+
+wd:Q45229 a fc:Person ;
+    rdfs:label "Zac Efron"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1987-10-18"^^xsd:date .
+
+wd:Q465041 a fc:Person ;
+    rdfs:label "Mamata Banerjee"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1955-01-05"^^xsd:date .
+
+wd:Q467526 a fc:Person ;
+    rdfs:label "Kenny Chesney"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1968-03-26"^^xsd:date .
+
+wd:Q469094 a fc:Person ;
+    rdfs:label "Loretta Sanchez"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1960-01-07"^^xsd:date .
+
+wd:Q47563 a fc:Person ;
+    rdfs:label "Matteo Renzi"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1975-01-11"^^xsd:date .
+
+wd:Q4773428 a fc:Person ;
+    rdfs:label "Anthony Scaramucci"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1964-01-06"^^xsd:date .
+
+wd:Q48 a fc:Place ;
+    rdfs:label "Asia"@en .
+
+wd:Q483429 a fc:Person ;
+    rdfs:label "Jeong Hyeong-don"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1978-02-07"^^xsd:date .
+
+wd:Q49145 a fc:Place ;
+    rdfs:label "New Haven"@en .
+
+wd:Q498430 a fc:Person ;
+    rdfs:label "Dan O'Bannon"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "2009-12-17"^^xsd:date .
+
+wd:Q505689 a fc:Person ;
+    rdfs:label "Andrew Kevin Walker"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1964-08-14"^^xsd:date .
+
+wd:Q507900 a fc:Person ;
+    rdfs:label "Trevor Griffiths"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1935-04-04"^^xsd:date .
+
+wd:Q5106517 a fc:Person ;
+    rdfs:label "Chris Eubank Jr"@en ;
+    fc:fetched wdt:P570 .
+
+wd:Q5334835 a fc:Person ;
+    rdfs:label "Ed Gagliardi"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "2014-05-11"^^xsd:date .
+
+wd:Q553191 a fc:Person ;
+    rdfs:label "Dawood Ibrahim"@en ;
+    fc:fetched wdt:P19,
+        wdt:P569 ;
+    wdt:P19 wd:Q2245536 ;
+    wdt:P569 "1955-12-26"^^xsd:date .
+
+wd:Q555589 a fc:Person ;
+    rdfs:label "Ian Brennan"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1978-04-23"^^xsd:date .
+
+wd:Q569003 a fc:Person ;
+    rdfs:label "Brian Eno"@en .
 
 wd:Q593644 a fc:Occupation ;
     rdfs:label "chemist"@en ;
     fc:broaderClass wd:Q901 .
+
+wd:Q597408 a fc:Place ;
+    rdfs:label "Alfred P. Murrah Federal Building"@en ;
+    fc:fetched wdt:P131,
+        wdt:P17 ;
+    wdt:P131 wd:Q34863 ;
+    wdt:P17 wd:Q30 .
+
+wd:Q6758029 a fc:Person ;
+    rdfs:label "Marcus Bentley"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1967-10-04"^^xsd:date .
+
+wd:Q6846919 a fc:Person ;
+    rdfs:label "Mike Friedrich"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1949-03-27"^^xsd:date .
+
+wd:Q698411 a fc:Person ;
+    rdfs:label "Shannon Lee"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1969-04-19"^^xsd:date .
+
+wd:Q716069 a fc:Person ;
+    rdfs:label "Jiang Wen"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1963-01-05"^^xsd:date .
 
 wd:Q7186 a fc:Person ;
     rdfs:label "Marie Curie"@en ;
@@ -22,13 +576,82 @@ wd:Q7186 a fc:Person ;
     wdt:P19 wd:Q270 ;
     wdt:P570 "1934-07-04"^^xsd:date .
 
+wd:Q726126 a fc:Person ;
+    rdfs:label "Shane Black"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1961-12-16"^^xsd:date .
+
+wd:Q7335662 a fc:Place ;
+    rdfs:label "Ripon College"@en ;
+    fc:fetched wdt:P131,
+        wdt:P17 ;
+    wdt:P131 wd:Q1025333 ;
+    wdt:P17 wd:Q30 .
+
+wd:Q74032 a fc:Person ;
+    rdfs:label "Earl Scruggs"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1924-01-06"^^xsd:date .
+
+wd:Q7491316 a fc:Person ;
+    rdfs:label "Shawn Carlson"@en ;
+    fc:fetched wdt:P19 .
+
 wd:Q756617 a fc:Country ;
     rdfs:label "Kingdom of Denmark"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q1748 .
 
+wd:Q762566 a fc:Person ;
+    rdfs:label "Gory Guerrero"@en ;
+    fc:fetched wdt:P569,
+        wdt:P570 ;
+    wdt:P569 "1921-01-11"^^xsd:date ;
+    wdt:P570 "1990-04-18"^^xsd:date .
+
+wd:Q773853 a fc:Place ;
+    rdfs:label "Venice"@en ;
+    fc:locatedIn wd:Q30 .
+
+wd:Q7899444 a fc:Place ;
+    rdfs:label "Uptown Oklahoma City"@en ;
+    fc:locatedIn wd:Q30 .
+
+wd:Q797848 a fc:Person ;
+    rdfs:label "Babur"@en ;
+    fc:fetched wdt:P20,
+        wdt:P569 ;
+    wdt:P20 wd:Q42941 ;
+    wdt:P569 "1483-02-23"^^xsd:date .
+
+wd:Q819016 a fc:Person ;
+    rdfs:label "Carlos Santana"@en ;
+    fc:fetched wdt:P569 ;
+    wdt:P569 "1947-06-20"^^xsd:date,
+        "1947-07-20"^^xsd:date .
+
+wd:Q838759 a fc:Place ;
+    rdfs:label "Westminster"@en .
+
+wd:Q8605 a fc:Person ;
+    rdfs:label "Simón Bolívar"@en ;
+    fc:fetched wdt:P569,
+        wdt:P570 ;
+    wdt:P569 "1783-07-24"^^xsd:date ;
+    wdt:P570 "1830-12-17"^^xsd:date,
+        "1830"^^xsd:gYear .
+
+wd:Q862508 a fc:Country ;
+    rdfs:label "Trinidad"@en ;
+    fc:fetched wdt:P36 .
+
 wd:Q932261 a fc:City ;
     rdfs:label "Sydney"@en .
+
+wd:Q93349 a fc:Person ;
+    rdfs:label "Bessie Smith"@en ;
+    fc:fetched wdt:P570 ;
+    wdt:P570 "1937-09-26"^^xsd:date .
 
 wd:Q937 a fc:Person ;
     rdfs:label "Albert Einstein"@en ;
@@ -58,6 +681,11 @@ wd:Q937 a fc:Person ;
         wd:Q76346 ;
     wdt:P569 "1879-03-14"^^xsd:date ;
     wdt:P570 "1955-04-18"^^xsd:date .
+
+wd:Q95030 a fc:Person ;
+    rdfs:label "Warren Beatty"@en ;
+    fc:fetched wdt:P26 ;
+    wdt:P26 wd:Q190602 .
 
 wd:Q1000 a fc:Country ;
     rdfs:label "Gabon"@en ;
@@ -129,6 +757,9 @@ wd:Q1025 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q3688 .
 
+wd:Q1025333 rdfs:label "Ripon"@en ;
+    fc:locatedIn wd:Q1537 .
+
 wd:Q1027 a fc:Country ;
     rdfs:label "Mauritius"@en ;
     fc:fetched wdt:P36 ;
@@ -144,7 +775,8 @@ wd:Q1029 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q3889 .
 
-wd:Q1030 a fc:Country ;
+wd:Q1030 a fc:Country,
+        fc:Place ;
     rdfs:label "Namibia"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q3935 .
@@ -169,7 +801,8 @@ wd:Q1037 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q3859 .
 
-wd:Q1039 a fc:Country ;
+wd:Q1039 a fc:Country,
+        fc:Place ;
     rdfs:label "São Tomé and Príncipe"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q3932 .
@@ -229,6 +862,8 @@ wd:Q115 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q3624 .
 
+wd:Q1156 rdfs:label "Mumbai"@en .
+
 wd:Q117 a fc:Country ;
     rdfs:label "Ghana"@en ;
     fc:fetched wdt:P36 ;
@@ -245,6 +880,8 @@ wd:Q1218 a fc:City ;
         wd:Q801 .
 
 wd:Q1231865 rdfs:label "pedagogue"@en .
+
+wd:Q123627 rdfs:label "Stepney"@en .
 
 wd:Q1246 a fc:Country ;
     rdfs:label "Kosovo"@en ;
@@ -286,8 +923,12 @@ wd:Q1362 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q843 .
 
+wd:Q1379757 rdfs:label "Rye"@en .
+
 wd:Q138518 a fc:Place ;
     rdfs:label "Princeton"@en .
+
+wd:Q1388109 rdfs:label "Gene Saks"@en .
 
 wd:Q1435 a fc:City ;
     rdfs:label "Zagreb"@en ;
@@ -334,6 +975,8 @@ wd:Q1519 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q878 .
 
+wd:Q1519933 rdfs:label "Robert Alan Aurthur"@en .
+
 wd:Q1520 a fc:City ;
     rdfs:label "Astana"@en ;
     fc:fetched wdt:P17 ;
@@ -354,7 +997,11 @@ wd:Q1533 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q717 .
 
-wd:Q155 a fc:Country ;
+wd:Q1537 a fc:Place ;
+    rdfs:label "Wisconsin"@en .
+
+wd:Q155 a fc:Country,
+        fc:Place ;
     rdfs:label "Brazil"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q2844 .
@@ -389,6 +1036,8 @@ wd:Q16003550 rdfs:label "pacifist"@en .
 wd:Q1622272 rdfs:label "university teacher"@en .
 
 wd:Q16389557 rdfs:label "philosopher of science"@en .
+
+wd:Q16474 rdfs:label "John McEnroe"@en .
 
 wd:Q1650915 a fc:Occupation ;
     rdfs:label "researcher"@en .
@@ -526,6 +1175,8 @@ wd:Q1899 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q212 .
 
+wd:Q190602 rdfs:label "Annette Bening"@en .
+
 wd:Q191 a fc:Country ;
     rdfs:label "Estonia"@en ;
     fc:fetched wdt:P36 ;
@@ -646,6 +1297,8 @@ wd:Q224 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q1435 .
 
+wd:Q2245536 rdfs:label "Khed"@en .
+
 wd:Q225 a fc:Country ;
     rdfs:label "Bosnia and Herzegovina"@en ;
     fc:fetched wdt:P36 ;
@@ -686,6 +1339,9 @@ wd:Q233 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q23800 .
 
+wd:Q234074 a fc:Person ;
+    rdfs:label "Pattie Boyd"@en .
+
 wd:Q23430 a fc:City ;
     rdfs:label "Ulaanbaatar"@en ;
     fc:fetched wdt:P17 ;
@@ -705,6 +1361,8 @@ wd:Q236 a fc:Country ;
     rdfs:label "Montenegro"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q23564 .
+
+wd:Q2360428 rdfs:label "Tijuana Municipality"@en .
 
 wd:Q23661 a fc:City ;
     rdfs:label "Wellington"@en ;
@@ -786,6 +1444,8 @@ wd:Q27 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q1761 .
 
+wd:Q277162 rdfs:label "Hammersmith"@en .
+
 wd:Q28 a fc:Country ;
     rdfs:label "Hungary"@en ;
     fc:fetched wdt:P36 ;
@@ -818,7 +1478,8 @@ wd:Q2887 a fc:City ;
 
 wd:Q2896489 rdfs:label "patent examiner"@en .
 
-wd:Q29 a fc:Country ;
+wd:Q29 a fc:Country,
+        fc:Place ;
     rdfs:label "Spain"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q2807 .
@@ -842,11 +1503,6 @@ wd:Q298 a fc:Country ;
     rdfs:label "Chile"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q2887 .
-
-wd:Q30 a fc:Country ;
-    rdfs:label "United States"@en ;
-    fc:fetched wdt:P36 ;
-    wdt:P36 wd:Q61 .
 
 wd:Q3001 a fc:City ;
     rdfs:label "Paramaribo"@en ;
@@ -894,6 +1550,7 @@ wd:Q3110 a fc:City ;
 wd:Q3114 a fc:City ;
     rdfs:label "Canberra"@en ;
     fc:fetched wdt:P17 ;
+    fc:locatedIn wd:Q408 ;
     wdt:P17 wd:Q408 .
 
 wd:Q32 a fc:Country ;
@@ -916,10 +1573,13 @@ wd:Q3306 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q804 .
 
-wd:Q34 a fc:Country ;
+wd:Q34 a fc:Country,
+        fc:Place ;
     rdfs:label "Sweden"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q1754 .
+
+wd:Q340 rdfs:label "Montreal"@en .
 
 wd:Q34126 a fc:City ;
     rdfs:label "Funafuti"@en ;
@@ -941,10 +1601,15 @@ wd:Q347 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q1844 .
 
+wd:Q34713 a fc:Place ;
+    rdfs:label "Salzburg"@en .
+
 wd:Q34820 a fc:City ;
     rdfs:label "Santo Domingo"@en ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q786 .
+
+wd:Q34863 rdfs:label "Oklahoma City"@en .
 
 wd:Q35178 a fc:City ;
     rdfs:label "Kuwait City"@en ;
@@ -1233,6 +1898,8 @@ wd:Q3866 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q924 .
 
+wd:Q386991 rdfs:label "Torreón"@en .
+
 wd:Q3870 a fc:City ;
     rdfs:label "Nairobi"@en ;
     fc:fetched wdt:P17 ;
@@ -1423,6 +2090,8 @@ wd:Q42751 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q702 .
 
+wd:Q42941 rdfs:label "Agra"@en .
+
 wd:Q43 a fc:Country ;
     rdfs:label "Turkey"@en ;
     fc:fetched wdt:P36 ;
@@ -1433,17 +2102,27 @@ wd:Q437 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q215 .
 
+wd:Q442991 rdfs:label "Olivia Harrison"@en .
+
 wd:Q45 a fc:Country ;
     rdfs:label "Portugal"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q597 .
+
+wd:Q462184 rdfs:label "Urbana"@en .
 
 wd:Q472 a fc:City ;
     rdfs:label "Sofia"@en ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q219 .
 
+wd:Q486472 rdfs:label "Kansas City"@en .
+
 wd:Q4964182 rdfs:label "philosopher"@en .
+
+wd:Q501773 rdfs:label "Bethsaida"@en .
+
+wd:Q5083 rdfs:label "Seattle"@en .
 
 wd:Q515229 a fc:City ;
     rdfs:label "Ngerulmud"@en ;
@@ -1470,10 +2149,15 @@ wd:Q585 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q20 .
 
+wd:Q586 a fc:Place ;
+    rdfs:label "Bonn"@en .
+
 wd:Q597 a fc:City ;
     rdfs:label "Lisbon"@en ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q45 .
+
+wd:Q60 rdfs:label "New York City"@en .
 
 wd:Q61 a fc:City ;
     rdfs:label "Washington, D.C."@en ;
@@ -1495,12 +2179,15 @@ wd:Q657 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q3659 .
 
+wd:Q658240 rdfs:label "Karamay"@en .
+
 wd:Q664 a fc:Country ;
     rdfs:label "New Zealand"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q23661 .
 
-wd:Q668 a fc:Country ;
+wd:Q668 a fc:Country,
+        fc:Place ;
     rdfs:label "India"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q987 .
@@ -1509,6 +2196,8 @@ wd:Q672 a fc:Country ;
     rdfs:label "Tuvalu"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q34126 .
+
+wd:Q675493 rdfs:label "Henry VII of England"@en .
 
 wd:Q678 a fc:Country ;
     rdfs:label "Tonga"@en ;
@@ -1582,6 +2271,8 @@ wd:Q717 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q1533 .
 
+wd:Q72288 rdfs:label "Nola"@en .
+
 wd:Q727 a fc:City ;
     rdfs:label "Amsterdam"@en ;
     fc:fetched wdt:P17 ;
@@ -1635,7 +2326,8 @@ wd:Q763 a fc:Country ;
 wd:Q76346 a fc:Person ;
     rdfs:label "Mileva Marić"@en .
 
-wd:Q766 a fc:Country ;
+wd:Q766 a fc:Country,
+        fc:Place ;
     rdfs:label "Jamaica"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q34692 .
@@ -1837,7 +2529,8 @@ wd:Q878 a fc:Country ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q1519 .
 
-wd:Q881 a fc:Country ;
+wd:Q881 a fc:Country,
+        fc:Place ;
     rdfs:label "Vietnam"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q1858 .
@@ -1938,6 +2631,8 @@ wd:Q9365 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q863 .
 
+wd:Q943352 rdfs:label "Webster Groves"@en .
+
 wd:Q945 a fc:Country ;
     rdfs:label "Togo"@en ;
     fc:fetched wdt:P36 ;
@@ -1967,11 +2662,6 @@ wd:Q958 a fc:Country ;
     rdfs:label "South Sudan"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q1947 .
-
-wd:Q96 a fc:Country ;
-    rdfs:label "Mexico"@en ;
-    fc:fetched wdt:P36 ;
-    wdt:P36 wd:Q1489 .
 
 wd:Q962 a fc:Country ;
     rdfs:label "Benin"@en ;
@@ -2031,6 +2721,9 @@ wd:Q987 a fc:City ;
     fc:fetched wdt:P17 ;
     wdt:P17 wd:Q668 .
 
+wd:Q99 a fc:Place ;
+    rdfs:label "California"@en .
+
 wd:Q994 a fc:City ;
     rdfs:label "Tbilisi"@en ;
     fc:fetched wdt:P17 ;
@@ -2042,7 +2735,8 @@ wd:Q1050 a fc:Country ;
     wdt:P36 wd:Q101418,
         wd:Q3904 .
 
-wd:Q142 a fc:Country ;
+wd:Q142 a fc:Country,
+        fc:Place ;
     rdfs:label "France"@en ;
     fc:fetched wdt:P36 ;
     wdt:P36 wd:Q90 .
@@ -2077,10 +2771,8 @@ wd:Q334 a fc:City,
     wdt:P17 wd:Q334 ;
     wdt:P36 wd:Q334 .
 
-wd:Q408 a fc:Country ;
-    rdfs:label "Australia"@en ;
-    fc:fetched wdt:P36 ;
-    wdt:P36 wd:Q3114 .
+wd:Q65 a fc:Place ;
+    rdfs:label "Los Angeles"@en .
 
 wd:Q750 a fc:Country ;
     rdfs:label "Bolivia"@en ;
@@ -2103,6 +2795,11 @@ wd:Q854 a fc:Country ;
 wd:Q901 a fc:Occupation ;
     rdfs:label "scientist"@en .
 
+wd:Q96 a fc:Country ;
+    rdfs:label "Mexico"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q1489 .
+
 wd:Q183 a fc:Country,
         fc:Place ;
     rdfs:label "Germany"@en ;
@@ -2121,4 +2818,14 @@ wd:Q258 a fc:Country ;
     wdt:P36 wd:Q37701,
         wd:Q3926,
         wd:Q5465 .
+
+wd:Q408 a fc:Country ;
+    rdfs:label "Australia"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q3114 .
+
+wd:Q30 a fc:Country ;
+    rdfs:label "United States"@en ;
+    fc:fetched wdt:P36 ;
+    wdt:P36 wd:Q61 .
 

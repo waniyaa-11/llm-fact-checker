@@ -53,6 +53,62 @@ def test_leading_preposition_is_not_the_subject():
     assert triples("In 1905 Einstein was a patent clerk.") == [("Einstein", "occupation", "patent clerk")]
 
 
+def test_initials_and_joined_names():
+    assert triples("Albert S. Ruddy is born on March 24, 1930.") == [("Albert S. Ruddy", "birthDate", "March 24, 1930")]
+    assert triples("Sejong the Great died in 1450.") == [("Sejong the Great", "deathDate", "1450")]
+
+
+def test_leading_date_phrases():
+    [claim] = extract_claims("On August 19, 1945, Ian Gillan was born.")
+    assert (claim.subject, claim.relation, claim.date) == ("Ian Gillan", "birthDate", PartialDate(1945, 8, 19))
+    [claim] = extract_claims("1990 was the year Emma Watson was born.")
+    assert (claim.subject, claim.date) == ("Emma Watson", PartialDate(1990))
+    [claim] = extract_claims("On 14 March 1879 Albert Einstein was born.")
+    assert (claim.subject, claim.date) == ("Albert Einstein", PartialDate(1879, 3, 14))
+
+
+def test_comparisons_are_not_dates():
+    assert triples("Gaius Julius Caesar was born after 150 BC.") == []
+
+
+def test_dates_without_year_and_decades():
+    [claim] = extract_claims("Duff McKagan was born on February 5.")
+    assert claim.date == PartialDate(None, 2, 5)
+    [claim] = extract_claims("Smriti Mandhana was born in July.")
+    assert claim.date == PartialDate(None, 7)
+    [claim] = extract_claims("Jeong Hyeong-don was born in the 1970's.")
+    assert (claim.date.year, claim.date.precision) == (1970, 8)
+
+
+def test_negation_is_detected():
+    [claim] = extract_claims("Alexandra Daddario was not born on March 16, 1986.")
+    assert claim.negated and claim.relation == "birthDate"
+    [claim] = extract_claims("Paris is not the capital of Germany.")
+    assert claim.negated and (claim.subject, claim.value) == ("Germany", "Paris")
+
+
+def test_bare_death_claims_any_date():
+    [claim] = extract_claims("Amy Winehouse died.")
+    assert claim.relation == "deathDate" and claim.any_value
+
+
+def test_sentences_about_someone_else_give_no_claims():
+    assert triples("Stomp the Yard stars an American actress born in San Diego.") == []
+    assert triples("The American actor that plays Chumlee was born in 1980.") == []
+    assert triples("Maria Theresa's father died in 1740.") == []
+    assert triples("Brian De Palma is an American citizen.") == []
+
+
+def test_appositives_are_skipped():
+    assert triples("Sonny Bono, whose full name is Salvatore Phillip Bono, was born on February 16, 1935.") == [
+        ("Sonny Bono", "birthDate", "February 16, 1935")]
+
+
+def test_place_names_starting_with_the():
+    assert triples("The University of Illinois at Chicago is located in Jamaica.") == [
+        ("The University of Illinois at Chicago", "locatedIn", "Jamaica")]
+
+
 def test_no_claims_from_opinions_or_noise():
     assert triples("Einstein was the greatest genius who ever lived.") == []
     assert triples("") == []

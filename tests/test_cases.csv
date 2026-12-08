@@ -19,3 +19,13 @@ T17,pronoun,Marie Curie was born in Warsaw. She died in 1934.,SUPPORTED,R1,She r
 T18,invalid,,NO CLAIMS,,empty input
 T19,invalid,Einstein was the greatest genius who ever lived.,NO CLAIMS,,an opinion has no checkable triple
 T20,invalid,asdf qwerty 12345,NO CLAIMS,,gibberish
+T21,negation,Albert Einstein was not born in Ulm.,CONTRADICTED,R9,the positive claim is supported
+T22,negation,Albert Einstein did not die in 1965.,SUPPORTED,R9,the positive claim is contradicted
+T23,date forms,Albert Einstein was born in the 1870s.,SUPPORTED,R8,decade precision
+T24,date forms,"On 14 March 1879, Albert Einstein was born.",SUPPORTED,R1,date at the start of the sentence
+T25,date forms,Albert Einstein was born on March 14.,SUPPORTED,R8,month and day without a year
+T26,normal,Marie Curie died.,SUPPORTED,R1,any recorded death date supports it
+T27,normal,Albert S. Ruddy was born in 1930.,SUPPORTED,R8,name with an initial
+T28,wrong subject,Stomp the Yard stars an actress born in San Diego.,NO CLAIMS,,the person born is not the subject
+T29,normal,Australia's capital is Canberra.,SUPPORTED,R1,possessive word order
+T30,contradiction,Ulm is located in France.,CONTRADICTED,R2,Ulm is in Germany

@@ -166,3 +166,34 @@ def test_r8_year_matches_full_date(relations):
 
 def test_wrong_day_is_contradicted(relations):
     assert check("Albert Einstein was born on 15 March 1879.", relations) == [(CONTRADICTED, ["R2"])]
+
+
+def test_r9_negation_flips_supported(relations):
+    assert check("Albert Einstein was not born in Ulm.", relations) == [(CONTRADICTED, ["R1", "R9"])]
+
+
+def test_r9_negation_flips_contradicted(relations):
+    assert check("Albert Einstein did not die in 1965.", relations) == [(SUPPORTED, ["R2", "R9"])]
+
+
+def test_r9_negation_keeps_unverifiable(relations):
+    assert check("Albert Einstein was never married to Marie Curie.", relations) == [(UNVERIFIABLE, ["R7"])]
+
+
+def test_r8_decade_and_month_day(relations):
+    assert check("Albert Einstein was born in the 1870s.", relations) == [(SUPPORTED, ["R1", "R8"])]
+    assert check("Albert Einstein was born on March 14.", relations) == [(SUPPORTED, ["R1", "R8"])]
+    assert check("Albert Einstein was born in July.", relations) == [(CONTRADICTED, ["R2"])]
+
+
+def test_most_precise_stored_date_wins(relations):
+    STORED[("Q937", "P570")] = [date(1955), date(1955, 4, 18)]
+    try:
+        assert check("Albert Einstein died on July 17, 1955.", relations) == [(CONTRADICTED, ["R2"])]
+        assert check("Albert Einstein died in 1955.", relations) == [(SUPPORTED, ["R1", "R8"])]
+    finally:
+        STORED[("Q937", "P570")] = [date(1955, 4, 18)]
+
+
+def test_any_death_date(relations):
+    assert check("Albert Einstein died.", relations) == [(SUPPORTED, ["R1"])]

@@ -1,0 +1,301 @@
+id,claim,gold,predicted,triples,rules
+110887,"On June 28, 1991, Seohyun was born.",SUPPORTS,SUPPORTS,"(Seohyun, birthDate, 1991-06-28) = SUPPORTED",R1
+132160,Amy Winehouse died.,SUPPORTS,SUPPORTS,"(Amy Winehouse, deathDate, (some date)) = SUPPORTED",R1
+60702,A parent of Jed Whedon was born in the month of August.,REFUTES,NOT ENOUGH INFO,,
+152037,Victoria Palace Theatre is in a subsection located close to the center of London.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+132834,Gamal Abdel Nasser's business was in the capital of Egypt.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+107212,Aphrodite is married to Hera.,NOT ENOUGH INFO,NOT ENOUGH INFO,"(Aphrodite, spouse, Hera) = UNVERIFIABLE",R7
+139433,Elizabeth of York was married to King George.,REFUTES,NOT ENOUGH INFO,"(Elizabeth of York, spouse, King George) = UNVERIFIABLE",R7
+195926,The Hyksos' chief deity became married to a god of the desert.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+120253,Shomu Mukherjee died in Guam.,NOT ENOUGH INFO,REFUTES,"(Shomu Mukherjee, deathPlace, Guam) = CONTRADICTED",R2
+140758,"In 1986, Tatum O'Neal got married.",SUPPORTS,NOT ENOUGH INFO,,
+147979,Justine Bateman was born in 1976.,REFUTES,REFUTES,"(Justine Bateman, birthDate, 1976) = CONTRADICTED",R2
+98274,"Pink was born on September 4, 1970.",REFUTES,REFUTES,"(Pink, birthDate, September 4, 1970) = CONTRADICTED",R2
+60756,Stomp the Yard features an American actress born in 1981 in a prominent role.,SUPPORTS,NOT ENOUGH INFO,,
+193907,"Bea Arthur was born on May 10th, 1920.",REFUTES,REFUTES,"(Bea Arthur, birthDate, May 10th, 1920) = CONTRADICTED",R2
+38080,Tiber Oil Field is located in the Keathley Canyon block 102 of the United States tank of the Gulf of Mexico.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+51281,Aaron Burr was a private citizen.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+181630,Mogadishu is located outside of Somalia.,REFUTES,NOT ENOUGH INFO,,
+174869,The Alfred P. Murrah Federal Building was located in the geographic center of the Oklahoma City metropolitan area.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+172467,"Matteo Renzi was born on January 11th, 1975 in a log cabin.",NOT ENOUGH INFO,SUPPORTS,"(Matteo Renzi, birthDate, January 11th, 1975) = SUPPORTED",R1
+193879,Bea Arthur was married to Bernice Frankel.,NOT ENOUGH INFO,NOT ENOUGH INFO,"(Bea Arthur, spouse, Bernice Frankel) = UNVERIFIABLE",R7
+166635,Anne Rice was born in the 1950's.,REFUTES,REFUTES,"(Anne Rice, birthDate, 1950's) = CONTRADICTED",R2
+191256,Jean-Michel Basquiat died of a pill overdose.,REFUTES,NOT ENOUGH INFO,,
+137644,The American actor that plays Chumlee was born in the early 1980s.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+35219,Ricardo Montalbán died in 1920.,REFUTES,REFUTES,"(Ricardo Montalbán, deathDate, 1920) = CONTRADICTED",R2
+116937,The 16th was the day Shane Black was born.,SUPPORTS,NOT ENOUGH INFO,,
+125398,"Harold Macmillan died on December 29, 1886.",REFUTES,REFUTES,"(Harold Macmillan, deathDate, December 29, 1886) = CONTRADICTED",R2
+108880,"Harold Macmillan was born on Monday February 10, 1894.",REFUTES,SUPPORTS,"(Harold Macmillan, birthDate, February 10, 1894) = SUPPORTED",R1
+132681,Warren Beatty married Trevor Griffiths.,REFUTES,NOT ENOUGH INFO,"(Warren Beatty, spouse, Trevor Griffiths) = UNVERIFIABLE",R7
+194746,L. Ron Hubbard died in the 1980s.,SUPPORTS,SUPPORTS,"(L. Ron Hubbard, deathDate, 1980s) = SUPPORTED","R1,R8"
+65720,Amy Winehouse never died on 23 July 2011.,REFUTES,REFUTES,"NOT (Amy Winehouse, deathDate, 23 July 2011) = CONTRADICTED","R1,R9"
+152055,"Ed Gein's was born and raised until the age of fourteen in Plainfield, Wisconsin.",NOT ENOUGH INFO,NOT ENOUGH INFO,,
+191891,Padua is located within Italy.,SUPPORTS,NOT ENOUGH INFO,,
+71986,Steve Wozniak was born after the Apple II came out.,REFUTES,NOT ENOUGH INFO,,
+119224,Ricardo Montalbán was born in 1920 in France.,NOT ENOUGH INFO,REFUTES,"(Ricardo Montalbán, birthDate, 1920) = SUPPORTED; (Ricardo Montalbán, birthPlace, France) = CONTRADICTED","R1,R8; R2"
+54844,Francis I of France died in September.,REFUTES,REFUTES,"(Francis I of France, deathDate, in September) = CONTRADICTED",R2
+117656,Carlos Santana was born in the 20th century.,SUPPORTS,SUPPORTS,"(Carlos Santana, birthDate, 20th century) = SUPPORTED","R1,R8"
+126196,Wolfgang Amadeus Mozart was married to a woman from his birthplace.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+150946,Tiber Oil Field is located in the Keathley Canyon block 102 of the Mexican sector of the Gulf of Mexico.,REFUTES,NOT ENOUGH INFO,,
+50128,"Harold Macmillan died on Monday December 29, 1986.",SUPPORTS,SUPPORTS,"(Harold Macmillan, deathDate, December 29, 1986) = SUPPORTED",R1
+74760,Julie Bowen was born in 1979.,REFUTES,REFUTES,"(Julie Bowen, birthDate, 1979) = CONTRADICTED",R2
+84858,"Janelle Monáe was born on December 22nd, 2012.",REFUTES,REFUTES,"(Janelle Monáe, birthDate, December 22nd, 2012) = CONTRADICTED",R2
+200288,The screenplay for Natural Born Killers was heavily revised by screenwriter David Veloz.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+108456,"NRG Recording Studios is located in Venice, California.",REFUTES,NOT ENOUGH INFO,"(NRG Recording Studios, locatedIn, Venice) = UNVERIFIABLE","R3,R7"
+151428,"Sonny Bono, whose full name is Salvatore Phillip Bono, was born on February 16, 1935.",SUPPORTS,SUPPORTS,"(Sonny Bono, birthDate, February 16, 1935) = SUPPORTED",R1
+125658,Natasha Lyonne was born in Kentucky.,NOT ENOUGH INFO,REFUTES,"(Natasha Lyonne, birthPlace, Kentucky) = CONTRADICTED",R2
+80590,Elizabeth of York married someone.,SUPPORTS,NOT ENOUGH INFO,,
+202984,No President of Lockheed Martin has been born after 1950.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+161128,"Kesha was born on March 1st, 1987 in a Pasadena, California.",NOT ENOUGH INFO,SUPPORTS,"(Kesha, birthDate, March 1st, 1987) = SUPPORTED",R1
+55615,Stomp the Yard stars an American actor born in 1992.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+85350,"Andrew Kevin Walker was born on Monday August 14, 1964.",SUPPORTS,SUPPORTS,"(Andrew Kevin Walker, birthDate, August 14, 1964) = SUPPORTED",R1
+131550,Luis Fonsi was born in southern Puerto Rico.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+37490,Lebanon is the place in which John Dolmayan was born.,SUPPORTS,NOT ENOUGH INFO,,
+203007,The current Chief Executive Officer of Lockheed Martin was born in Kansas.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+191882,Padua is the capital of the province of Padua and is located 30 miles from Rome.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+97512,Stomp the Yard stars an American actress born in San Diego.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+32487,"Anthony Scaramucci was not born on January 6, 1964.",REFUTES,REFUTES,"NOT (Anthony Scaramucci, birthDate, January 6, 1964) = CONTRADICTED","R1,R9"
+46134,"Seohyun was only born on July 28, 1991.",SUPPORTS,NOT ENOUGH INFO,,
+193882,"Bea Arthur died on April 25th, 2009 in her childhood home.",NOT ENOUGH INFO,SUPPORTS,"(Bea Arthur, deathDate, April 25th, 2009) = SUPPORTED",R1
+157213,Melilla is located on the north coast of Antarctica.,REFUTES,NOT ENOUGH INFO,,
+204338,In the Cretaceous non-avian dogs died out.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+108060,Jennifer Lopez was married at least twice to actor-director Woody Allen.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+174887,"The Alfred P. Murrah Federal Building was only located in Downtown Nevada City, Oklahoma.",NOT ENOUGH INFO,NOT ENOUGH INFO,,
+214270,"DJ Quik was born on July 4th, 1998.",REFUTES,REFUTES,"(DJ Quik, birthDate, July 4th, 1998) = CONTRADICTED",R2
+206458,"Uta Hagan was born on January 14th, 2004.",REFUTES,NOT ENOUGH INFO,"(Uta Hagan, birthDate, January 14th, 2004) = UNVERIFIABLE",R7
+123193,Harris Jayaraj was born in February of 1975.,REFUTES,REFUTES,"(Harris Jayaraj, birthDate, February of 1975) = CONTRADICTED",R2
+224185,The 66th Primetime Emmy Awards was hosted by an American father born in 1973.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+2147,Elizabeth Olsen was born.,SUPPORTS,NOT ENOUGH INFO,,
+61401,Stomp the Yard stars an American actor born in October of 1982.,SUPPORTS,NOT ENOUGH INFO,,
+182705,Nina Jacobson was born in the 20th century.,SUPPORTS,SUPPORTS,"(Nina Jacobson, birthDate, 20th century) = SUPPORTED","R1,R8"
+17333,Chris Benoit died in June 2007.,SUPPORTS,SUPPORTS,"(Chris Benoit, deathDate, June 2007) = SUPPORTED","R1,R8"
+123947,"In Oklahoma, Stephen Hillenburg was born.",SUPPORTS,NOT ENOUGH INFO,,
+187540,Matthew Vaughn was born Matthew David Tyler Vaughn.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+33313,Alex Jones was born in the seventies.,SUPPORTS,NOT ENOUGH INFO,,
+13473,Shane Black was born in January.,REFUTES,REFUTES,"(Shane Black, birthDate, in January) = CONTRADICTED",R2
+135368,Shawn Carlson was born in Spain.,NOT ENOUGH INFO,NOT ENOUGH INFO,"(Shawn Carlson, birthPlace, Spain) = UNVERIFIABLE",R7
+174872,"The Alfred P. Murrah Federal Building was located in Uptown Oklahoma City, Oklahoma.",REFUTES,NOT ENOUGH INFO,"(The Alfred P. Murrah Federal Building, locatedIn, Uptown Oklahoma City) = UNVERIFIABLE","R3,R7"
+185235,Home for the Holidays stars someone who died on a holiday.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+106615,Charles Howard Hinton was born in 1975.,REFUTES,REFUTES,"(Charles Howard Hinton, birthDate, 1975) = CONTRADICTED",R2
+202991,The current Chief Executive Officer of Lockheed Martin was born in December 1953.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+223668,Ludwig van Beethoven was born in the United States.,REFUTES,NOT ENOUGH INFO,,
+26378,Alexandra Daddario was born in the 20th century.,SUPPORTS,SUPPORTS,"(Alexandra Daddario, birthDate, 20th century) = SUPPORTED","R1,R8"
+198432,"In 1788, Arthur Schopenhauer was born.",SUPPORTS,SUPPORTS,"(Arthur Schopenhauer, birthDate, 1788) = SUPPORTED","R1,R8"
+197392,"Simón Bolívar was born on July 24th, 1783 in a log cabin.",NOT ENOUGH INFO,SUPPORTS,"(Simón Bolívar, birthDate, July 24th, 1783) = SUPPORTED",R1
+67879,"Matt Bomer was born on Tuesday October 11, 1977.",NOT ENOUGH INFO,SUPPORTS,"(Matt Bomer, birthDate, October 11, 1977) = SUPPORTED",R1
+197366,"Simón Bolívar was died on July 17th, 1830.",REFUTES,REFUTES,"(Simón Bolívar, deathDate, July 17th, 1830) = CONTRADICTED",R2
+83529,Jack Falahee was born in February and he is unknown.,NOT ENOUGH INFO,SUPPORTS,"(Jack Falahee, birthDate, in February) = SUPPORTED","R1,R8"
+142758,Elizabeth Olsen was born in 1970.,REFUTES,REFUTES,"(Elizabeth Olsen, birthDate, 1970) = CONTRADICTED",R2
+36242,Mud was made before Matthew McConaughey was born.,REFUTES,NOT ENOUGH INFO,,
+93300,Eric Bana died in 1968.,REFUTES,NOT ENOUGH INFO,"(Eric Bana, deathDate, 1968) = UNVERIFIABLE",R7
+119779,"Ashley Cole was born December 20, 1980 in Sweden.",NOT ENOUGH INFO,REFUTES,"(Ashley Cole, birthDate, December 20, 1980) = SUPPORTED; (Ashley Cole, birthPlace, Sweden) = CONTRADICTED",R1; R2
+55259,Elizabeth of York married the queen.,REFUTES,NOT ENOUGH INFO,,
+200291,Natural Born Killers was based upon a true crime novel by Truman Capote.,REFUTES,NOT ENOUGH INFO,,
+205102,Gaius Julius Caesar was only born in 430 BC.,REFUTES,NOT ENOUGH INFO,,
+192853,Ian Brennan was born in 1977.,REFUTES,REFUTES,"(Ian Brennan, birthDate, 1977) = CONTRADICTED",R2
+182685,Nina Jacobson was born in 1966.,REFUTES,REFUTES,"(Nina Jacobson, birthDate, 1966) = CONTRADICTED",R2
+136325,Queen (band) is from the capital of Massachusetts.,REFUTES,NOT ENOUGH INFO,,
+178855,Dawood Ibrahim is originally from the capital city of the Indian state of Maharashtra.,SUPPORTS,NOT ENOUGH INFO,,
+189867,"Augustus Prew was born in Westminster, London, Scotland.",REFUTES,REFUTES,"(Augustus Prew, birthPlace, Westminster) = CONTRADICTED",R2
+191252,Jean-Michel Basquiat died of a cocaine overdose.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+159575,"Dan O'Bannon died on December 17th, 2009.",SUPPORTS,SUPPORTS,"(Dan O'Bannon, deathDate, December 17th, 2009) = SUPPORTED",R1
+194018,Kim Jong-il died in 1982.,REFUTES,REFUTES,"(Kim Jong-il, deathDate, 1982) = CONTRADICTED",R2
+21547,Scream used established and recognizable actors that were born in Tennessee.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+78339,The Adventures of Pluto Nash stars an actor that was born five years before 1961.,SUPPORTS,NOT ENOUGH INFO,,
+99049,"Sidse Babett Knudsen died on November 22nd, 1967.",REFUTES,NOT ENOUGH INFO,"(Sidse Babett Knudsen, deathDate, November 22nd, 1967) = UNVERIFIABLE",R7
+69547,"Jack Dylan Grazer was married in Los Angeles, California.",NOT ENOUGH INFO,NOT ENOUGH INFO,,
+52186,"On February 2, 2013, Chris Kyle died.",SUPPORTS,SUPPORTS,"(Chris Kyle, deathDate, 2013-02-02) = SUPPORTED",R1
+178901,Dawood Ibrahim was born in Namibia.,NOT ENOUGH INFO,REFUTES,"(Dawood Ibrahim, birthPlace, Namibia) = CONTRADICTED",R2
+42933,"Stanley Williams died on December 13, 2005.",SUPPORTS,NOT ENOUGH INFO,"(Stanley Williams, deathDate, December 13, 2005) = UNVERIFIABLE",R7
+53177,"Aleister Crowley died on October 12, 1874.",REFUTES,REFUTES,"(Aleister Crowley, deathDate, October 12, 1874) = CONTRADICTED",R2
+4868,Shannon Lee was born in 1969 and is a Baby Boomer.,NOT ENOUGH INFO,SUPPORTS,"(Shannon Lee, birthDate, 1969) = SUPPORTED","R1,R8"
+215510,Weekly Idol has a host born in April 1978.,REFUTES,NOT ENOUGH INFO,,
+159595,"Dan O'Bannon died on December 17th, 2009 in a car accident.",NOT ENOUGH INFO,SUPPORTS,"(Dan O'Bannon, deathDate, December 17th, 2009) = SUPPORTED",R1
+205121,Gaius Julius Caesar was born after 150 BC.,REFUTES,NOT ENOUGH INFO,,
+44327,Emma Watson was born.,SUPPORTS,NOT ENOUGH INFO,,
+205134,Gaius Julius Caesar died before 30 BC.,SUPPORTS,NOT ENOUGH INFO,,
+89063,Tatum O'Neal was married in 1988.,REFUTES,NOT ENOUGH INFO,,
+226840,Sejong the Great died in 1430.,REFUTES,REFUTES,"(Sejong the Great, deathDate, 1430) = CONTRADICTED",R2
+47885,"Zoey Deutch died on November 10, 1994.",REFUTES,NOT ENOUGH INFO,"(Zoey Deutch, deathDate, November 10, 1994) = UNVERIFIABLE",R7
+225273,Brian De Palma was born in January 1940.,REFUTES,REFUTES,"(Brian De Palma, birthDate, January 1940) = CONTRADICTED",R2
+122348,Wolfgang Amadeus Mozart never married.,REFUTES,NOT ENOUGH INFO,,
+85338,George Harrison was married to Pattie Boyd in 1970.,REFUTES,SUPPORTS,"(George Harrison, spouse, Pattie Boyd) (in 1970) = SUPPORTED",R1
+55152,"Loretta Sanchez was born on January 27, 1960.",REFUTES,REFUTES,"(Loretta Sanchez, birthDate, January 27, 1960) = CONTRADICTED",R2
+49110,Mary of Teck's son married an Australian socialite.,REFUTES,NOT ENOUGH INFO,,
+108198,Alex Jones was born in 1973.,REFUTES,REFUTES,"(Alex Jones, birthDate, 1973) = CONTRADICTED",R2
+123544,David Packouz was born in 1981.,REFUTES,REFUTES,"(David Packouz, birthDate, 1981) = CONTRADICTED",R2
+73190,John Dolmayan was born in a castle.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+140231,B. R. Ambedkar died in 1986.,REFUTES,REFUTES,"(B. R. Ambedkar, deathDate, 1986) = CONTRADICTED",R2
+23196,T2 Trainspotting is set in and around the capital city of Scotland.,SUPPORTS,NOT ENOUGH INFO,,
+193903,"Bea Arthur died on August 22nd, 2001.",REFUTES,REFUTES,"(Bea Arthur, deathDate, August 22nd, 2001) = CONTRADICTED",R2
+123816,"Sonny Bono was born on November 16, 1935.",REFUTES,REFUTES,"(Sonny Bono, birthDate, November 16, 1935) = CONTRADICTED",R2
+45699,"On December 27, 1931, Scotty Moore was born.",SUPPORTS,SUPPORTS,"(Scotty Moore, birthDate, 1931-12-27) = SUPPORTED",R1
+204444,Brad Wilk died before being a drummer for Greta.,REFUTES,NOT ENOUGH INFO,,
+193834,Ed Gagliardi died of cancer.,SUPPORTS,NOT ENOUGH INFO,,
+11398,Henry II of France died in a jousting tournament.,SUPPORTS,NOT ENOUGH INFO,,
+223669,Ludwig van Beethoven was born in St. Petersburg.,REFUTES,REFUTES,"(Ludwig van Beethoven, birthPlace, St) = CONTRADICTED",R2
+56182,Harold Macmillan died in 1986.,SUPPORTS,SUPPORTS,"(Harold Macmillan, deathDate, 1986) = SUPPORTED","R1,R8"
+151957,"Edmund H. North was born June 12, 1911.",REFUTES,REFUTES,"(Edmund H. North, birthDate, June 12, 1911) = CONTRADICTED",R2
+52731,Duff McKagan was born in Vietnam.,NOT ENOUGH INFO,REFUTES,"(Duff McKagan, birthPlace, Vietnam) = CONTRADICTED",R2
+113912,"James, Viscount Severn was born in the 1990s.",REFUTES,REFUTES,"(James, birthDate, 1990s) = CONTRADICTED",R2
+79639,Rob Sheridan was born in 1976.,REFUTES,REFUTES,"(Rob Sheridan, birthDate, 1976) = CONTRADICTED",R2
+191263,Jean-Michel Basquiat died at his art studio.,SUPPORTS,NOT ENOUGH INFO,,
+128931,The Guthrie Theater's first building was designed before Ralph Rapson was born.,REFUTES,NOT ENOUGH INFO,,
+212228,"Gory Guerrero was born on January 1st, 1911.",REFUTES,REFUTES,"(Gory Guerrero, birthDate, January 1st, 1911) = CONTRADICTED",R2
+110749,Chris Eubank Jr. was born.,SUPPORTS,NOT ENOUGH INFO,,
+71441,The American actor that plays Chumlee was born on April.,REFUTES,NOT ENOUGH INFO,,
+94958,Uranium-235 was discovered by a person who died in March 2014.,REFUTES,NOT ENOUGH INFO,,
+161165,"Mamata Banerjee was born on January 5th, 1955 in a log cabin.",NOT ENOUGH INFO,SUPPORTS,"(Mamata Banerjee, birthDate, January 5th, 1955) = SUPPORTED",R1
+52509,Stomp the Yard stars an American actor born in 1982.,SUPPORTS,NOT ENOUGH INFO,,
+90409,Chris Eubank Jr. died in 1989.,REFUTES,NOT ENOUGH INFO,"(Chris Eubank Jr, deathDate, 1989) = UNVERIFIABLE",R7
+75702,Shomu Mukherjee died on a tour of duty.,REFUTES,NOT ENOUGH INFO,,
+207525,"Mel B died before collaborating with Missy ""Misdemeanor"" Elliott.",REFUTES,NOT ENOUGH INFO,,
+195058,"In 1930, Albert S. Ruddy is born.",SUPPORTS,SUPPORTS,"(Albert S. Ruddy, birthDate, 1930) = SUPPORTED","R1,R8"
+200276,The sound design for Natural Born Killers was heavily revised by David Veloz.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+71639,Amy Winehouse died of alcohol poisoning at age 27.,SUPPORTS,NOT ENOUGH INFO,,
+168090,"Jean-Jacques Dessalines was born on October 2nd, 2017.",REFUTES,REFUTES,"(Jean-Jacques Dessalines, birthDate, October 2nd, 2017) = CONTRADICTED",R2
+173714,"Earl Scruggs was born on January 6th, 1924.",SUPPORTS,SUPPORTS,"(Earl Scruggs, birthDate, January 6th, 1924) = SUPPORTED",R1
+200294,The screenplay for Natural Born Killers was heavily revised by writer and director Oliver Stone.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+143832,Julie Bowen died in 1950.,REFUTES,NOT ENOUGH INFO,"(Julie Bowen, deathDate, 1950) = UNVERIFIABLE",R7
+84643,Amy Winehouse died of nicotine poisoning.,REFUTES,NOT ENOUGH INFO,,
+200278,Natural Born Killers is based upon a novel by Thomas Wolfe.,REFUTES,NOT ENOUGH INFO,,
+187315,"Diana, Princess of Wales has yet to be married.",REFUTES,NOT ENOUGH INFO,,
+68698,Aaron Burr married a Secretary of the Treasury.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+180695,Cary Elwes was born in 1962.,SUPPORTS,SUPPORTS,"(Cary Elwes, birthDate, 1962) = SUPPORTED","R1,R8"
+110133,Nero has not died.,REFUTES,REFUTES,"NOT (Nero, deathDate, (some date)) = CONTRADICTED","R1,R9"
+205097,Gaius Julius Caesar died in Spain.,REFUTES,REFUTES,"(Gaius Julius Caesar, deathPlace, Spain) = CONTRADICTED",R2
+181629,Mogadishu is located in a country.,SUPPORTS,NOT ENOUGH INFO,,
+171625,Dave Gibbons was born at a Planet Fitness.,REFUTES,NOT ENOUGH INFO,,
+104617,Jack Falahee was born in 1989 and he is unknown.,REFUTES,SUPPORTS,"(Jack Falahee, birthDate, 1989) = SUPPORTED","R1,R8"
+136326,Pink was born on a farm.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+110280,Argentina's federal capital is Paris.,REFUTES,NOT ENOUGH INFO,,
+184290,Vera Wang was born in March.,REFUTES,REFUTES,"(Vera Wang, birthDate, in March) = CONTRADICTED",R2
+158639,Bill Graham Civic Auditorium was designed after John Galen Howard died.,REFUTES,NOT ENOUGH INFO,,
+142638,"Scotty Moore was born on May 27, 1931.",REFUTES,REFUTES,"(Scotty Moore, birthDate, May 27, 1931) = CONTRADICTED",R2
+193839,"Ed Gagliardi died on May 11, 2014 in the afternoon.",NOT ENOUGH INFO,SUPPORTS,"(Ed Gagliardi, deathDate, May 11, 2014) = SUPPORTED",R1
+22193,Duff McKagan was born on August 5.,REFUTES,REFUTES,"(Duff McKagan, birthDate, August 5) = CONTRADICTED",R2
+35365,"Aleister Crowley was born on December 1, 1948.",REFUTES,REFUTES,"(Aleister Crowley, birthDate, December 1, 1948) = CONTRADICTED",R2
+126773,Uranium-235 was discovered by a person who was born in July.,REFUTES,NOT ENOUGH INFO,,
+147721,Ripon College is located in Wisconsin.,SUPPORTS,SUPPORTS,"(Ripon College, locatedIn, Wisconsin) = SUPPORTED",R3
+103439,James Brolin was born in Georgia.,NOT ENOUGH INFO,REFUTES,"(James Brolin, birthPlace, Georgia) = CONTRADICTED",R2
+204457,Brad Wilk died before starting his career as a drummer.,REFUTES,NOT ENOUGH INFO,,
+71439,Jack Falahee was born in a box.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+191876,Padua is located solely in France.,REFUTES,NOT ENOUGH INFO,,
+3202,Zoe Saldana was born in May of 1978.,REFUTES,REFUTES,"(Zoe Saldana, birthDate, May of 1978) = CONTRADICTED",R2
+131205,Lou Gehrig married the greatest first baseman of all time.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+45400,Jack Falahee was born.,SUPPORTS,NOT ENOUGH INFO,,
+27754,Stephen Hillenburg was born into wealth.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+45964,Peking University is in a unitary sovereign state that's located in East Asia.,REFUTES,NOT ENOUGH INFO,,
+201115,"Marcus Bentley was born on November 5th, 1267.",REFUTES,REFUTES,"(Marcus Bentley, birthDate, November 5th, 1267) = CONTRADICTED",R2
+100245,Julie Bowen was born on March 3.,SUPPORTS,SUPPORTS,"(Julie Bowen, birthDate, March 3) = SUPPORTED","R1,R8"
+12553,Taran Killam wasn't born in April.,REFUTES,REFUTES,"NOT (Taran Killam, birthDate, in April) = CONTRADICTED","R1,R8,R9"
+26132,Aarhus is located on the east coast of the Jutland peninsula.,SUPPORTS,NOT ENOUGH INFO,,
+91371,Gamal Abdel Nasser's funeral was in the capital of Ethiopia.,REFUTES,NOT ENOUGH INFO,,
+178896,Dawood Ibrahim was born in February 1955.,REFUTES,REFUTES,"(Dawood Ibrahim, birthDate, February 1955) = CONTRADICTED",R2
+124189,"On May 19, 1945, Ian Gillan was born.",REFUTES,REFUTES,"(Ian Gillan, birthDate, 1945-05-19) = CONTRADICTED",R2
+44361,Ricardo Montalbán was born in 2009.,REFUTES,REFUTES,"(Ricardo Montalbán, birthDate, 2009) = CONTRADICTED",R2
+10148,Janelle Monáe is American born in Wisconsin.,NOT ENOUGH INFO,REFUTES,"(Janelle Monáe, birthPlace, Wisconsin) = CONTRADICTED",R2
+125185,The Republic of Macedonia is located within Europe.,SUPPORTS,NOT ENOUGH INFO,,
+127197,Trevor Griffiths was born in an outer city area.,REFUTES,NOT ENOUGH INFO,,
+212211,"Gory Guerrero died on April 12th, 1990.",REFUTES,REFUTES,"(Gory Guerrero, deathDate, April 12th, 1990) = CONTRADICTED",R2
+68188,Aleister Crowley was born in 1875.,SUPPORTS,SUPPORTS,"(Aleister Crowley, birthDate, 1875) = SUPPORTED","R1,R8"
+79520,Jack Falahee was born in March.,REFUTES,REFUTES,"(Jack Falahee, birthDate, in March) = CONTRADICTED",R2
+42152,Alexandra Daddario was born in the seventies.,REFUTES,NOT ENOUGH INFO,,
+48416,September was the month the American actor that plays Chumlee was born on.,SUPPORTS,NOT ENOUGH INFO,,
+171087,"In 1951, Lalla Ward was born.",SUPPORTS,SUPPORTS,"(Lalla Ward, birthDate, 1951) = SUPPORTED","R1,R8"
+144489,Zac Efron was born in October of 1987.,SUPPORTS,SUPPORTS,"(Zac Efron, birthDate, October of 1987) = SUPPORTED","R1,R8"
+17334,Chris Benoit died in June 2001.,REFUTES,REFUTES,"(Chris Benoit, deathDate, June 2001) = CONTRADICTED",R2
+47847,"Jack Dylan Grazer was born in Los Angeles, California.",SUPPORTS,SUPPORTS,"(Jack Dylan Grazer, birthPlace, Los Angeles) = SUPPORTED",R1
+193910,Bea Arthur was born under a different name.,SUPPORTS,NOT ENOUGH INFO,,
+20120,Rob Sheridan was born in 1979.,SUPPORTS,SUPPORTS,"(Rob Sheridan, birthDate, 1979) = SUPPORTED","R1,R8"
+3119,The University of Illinois at Chicago is located in Jamaica.,REFUTES,NOT ENOUGH INFO,"(The University of Illinois at Chicago, locatedIn, Jamaica) = UNVERIFIABLE","R3,R7"
+76173,Jennifer Lopez married a minimum of two times.,SUPPORTS,NOT ENOUGH INFO,,
+148121,"Pink died on September 8, 1979.",REFUTES,NOT ENOUGH INFO,"(Pink, deathDate, September 8, 1979) = UNVERIFIABLE",R7
+205122,Gaius Julius Caesar was born in 120 BC.,REFUTES,REFUTES,"(Gaius Julius Caesar, birthDate, 120 BC) = CONTRADICTED",R2
+24910,"Kenny Chesney was born on April 12th, 2011.",REFUTES,REFUTES,"(Kenny Chesney, birthDate, April 12th, 2011) = CONTRADICTED",R2
+109522,Jack Falahee was born in 1999.,REFUTES,REFUTES,"(Jack Falahee, birthDate, 1999) = CONTRADICTED",R2
+194226,"Mike Friedrich was born on March 17, 1949.",REFUTES,REFUTES,"(Mike Friedrich, birthDate, March 17, 1949) = CONTRADICTED",R2
+81480,Matt Bomer was born in Spain.,REFUTES,REFUTES,"(Matt Bomer, birthPlace, Spain) = CONTRADICTED",R2
+228064,Caleb McLaughlin was born in the year of the dragon 2001.,NOT ENOUGH INFO,SUPPORTS,"(Caleb McLaughlin, birthDate, 2001) = SUPPORTED","R1,R8"
+110925,George Harrison married his second wife in 1958.,REFUTES,NOT ENOUGH INFO,,
+124355,"Alexandra Daddario was not born on March 16, 1986.",REFUTES,REFUTES,"NOT (Alexandra Daddario, birthDate, March 16, 1986) = CONTRADICTED","R1,R9"
+179815,"Vic Mensa died June 6, 1993.",REFUTES,NOT ENOUGH INFO,"(Vic Mensa, deathDate, June 6, 1993) = UNVERIFIABLE",R7
+53478,Pink was born in 1979.,SUPPORTS,SUPPORTS,"(Pink, birthDate, 1979) = SUPPORTED","R1,R8"
+3059,Alexandra Daddario was born in 1986.,SUPPORTS,SUPPORTS,"(Alexandra Daddario, birthDate, 1986) = SUPPORTED","R1,R8"
+150258,Maria Theresa's father was born in 1740.,REFUTES,NOT ENOUGH INFO,,
+153372,Meghan Markle was born in July.,REFUTES,REFUTES,"(Meghan Markle, birthDate, in July) = CONTRADICTED",R2
+20926,"On April 4, 1935, Trevor Griffiths was born.",SUPPORTS,SUPPORTS,"(Trevor Griffiths, birthDate, 1935-04-04) = SUPPORTED",R1
+90549,Stanley Williams was a law-abiding citizen without any convictions.,REFUTES,NOT ENOUGH INFO,"(Stanley Williams, occupation, law-abiding citizen without) = UNVERIFIABLE",R7
+173114,Anne Sullivan died in October of 1936.,SUPPORTS,NOT ENOUGH INFO,"(Anne Sullivan, deathDate, October of 1936) = UNVERIFIABLE",R7
+173140,Anne Sullivan was born on April 12 1866.,REFUTES,NOT ENOUGH INFO,"(Anne Sullivan, birthDate, April 12 1866) = UNVERIFIABLE",R7
+70460,David Packouz is unqualified to be an American citizen.,REFUTES,NOT ENOUGH INFO,,
+168625,The Thin Red Line (1998 film) features a performance by an American actor born in 1956.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+99211,Helmand Province has a capital.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+47862,Amancio Ortega was born on a boat.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+219153,Valencia was rejected as the capital of Valencia.,REFUTES,NOT ENOUGH INFO,,
+104129,Bessie Smith died.,SUPPORTS,SUPPORTS,"(Bessie Smith, deathDate, (some date)) = SUPPORTED",R1
+19865,Yemen's temporary capital is Aden.,SUPPORTS,NOT ENOUGH INFO,,
+223664,Ludwig van Beethoven was born in Bonn.,SUPPORTS,SUPPORTS,"(Ludwig van Beethoven, birthPlace, Bonn) = SUPPORTED",R1
+137752,Matthew Gray Gubler married a painter.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+50127,"Harold Macmillan died on December 29, 1986.",SUPPORTS,SUPPORTS,"(Harold Macmillan, deathDate, December 29, 1986) = SUPPORTED",R1
+49908,Port of Spain is the capital of Trinidad and Tobago.,SUPPORTS,REFUTES,"(Trinidad, capital, Port of Spain) = CONTRADICTED",R6
+166633,Anne Rice was born in 1997.,REFUTES,REFUTES,"(Anne Rice, birthDate, 1997) = CONTRADICTED",R2
+19413,Wolfgang Amadeus Mozart was not born in Salzburg.,REFUTES,REFUTES,"NOT (Wolfgang Amadeus Mozart, birthPlace, Salzburg) = CONTRADICTED","R1,R9"
+199758,Tijuana is located in Brazil.,REFUTES,REFUTES,"(Tijuana, locatedIn, Brazil) = CONTRADICTED",R2
+78942,"James Brolin was born on July 18th, 1940.",SUPPORTS,SUPPORTS,"(James Brolin, birthDate, July 18th, 1940) = SUPPORTED",R1
+206449,"January 14th, 2004 is the date when Uta Hagan died.",SUPPORTS,NOT ENOUGH INFO,,
+8823,"Shomu Mukherjee died on April 10, 2008.",SUPPORTS,SUPPORTS,"(Shomu Mukherjee, deathDate, April 10, 2008) = SUPPORTED",R1
+197386,Simón Bolívar was born in 1783.,SUPPORTS,SUPPORTS,"(Simón Bolívar, birthDate, 1783) = SUPPORTED","R1,R8"
+198438,Arthur Schopenhauer was born in 1860.,REFUTES,REFUTES,"(Arthur Schopenhauer, birthDate, 1860) = CONTRADICTED",R2
+9282,Gamal Abdel Nasser's funeral was in the capital of Egypt.,SUPPORTS,NOT ENOUGH INFO,,
+200260,Quentin Tarantino was uncredited among the writers of Natural Born Killers.,REFUTES,NOT ENOUGH INFO,,
+21009,Yara Shahidi was born on a boat.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+27301,NRG Recording Studios is located in California.,SUPPORTS,SUPPORTS,"(NRG Recording Studios, locatedIn, California) = SUPPORTED",R1
+140663,"Mamata Banerjee was born on January 5th, 1955.",SUPPORTS,SUPPORTS,"(Mamata Banerjee, birthDate, January 5th, 1955) = SUPPORTED",R1
+61922,The American actor that plays Chumlee was born on December.,REFUTES,NOT ENOUGH INFO,,
+181616,WGBH-TV is located in the capital of Maine.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+22725,"In Kentucky, the electric chair has been retired except for those whose capital crimes were committed prior to March 31, 1998, and who choose electrocution.",SUPPORTS,NOT ENOUGH INFO,,
+171503,"Jiang Wen was born on January 5, 1963.",SUPPORTS,SUPPORTS,"(Jiang Wen, birthDate, January 5, 1963) = SUPPORTED",R1
+121621,George III was married to the Prince Regent.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+39664,Zac Efron was born in 1785.,REFUTES,REFUTES,"(Zac Efron, birthDate, 1785) = CONTRADICTED",R2
+202981,The current President of Lockheed Martin was born in Brazil.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+154698,Damon Albarn married Brian Eno.,NOT ENOUGH INFO,NOT ENOUGH INFO,"(Damon Albarn, spouse, Brian Eno) = UNVERIFIABLE",R7
+215509,Weekly Idol has a host born in North Korea.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+120026,George Harrison is still married to his first wife.,REFUTES,NOT ENOUGH INFO,,
+191246,Jean-Michel Basquiat died of a heart attack.,REFUTES,NOT ENOUGH INFO,,
+198422,Arthur Schopenhauer was born in the 1700's.,SUPPORTS,REFUTES,"(Arthur Schopenhauer, birthDate, 1700's) = CONTRADICTED",R2
+200262,Quentin Tarantino's original screenplay was the basis for the film Natural Born Killers.,SUPPORTS,NOT ENOUGH INFO,,
+195823,Jeong Hyeong-don was born in the 1970's.,SUPPORTS,SUPPORTS,"(Jeong Hyeong-don, birthDate, 1970's) = SUPPORTED","R1,R8"
+162213,Ding Yanyuhang was born in May of 1993.,REFUTES,REFUTES,"(Ding Yanyuhang, birthDate, May of 1993) = CONTRADICTED",R2
+175657,Fabian Nicieza was born with 6 toes on his left foot.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+58078,"James, Viscount Severn was born in Manchester.",NOT ENOUGH INFO,REFUTES,"(James, birthPlace, Manchester) = CONTRADICTED",R2
+45217,Augustus died in 14 AD.,SUPPORTS,NOT ENOUGH INFO,,
+212340,"Mary-Kate Olsen and Ashley Olsen were born on June 11th, 1999.",REFUTES,REFUTES,"(Mary-Kate Olsen, birthDate, June 11th, 1999) = CONTRADICTED",R2
+187549,Matthew Vaughn was born in a hospital.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+36451,NRG Recording Studios is located in a hospital.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+187119,Eva Mendes was born in 1999.,REFUTES,REFUTES,"(Eva Mendes, birthDate, 1999) = CONTRADICTED",R2
+166632,Anne Rice was born in the United States of America.,SUPPORTS,NOT ENOUGH INFO,,
+41980,Aphrodite is married to the Greek god of blacksmiths.,SUPPORTS,NOT ENOUGH INFO,,
+86222,"James, Viscount Severn was born in the 2000s.",SUPPORTS,REFUTES,"(James, birthDate, 2000s) = CONTRADICTED",R2
+106038,Tatum O'Neal married Maria Sharapova.,NOT ENOUGH INFO,NOT ENOUGH INFO,"(Tatum O'Neal, spouse, Maria Sharapova) = UNVERIFIABLE",R7
+109834,Trevor Griffiths was born on Mars.,REFUTES,NOT ENOUGH INFO,,
+195079,Albert S. Ruddy is born in the north.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+130835,Babur died in Asia.,NOT ENOUGH INFO,REFUTES,"(Babur, deathPlace, Asia) = CONTRADICTED",R2
+71687,David Packouz was born in 1989.,REFUTES,REFUTES,"(David Packouz, birthDate, 1989) = CONTRADICTED",R2
+102793,Henry II of France died in a tournament devoted to celebrating the Peace of Cateau-Cambrésis.,SUPPORTS,NOT ENOUGH INFO,,
+77480,"Neil Diamond was not born on January 24th, 1941.",REFUTES,REFUTES,"NOT (Neil Diamond, birthDate, January 24th, 1941) = CONTRADICTED","R1,R9"
+129127,George Harrison was married to an English model and actress.,NOT ENOUGH INFO,NOT ENOUGH INFO,,
+43621,"Seohyun was born on April 28, 1991.",REFUTES,REFUTES,"(Seohyun, birthDate, April 28, 1991) = CONTRADICTED",R2
+174883,"In Downtown Oklahoma City, Oklahoma, the Alfred P. Murrah Federal Building was located.",SUPPORTS,NOT ENOUGH INFO,,
+97377,Justine Bateman was born in Detroit.,NOT ENOUGH INFO,REFUTES,"(Justine Bateman, birthPlace, Detroit) = CONTRADICTED",R2
+162214,Ding Yanyuhang was born in August in New Haven.,NOT ENOUGH INFO,REFUTES,"(Ding Yanyuhang, birthDate, in August) = SUPPORTED; (Ding Yanyuhang, birthPlace, New Haven) = CONTRADICTED","R1,R8; R2"
+76710,Zac Efron is a citizen of the United States.,SUPPORTS,NOT ENOUGH INFO,,
+54410,"Babur was born on February 14, 1483.",SUPPORTS,REFUTES,"(Babur, birthDate, February 14, 1483) = CONTRADICTED",R2
+46641,Shomu Mukherjee died of a zebra attack.,REFUTES,NOT ENOUGH INFO,,
+195056,"Albert S. Ruddy is born on March 24, 1930.",REFUTES,REFUTES,"(Albert S. Ruddy, birthDate, March 24, 1930) = CONTRADICTED",R2
+156075,Aarhus is located on the west coast of the Jutland peninsula.,REFUTES,NOT ENOUGH INFO,,
+69,David Packouz was born in 1982.,SUPPORTS,SUPPORTS,"(David Packouz, birthDate, 1982) = SUPPORTED","R1,R8"
+200296,Natural Born Killers was based upon Tarantino's original screenplay without revision.,REFUTES,NOT ENOUGH INFO,,
+195078,Albert S. Ruddy is not born in India.,SUPPORTS,SUPPORTS,"NOT (Albert S. Ruddy, birthPlace, India) = SUPPORTED","R2,R9"
+61327,Shane Black was born in 1962.,REFUTES,REFUTES,"(Shane Black, birthDate, 1962) = CONTRADICTED",R2
+19866,Yemen's temporary capital is not Aden.,REFUTES,NOT ENOUGH INFO,,

@@ -226,3 +226,6 @@ __marimo__/
 kb/claims.ttl
 data/*.jsonl
 
+results/fever_run.log
+report/report.html
+

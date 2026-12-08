@@ -70,7 +70,8 @@ facts it derived (e.g. `wd:Q3012 fc:locatedIn wd:Q183`, Ulm is in Germany).
 | R5 | A dated event (marriage, citizenship) before birth or after death -> CONTRADICTED |
 | R6 | A capital must lie inside its country -> otherwise CONTRADICTED |
 | R7 | Open world: no evidence is not counter-evidence -> UNVERIFIABLE |
-| R8 | Dates are compared at the coarser precision ("1879" matches 1879-03-14) |
+| R8 | Dates are compared at the coarser precision ("1879" and "the 1870s" match 1879-03-14; "March 14" compares month and day) |
+| R9 | Negation: "X was not born in Y" flips SUPPORTED and CONTRADICTED; UNVERIFIABLE stays |
 
 ## Set up (Windows, Python 3.11+)
 
@@ -95,7 +96,9 @@ If `activate` is blocked, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSign
 | Preload ~200 countries and capitals into the KB | `python build_kb.py` |
 | Query the local KB | `python -m factchecker --query queries/q6_local_contradicted_claims.rq` |
 | Query with the OWL 2 RL reasoner | `python -m factchecker --query queries/q7_local_inferred_birthplaces.rq --reason` |
-| FEVER evaluation (see `data/README.md`) | `python evaluate.py data/shared_task_dev.jsonl --limit 200` |
+| KRR demonstration: facts, 7 queries, one example per rule (writes `results/krr_demo.md`) | `python demo_krr.py` |
+| FEVER evaluation (see `data/README.md`; writes `results/fever_report.txt`) | `python evaluate.py data/shared_task_dev.jsonl --limit 300` |
+| Report: screenshots, then the PDF (needs `pip install -r report/requirements.txt` and Microsoft Edge) | `python report/capture_screenshots.py` then `python report/build_report.py` |
 
 Queries `q1`-`q5` in `queries/` run on Wikidata: paste them into
 https://query.wikidata.org. Queries `q6`-`q7` run on our local knowledge base.
@@ -111,12 +114,13 @@ app.py                      Streamlit web app
 build_kb.py                 preload countries and capitals
 evaluate.py                 FEVER accuracy, per-label P/R/F1, confusion matrix
 run_test_cases.py           hand-written test suite -> results/test_results.csv
+demo_krr.py                 KRR demonstration -> results/krr_demo.md
 factchecker/
-  extractor.py              text -> claims (sentence patterns)
+  extractor.py              text -> claims (sentence patterns, negation, dates)
   linker.py                 names -> Wikidata items
   wikidata.py               SPARQL endpoint + search API, with cache
   kb.py                     RDF knowledge base, reads the ontology
-  rules.py                  rules R1-R8
+  rules.py                  rules R1-R9
   dates.py                  dates with precision
   pipeline.py               runs the steps in order
 kb/ontology.ttl             classes, relations, axioms
@@ -124,6 +128,8 @@ kb/facts.ttl                downloaded + derived facts (grows)
 queries/                    SPARQL queries for the KRR demonstration
 tests/                      pytest tests + test_cases.csv
 data/                       FEVER download instructions
+results/                    test, FEVER and KRR-demo outputs (evidence for the report)
+report/                     report builder, screenshots, report.pdf
 ```
 
 ## Suggested split of work

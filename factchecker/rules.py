@@ -3,6 +3,7 @@
 R1-R3 and R6-R8 check one claim against the knowledge base; their behaviour
 comes from axioms in kb/ontology.ttl (closedWorld, property chains, inverse).
 R4-R5 are temporal rules that look at all claims about the same person.
+R9 flips the verdict of a negated claim ("was not born in ...").
 """
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Protocol
 
-from .dates import PRECISION_NAMES, PartialDate, is_before, same_date
+from .dates import PRECISION_NAMES, PartialDate, compare_dates, is_before
 from .extractor import Claim
 from .kb import RelationInfo, Value
 from .linker import Entity
@@ -34,7 +35,9 @@ RULES = {
     "R7": "Open world: no evidence is not counter-evidence. Unknown entities, missing values and "
           "mismatches on open-world relations (occupation, spouse, citizenship) -> UNVERIFIABLE.",
     "R8": "Date precision: dates are compared at the coarser of the two precisions, so "
-          "'1879' matches 1879-03-14.",
+          "'1879' matches 1879-03-14 and 'the 1970s' matches 1978; 'February 5' compares month and day.",
+    "R9": "Negation: 'X was not born in Y' is CONTRADICTED when 'X was born in Y' is SUPPORTED, "
+          "and SUPPORTED when it is CONTRADICTED; UNVERIFIABLE stays UNVERIFIABLE.",
 }
 
 
@@ -67,27 +70,58 @@ def check_claim(claim: Claim, subject: Entity | None, rel: RelationInfo, facts: 
                        f"'{claim.subject}' was not found in Wikidata as a {rel.subject_kind}, "
                        "so there is no evidence either way.")
     if rel.value_kind == "date":
-        return _check_date(claim, subject, rel, facts)
-    return _check_item(claim, subject, rel, facts)
+        verdict = _check_date(claim, subject, rel, facts)
+    else:
+        verdict = _check_item(claim, subject, rel, facts)
+    return negate(verdict) if claim.negated else verdict
+
+
+def negate(verdict: Verdict) -> Verdict:
+    """Rule R9: the verdict of 'not P' from the verdict of P."""
+    flipped = {SUPPORTED: CONTRADICTED, CONTRADICTED: SUPPORTED}.get(verdict.label)
+    if flipped is None:
+        verdict.explanation = f"The claim is negated, but the positive claim is unverifiable: {verdict.explanation}"
+        return verdict
+    verdict.label = flipped
+    verdict.rules.append("R9")
+    verdict.explanation = (f"The claim is negated ('not'), so it is {flipped} because the positive "
+                           f"claim is {'SUPPORTED' if flipped == CONTRADICTED else 'CONTRADICTED'}: "
+                           f"{verdict.explanation}")
+    return verdict
 
 
 def _check_date(claim: Claim, subject: Entity, rel: RelationInfo, facts: Facts) -> Verdict:
-    if claim.date is None:
-        return Verdict(UNVERIFIABLE, ["R7"], f"Could not read a date from '{claim.value}'.")
     stored = [v.date for v in facts.values(subject.qid, rel) if v.date]
     evidence = [f"Wikidata: {subject} - {rel.label} - {d}" for d in stored]
+    if claim.any_value:  # "X died." only claims that some date exists
+        if stored:
+            return Verdict(SUPPORTED, ["R1"], f"Wikidata records a {rel.label} for {subject}: {_join(stored)}.",
+                           evidence)
+        return Verdict(UNVERIFIABLE, ["R7"],
+                       f"Wikidata records no {rel.label} for {subject}; that does not prove the opposite.")
+    if claim.date is None:
+        return Verdict(UNVERIFIABLE, ["R7"], f"Could not read a date from '{claim.value}'.")
     if not stored:
         return Verdict(UNVERIFIABLE, ["R7"],
                        f"Wikidata has no {rel.label} for {subject}; missing evidence is not counter-evidence.")
-    for d in stored:
-        equal, precision = same_date(claim.date, d)
+    # Compare with the most precise values only: if Wikidata has both "1830" and 1830-12-17,
+    # "July 17, 1830" must not match the year-only value.
+    best = max(d.precision for d in stored)
+    comparable = False
+    for d in [d for d in stored if d.precision == best]:
+        equal, precision = compare_dates(claim.date, d)
+        comparable = comparable or equal is not None
         if equal:
             rules, note = ["R1"], ""
-            if precision < max(claim.date.precision, d.precision):
+            if claim.date.year is None or precision < max(claim.date.precision, d.precision):
                 rules.append("R8")
-                note = f" (compared at {PRECISION_NAMES[precision]} precision)"
+                note = f" (compared at {PRECISION_NAMES.get(precision, 'day')} precision)"
             return Verdict(SUPPORTED, rules,
                            f"The claimed {rel.label} {claim.date} matches Wikidata's {d}{note}.", evidence)
+    if not comparable:
+        return Verdict(UNVERIFIABLE, ["R8", "R7"],
+                       f"Wikidata's {rel.label} ({_join(stored)}) is too imprecise to compare with {claim.date}.",
+                       evidence)
     if rel.closed_world:
         return Verdict(CONTRADICTED, ["R2"],
                        f"A person has one {rel.label}; Wikidata records {_join(stored)}, not {claim.date}.",
@@ -157,6 +191,8 @@ def _check_item(claim: Claim, subject: Entity, rel: RelationInfo, facts: Facts) 
 
 # ------------------------------------------------------- temporal rules
 def lifespan_problem(birth: PartialDate, death: PartialDate) -> str | None:
+    if birth.year is None or death.year is None:
+        return None
     if is_before(death, birth):
         return f"death ({death}) comes before birth ({birth})"
     if death.year - birth.year > MAX_LIFESPAN:
@@ -182,8 +218,10 @@ def apply_temporal_rules(results: list, facts: Facts) -> None:
         groups[r.subject.qid if r.subject else f"text:{r.claim.subject}"].append(r)
 
     for group in groups.values():
-        births = [r for r in group if r.claim.relation == "birthDate" and r.claim.date]
-        deaths = [r for r in group if r.claim.relation == "deathDate" and r.claim.date]
+        # only positive, dated claims assert a lifespan
+        def dated(relation: str) -> list:
+            return [r for r in group if r.claim.relation == relation and r.claim.date and not r.claim.negated]
+        births, deaths = dated("birthDate"), dated("deathDate")
 
         # R4: the paragraph's own birth and death dates must be in order
         for b in births:
@@ -194,7 +232,7 @@ def apply_temporal_rules(results: list, facts: Facts) -> None:
                                   keep_supported=True)
 
         # R5: dated events must fall inside the lifespan (Wikidata's, else the paragraph's)
-        events = [r for r in group if r.claim.event_date]
+        events = [r for r in group if r.claim.event_date and not r.claim.negated]
         if not events:
             continue
         subject = events[0].subject
