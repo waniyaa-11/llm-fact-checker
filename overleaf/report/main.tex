@@ -1,8 +1,7 @@
 % =====================================================================
 %  LLM Hallucination Fact-Checker -- CS-348 semester project report
 %  Compile with pdfLaTeX (Overleaf default). All numbers come from the
-%  project's result files: results/test_results.csv, results/fever_report.txt,
-%  results/krr_demo.md (https://github.com/waniyaa-11/llm-fact-checker).
+%  project's result files (results/ in the GitHub repository).
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -14,18 +13,16 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
-\usepackage{longtable}
 \usepackage{array}
 \usepackage{amsmath,amssymb}
-\usepackage[dvipsnames,table]{xcolor}
+\usepackage[dvipsnames]{xcolor}
 \usepackage{caption}
 \usepackage{enumitem}
 \usepackage{listings}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usetikzlibrary{arrows.meta,fit,backgrounds}
 \usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
 
-% ---------- small helpers ----------
 \newcommand{\code}[1]{\texttt{#1}}
 \definecolor{supcol}{HTML}{1F7A4D}
 \definecolor{concol}{HTML}{B42318}
@@ -34,17 +31,13 @@
 \newcommand{\CON}{\textcolor{concol}{\textsf{\small CONTRADICTED}}}
 \newcommand{\UNV}{\textcolor{unvcol}{\textsf{\small UNVERIFIABLE}}}
 \newcommand{\NOC}{\textsf{\small NO CLAIMS}}
-\newcommand{\FS}{\textcolor{supcol}{\textsf{\small SUPPORTS}}}
-\newcommand{\FR}{\textcolor{concol}{\textsf{\small REFUTES}}}
-\newcommand{\FN}{\textcolor{unvcol}{\textsf{\small NOT ENOUGH INFO}}}
-\newcommand{\vd}{\vdash}
 
 \lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, columns=fullflexible,
         frame=single, rulecolor=\color{black!25}, backgroundcolor=\color{black!3},
-        xleftmargin=4pt, xrightmargin=4pt, aboveskip=8pt, belowskip=4pt}
-\setlist{itemsep=2pt, topsep=4pt}
+        aboveskip=6pt, belowskip=2pt}
+\setlist{itemsep=1pt, topsep=3pt}
 \captionsetup{font=small, labelfont=bf}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
 
 \hypersetup{pdftitle={LLM Hallucination Fact-Checker}, pdfauthor={Group 7: Syed Ali Asghar, Waniya Khan, Duaa Amna Durrani}}
 
@@ -85,255 +78,130 @@ Lab instructor: & Mr.\ Ahmed Tareen \\
 {\small Code: \url{https://github.com/waniyaa-11/llm-fact-checker}\par}
 \end{titlepage}
 
-\tableofcontents
-\newpage
-
 % ============================== ABSTRACT ==============================
 \section*{Abstract}
-\addcontentsline{toc}{section}{Abstract}
-Large language models (LLMs) write fluent text that can contain false statements of fact, often called
-hallucinations. We built a fact-checker that reads an LLM-generated paragraph, extracts its factual claims about
-people and places as subject--relation--value triples, grounds them in Wikidata through its public SPARQL endpoint,
-and judges each claim with nine explicit rules. The relations are declared in an OWL ontology whose axioms
-(closed-world annotations, property chains over transitive relations and an inverse sub-property) decide how the
-rules behave. Every claim is labelled \SUP, \CON{} or \UNV{} together with the Wikidata evidence and the rules that
-fired. The system passes 38 offline unit tests and 30 of 30 hand-written test cases against live Wikidata. On a
-random sample of 300 in-domain claims from the FEVER development set it reaches an accuracy of 54.7\%
-(majority-class baseline 46.0\%), and 71.2\% on the 163 claims from which it extracted at least one triple. The main
-error sources are claims whose wording the extractor does not cover and claims that FEVER, judging only from
-Wikipedia text, marks as unverifiable while Wikidata can decide them.
+Large language models (LLMs) write fluent text that can contain false facts. Our system reads an LLM-generated
+paragraph, extracts its claims about people and places as triples, checks them against Wikidata through SPARQL, and
+labels each one \SUP, \CON{} or \UNV{} using nine explicit rules driven by an OWL ontology. Every verdict comes with
+its evidence and the rules that fired. The system passes 38 unit tests and 30 of 30 live test cases. On 300 in-domain
+FEVER claims it reaches 54.7\% accuracy (majority baseline 46.0\%), and 71.2\% on the 163 claims it could parse.
 
 % ============================== 1 INTRODUCTION ==============================
 \section{Introduction}
-\subsection{Background}
-LLMs are now used to draft answers, summaries and articles. Their output reads well but is produced by predicting
-likely text, not by consulting a source, so it can state wrong dates, places or relationships with full
-confidence~\cite{ji2023}. Checking such statements by hand is slow. Structured knowledge bases such as
-Wikidata~\cite{wikidata} already hold many of these facts in machine-readable form, which makes automatic checking
-possible.
+\paragraph{Background and problem.} LLMs predict likely text instead of looking facts up, so they can state wrong
+dates, places or relationships with full confidence~\cite{ji2023}. Given an LLM-generated paragraph, our goal is to
+decide for each factual claim whether a structured knowledge base supports it, contradicts it, or lacks the
+information, and to show why.
 
-\subsection{Problem statement}
-Given a paragraph produced by an LLM, decide for each factual claim about a person or a place whether a trusted
-structured knowledge base supports it, contradicts it, or does not contain enough information, and show the evidence
-and the reasoning behind each decision.
+\paragraph{Motivation and relevance to KRR.} A fact-checker is useful only if its verdicts can be inspected. KRR
+provides this: claims become triples in the same data model as Wikidata~\cite{wikidata}, the meaning of each relation
+is written in an ontology, and verdicts follow from named rules. The task needs core KRR ideas: closed- versus
+open-world reasoning, transitive inference, consistency constraints and negation.
 
-\subsection{Motivation and relevance to KRR}
-A fact-checker is only useful if its verdicts can be trusted and inspected. Knowledge representation and reasoning
-gives exactly that: claims become triples in the same data model as the knowledge base, the meaning of each relation
-is written down in an ontology, and verdicts follow from named rules that can be read, tested and explained. The
-problem also needs typical KRR distinctions: the closed-world versus the open-world assumption (is a missing fact
-false or unknown?), transitive reasoning (born in Ulm implies born in Germany), consistency constraints (a person dies
-after being born) and negation.
+\paragraph{Objectives.} (1) Model people and places as an OWL ontology mapped to Wikidata; (2) extract claims as
+triples, including dates of mixed precision and negation; (3) implement at least five explainable rules; (4) provide a
+working web app and command-line interface; (5) evaluate with tests and the FEVER dataset~\cite{fever}.
 
-\subsection{Objectives}
-\begin{enumerate}
-  \item Represent the people-and-places domain as an OWL ontology mapped to Wikidata properties.
-  \item Extract claims from free text as triples, including dates of mixed precision and negated claims.
-  \item Implement at least five reasoning rules that judge claims and explain every verdict with evidence.
-  \item Provide a working interface (web app and command line) and a local, queryable knowledge base.
-  \item Evaluate the system with unit tests, a hand-written test suite and the public FEVER dataset~\cite{fever}.
-\end{enumerate}
-
-\subsection{Intended users, scope and limitations}
-Intended users are students, journalists and developers who want to check LLM output quickly, and teachers who want
-to show why an answer is wrong. The scope is deliberately narrow: English sentences about people (birth and death
-dates and places, occupation, spouse, citizenship) and places (capital, located in), nine relations in total. Claims
-of other kinds are ignored rather than guessed. Section~\ref{sec:limits} lists the limitations.
+\paragraph{Scope.} English sentences about people (birth, death, occupation, spouse, citizenship) and places
+(capital, located in): nine relations. Other claims are ignored rather than guessed. Intended users are students,
+teachers, journalists and developers who check LLM output.
 
 % ============================== 2 RELATED WORK ==============================
 \section{Related Work and Background}
-\subsection{Automated fact-checking}
-Automated fact-checking is usually split into finding check-worthy claims, retrieving evidence and predicting a
-verdict~\cite{guo2022}. ClaimBuster~\cite{claimbuster} scores sentences for check-worthiness. The FEVER shared
-task~\cite{fever} provides 185,445 claims written from Wikipedia and labelled SUPPORTS, REFUTES or NOT ENOUGH INFO,
-the same three outcomes our system produces; most FEVER systems retrieve Wikipedia sentences and classify them with
-neural models, which are accurate but hard to explain.
-
-\subsection{Fact-checking with knowledge graphs}
-Ciampaglia et al.~\cite{ciampaglia} showed that the truth of a simple statement can be estimated from paths between
-its subject and object in a knowledge graph. Our rule R3 is a symbolic version of this idea restricted to paths along
-one transitive relation, so its answers are exact and explainable rather than scored.
-
-\subsection{Hallucination and factuality of LLM output}
-Ji et al.~\cite{ji2023} survey hallucination in natural-language generation. FActScore~\cite{factscore} splits long
-LLM answers into atomic facts and checks each against a knowledge source, the same decomposition our extractor
-performs with triples.
-
-\subsection{KRR techniques and tools used}
-We use RDF~\cite{rdf} as the data model, OWL~2~\cite{owl2} for the ontology (its RL profile allows rule-based
-materialisation of entailments), SPARQL~1.1~\cite{sparql} for queries, and Wikidata~\cite{wikidata} as the knowledge
-source. The closed-world assumption treats every fact not in the database as false~\cite{reiter}; Wikidata and OWL
-follow the open-world assumption. Our ontology marks per relation which assumption applies
-(Section~\ref{sec:ontology}). The implementation uses RDFLib, owlrl and Streamlit~\cite{software}.
+Automated fact-checking is usually split into claim detection, evidence retrieval and verdict
+prediction~\cite{guo2022}. FEVER~\cite{fever} labels 185,445 Wikipedia-based claims as SUPPORTS, REFUTES or NOT ENOUGH
+INFO, the same three outcomes we produce; most FEVER systems use neural classifiers that are accurate but hard to
+explain. Ciampaglia et al.~\cite{ciampaglia} judge statements by paths in a knowledge graph; our rule R3 is a symbolic,
+exact version along one transitive relation. FActScore~\cite{factscore} splits LLM output into atomic facts, as our
+extractor does with triples. We use RDF~\cite{rdf}, OWL~2~RL~\cite{owl2} and SPARQL~1.1~\cite{sparql}; the
+closed-world assumption~\cite{reiter} is applied only where the ontology says so.
 
 % ============================== 3 KR DESIGN ==============================
 \section{Knowledge Representation Design}
-\subsection{Choice of representation}
-We chose RDF triples with an OWL ontology rather than Prolog facts or a property graph because the knowledge source,
-Wikidata, is itself an RDF graph: a fetched fact can be stored unchanged (\code{wd:Q937 wdt:P19 wd:Q3012},
-``Einstein's place of birth is Ulm''), the ontology can state that our relation \code{fc:birthPlace} is equivalent to
-\code{wdt:P19}, and the same SPARQL language queries both. OWL also has ready-made constructs for what the domain
-needs: transitive properties, property chains and inverse properties.
-
-\subsection{Ontology}\label{sec:ontology}
-The ontology (\code{kb/ontology.ttl}, 142 triples) defines the classes Person, Place, Country and City (subclasses of
-Place) and Occupation, plus the classes Claim and Verdict used to record results. Table~\ref{tab:relations} lists the
-nine relations that can be checked. Three kinds of axioms carry the reasoning: the annotation \code{fc:closedWorld}
-says whether a different value contradicts a claim (R2) or only leaves it unverifiable (R7);
-\code{owl:propertyChainAxiom} lets a value match through a transitive relation (R3); and
-\code{fc:capital rdfs:subPropertyOf [owl:inverseOf fc:locatedIn]} states that a capital lies in its country (R6).
-Wikidata's \code{P131} (located in) and \code{P17} (country) are declared sub-properties of the transitive
-\code{fc:locatedIn}, and \code{P279} (subclass of) of \code{fc:broaderClass}.
+We use RDF triples and an OWL ontology because Wikidata is itself an RDF graph: a fetched fact
+(\code{wd:Q937 wdt:P19 wd:Q3012}, ``Einstein was born in Ulm'') is stored unchanged, and the ontology states that our
+\code{fc:birthPlace} is equivalent to \code{wdt:P19}. The ontology (\code{kb/ontology.ttl}, 142 triples) defines the
+classes Person, Place (Country, City), Occupation, Claim and Verdict, and the nine relations in
+Table~\ref{tab:relations}. Three kinds of axioms drive the rules: \code{fc:closedWorld} (R2 vs R7), property chains
+over a transitive relation (R3) and \code{fc:capital} as a sub-property of the inverse of \code{fc:locatedIn} (R6).
 
 \begin{table}[ht]
 \centering\small
-\caption{Relations of the ontology, their Wikidata properties and the axioms that drive the rules.}
+\caption{Relations of the ontology, their Wikidata properties and axioms.}
 \label{tab:relations}
 \begin{tabularx}{\linewidth}{@{}llllX@{}}
 \toprule
 \textbf{Relation} & \textbf{Domain $\rightarrow$ range} & \textbf{Wikidata} & \textbf{World} & \textbf{Extra axiom} \\
 \midrule
-\code{fc:birthDate}   & Person $\rightarrow$ date    & P569      & closed & functional \\
-\code{fc:deathDate}   & Person $\rightarrow$ date    & P570      & closed & functional \\
-\code{fc:birthPlace}  & Person $\rightarrow$ Place   & P19       & closed & chain (birthPlace locatedIn) \\
-\code{fc:deathPlace}  & Person $\rightarrow$ Place   & P20       & closed & chain (deathPlace locatedIn) \\
-\code{fc:citizenship} & Person $\rightarrow$ Country & P27       & open   & -- \\
-\code{fc:occupation}  & Person $\rightarrow$ Occupation & P106   & open   & chain (occupation broaderClass) \\
-\code{fc:spouse}      & Person $\rightarrow$ Person  & P26       & open   & symmetric \\
-\code{fc:capital}     & Country $\rightarrow$ City   & P36       & closed & sub-property of inverse(locatedIn) \\
-\code{fc:locatedIn}   & Place $\rightarrow$ Place    & P131, P17 & closed & transitive \\
+\code{birthDate}, \code{deathDate}   & Person $\rightarrow$ date    & P569, P570 & closed & functional \\
+\code{birthPlace}, \code{deathPlace} & Person $\rightarrow$ Place   & P19, P20   & closed & chain via locatedIn \\
+\code{citizenship} & Person $\rightarrow$ Country    & P27       & open   & -- \\
+\code{occupation}  & Person $\rightarrow$ Occupation & P106      & open   & chain via subclass-of \\
+\code{spouse}      & Person $\rightarrow$ Person     & P26       & open   & symmetric \\
+\code{capital}     & Country $\rightarrow$ City      & P36       & closed & sub-property of inverse(locatedIn) \\
+\code{locatedIn}   & Place $\rightarrow$ Place       & P131, P17 & closed & transitive \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\begin{lstlisting}[caption={Two relations as written in \texttt{kb/ontology.ttl}.},captionpos=b,label=lst:ttl]
+\begin{lstlisting}[caption={One relation in \texttt{kb/ontology.ttl}.},captionpos=b]
 fc:birthPlace a owl:ObjectProperty ;
-    rdfs:label "place of birth" ;
-    rdfs:domain fc:Person ;
-    rdfs:range fc:Place ;
+    rdfs:domain fc:Person ; rdfs:range fc:Place ;
     owl:equivalentProperty wdt:P19 ;
     owl:propertyChainAxiom ( fc:birthPlace fc:locatedIn ) ;
     fc:closedWorld true .
-
-fc:capital a owl:ObjectProperty ;
-    rdfs:label "capital" ;
-    rdfs:domain fc:Country ;
-    rdfs:range fc:City ;
-    owl:equivalentProperty wdt:P36 ;
-    rdfs:subPropertyOf [ owl:inverseOf fc:locatedIn ] ;
-    fc:closedWorld true .
 \end{lstlisting}
 
-\subsection{Facts}
-Facts live in \code{kb/facts.ttl}. They are downloaded from Wikidata the first time a claim needs them and read
-locally afterwards; the triple \code{wd:Q937 fc:fetched wdt:P569} records that a property was already downloaded, so
-an empty answer means ``Wikidata has no value'' rather than ``not yet asked''. Dates keep their precision through their
-datatype: \code{xsd:date} (day), \code{xsd:gYearMonth}, \code{xsd:gYear}, or \code{fc:decade}/\code{fc:century}.
-Facts derived by the reasoner, such as \code{wd:Q3012 fc:locatedIn wd:Q183} (Ulm lies in Germany), are stored too, so
-a conclusion is computed once. A preloading script adds every current sovereign state with its capital.
-Table~\ref{tab:kbsize} gives the size of the knowledge base after the experiments.
-
-\begin{table}[ht]
-\centering\small
-\caption{Size of the knowledge base after the experiments.}
-\label{tab:kbsize}
-\begin{tabular}{@{}lr@{}}
-\toprule
-\textbf{Item} & \textbf{Count} \\
-\midrule
-Ontology triples & 142 \\
-Checkable relations & 9 \\
-Wikidata facts stored & 570 \\
-Derived facts (\code{fc:locatedIn}, \code{fc:broaderClass}) & 11 \\
-Entities with a label & 573 \\
-Checked claims recorded & 204 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Claims as reified statements}
-Every checked claim becomes a node in \code{kb/claims.ttl} with its subject (as written and as linked), relation,
-value, source sentence, verdict, explanation, the rules that fired and whether it was negated. This turns the
-system's own conclusions into knowledge that can be queried, for example ``all contradicted claims and the rule
-responsible'' (query Q6 in Section~\ref{sec:demo}).
+Facts are downloaded from Wikidata once and kept in \code{kb/facts.ttl} (570 Wikidata facts, 11 derived facts such as
+\code{wd:Q3012 fc:locatedIn wd:Q183}, 573 labelled entities). Dates keep their precision through their datatype
+(\code{xsd:date}, \code{xsd:gYearMonth}, \code{xsd:gYear}). Every checked claim is stored as a reified statement in
+\code{kb/claims.ttl} with its verdict and the rules that fired, so the system's own conclusions can be queried.
 
 % ============================== 4 RULES ==============================
 \section{Rules and Reasoning Mechanism}
-\subsection{Order of reasoning}
-\begin{enumerate}
-  \item \textbf{Link} the subject to a Wikidata item of the class the ontology expects (a human for people, an item
-        with coordinates for places). No item $\rightarrow$ R7.
-  \item \textbf{Retrieve} the stored values of the relation's Wikidata properties (from the local knowledge base, else Wikidata).
-  \item \textbf{Match}: dates with R8 then R1/R2; items with R6 (if declared), then R1, then R3, then R2 or R7.
-  \item \textbf{Negate} the verdict with R9 if the claim says ``not'' or ``never''.
-  \item \textbf{Temporal rules} R4 and R5 compare all claims about the same person in the paragraph.
-  \item \textbf{Record} the claim, verdict and rules in \code{claims.ttl}.
-\end{enumerate}
+For each claim the system links the subject to a Wikidata item of the expected class, retrieves the stored values,
+and applies the rules in Table~\ref{tab:rules}: dates via R8 then R1/R2; other values via R6, R1, R3, then R2 or R7.
+R9 then handles negation, and R4--R5 compare all claims about the same person. Rules R1--R3 and R6--R7 are not
+hard-coded per relation: \code{kb.py} reads the ontology's axioms at start-up.
 
-\subsection{The rules}
 \begin{table}[ht]
 \centering\footnotesize
-\caption{The nine rules: name, formal reading, example and verdict.}
+\caption{The nine rules with a formal reading and an example.}
 \label{tab:rules}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}l@{}}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}l@{}}
 \toprule
-\textbf{Rule} & \textbf{Name} & \textbf{Formal reading} & \textbf{Example} & \textbf{Verdict} \\
+\textbf{Rule} & \textbf{Formal reading} & \textbf{Example} & \textbf{Verdict} \\
 \midrule
-R1 & Exact match & $\mathit{claim}(s,p,o) \land P(s,o) \vd$ SUPPORTED & Albert Einstein was born in Ulm. & \SUP \\
-R2 & Closed-world mismatch & $\mathit{claim}(s,p,o) \land \mathit{closed}(p) \land \exists v\,P(s,v) \land \forall v\,(P(s,v) \rightarrow v \neq o) \vd$ CONTRADICTED & Albert Einstein died in 1965. & \CON \\
-R3 & Property chain & $p \circ t \sqsubseteq p$, $t$ transitive: $P(s,v) \land t^{+}(v,o) \vd p(s,o)$ & Albert Einstein was born in Germany. & \SUP \\
-R4 & Lifespan order & $\mathit{claim}(s,\mathit{birth},b) \land \mathit{claim}(s,\mathit{death},d) \land (d<b \lor d-b>122) \vd$ CONTRADICTED & Zorblax Quintavius was born in 1950 and died in 1940. & \CON \\
-R5 & Events within a lifespan & $\mathit{claim}(s,p,o)$ at $t \land \mathit{lifespan}(s)=[b,d] \land (t<b \lor t>d) \vd$ CONTRADICTED & Albert Einstein married Mileva Maric in 1960. & \CON \\
-R6 & Capital consistency & $\mathit{capital} \sqsubseteq \mathit{locatedIn}^{-}$: $\mathit{claim}(c,\mathit{capital},x) \land \neg\mathit{locatedIn}^{*}(x,c) \vd$ CONTRADICTED & Berlin is the capital of France. & \CON \\
-R7 & Open world & no entity $\lor$ no stored value $\lor$ ($\neg\mathit{closed}(p) \land$ no match) $\vd$ UNVERIFIABLE & Albert Einstein was a chemist. & \UNV \\
-R8 & Date precision & compare $d_1, d_2$ at $\min(\mathit{prec}(d_1), \mathit{prec}(d_2))$ & Albert Einstein was born in the 1870s. & \SUP \\
-R9 & Negation & $v(\neg\varphi) = \mathit{flip}(v(\varphi))$; UNVERIFIABLE stays & Albert Einstein was not born in Ulm. & \CON \\
+R1 Exact match & $\mathit{claim}(s,p,o) \land P(s,o)$ & born in Ulm & \SUP \\
+R2 Closed world & $\mathit{closed}(p) \land \exists v\,P(s,v) \land \forall v\,(P(s,v) \rightarrow v \neq o)$ & died in 1965 & \CON \\
+R3 Property chain & $p \circ t \sqsubseteq p$, $t$ transitive: $P(s,v) \land t^{+}(v,o) \vdash p(s,o)$ & born in Germany & \SUP \\
+R4 Lifespan & $\mathit{death} < \mathit{birth} \lor \mathit{death}-\mathit{birth} > 122$ & born 1950, died 1940 & \CON \\
+R5 Events & event date $t < \mathit{birth} \lor t > \mathit{death}$ & married in 1960 & \CON \\
+R6 Capital & $\mathit{capital} \sqsubseteq \mathit{locatedIn}^{-}$, so $\neg\mathit{locatedIn}^{*}(x,c)$ fails & Berlin, capital of France & \CON \\
+R7 Open world & no entity, no value, or open-world mismatch & was a chemist & \UNV \\
+R8 Precision & compare at $\min(\mathit{prec}(d_1), \mathit{prec}(d_2))$ & born in the 1870s & \SUP \\
+R9 Negation & $v(\neg\varphi) = \mathit{flip}(v(\varphi))$ & not born in Ulm & \CON \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-R1--R3 and R6--R7 are not hard-coded per relation: \code{kb.py} reads the axioms of Section~\ref{sec:ontology} when
-it starts, so adding \code{fc:closedWorld true} or a property chain to a relation changes how its claims are judged
-without changing Python code. Transitive closure (R3, R6) is computed with a SPARQL property path such as
-\code{wd:Q3012 (wdt:P131|wdt:P17)* wd:Q183}, one query per start node, which keeps Wikidata's query planner walking
-forwards from a fixed item. When Wikidata stores several values of different precision (for example a year and an
-exact date), the most precise ones are used for matching, so a wrong day cannot match a year-only value.
+\paragraph{Worked example.} For ``Albert Einstein was born in Germany.'' the triple is
+\code{(Albert Einstein, birthPlace, Germany)}; the subject links to Q937 (a human) and the value to Q183. Wikidata
+stores Ulm (Q3012) as the birthplace, so R1 fails. \code{fc:birthPlace} has the chain
+\code{(fc:birthPlace fc:locatedIn)}, and a SPARQL path \code{wd:Q3012 (wdt:P131|wdt:P17)* wd:Q183} confirms Ulm lies in
+Germany, so R3 gives \SUP{} and stores the derived fact. An OWL~2~RL reasoner (owlrl) reaches the same conclusion from
+the same axioms over the local knowledge base.
 
-\subsection{OWL 2 RL reasoning over the local knowledge base}
-The same axioms can be applied by a general reasoner. The command
-\code{python -m factchecker --query queries/q7\_local\_inferred\_birthplaces.rq --reason} loads ontology, facts and
-claims, materialises their OWL~2~RL closure with owlrl, and then asks for every \code{fc:birthPlace}. Only
-\code{wdt:P19} (Ulm) is stored for Einstein; the reasoner derives \code{fc:birthPlace} Ulm from the equivalence axiom
-and Germany (and the T\"ubingen region in between) from the property chain and the derived \code{fc:locatedIn} facts.
-
-\subsection{Worked example}\label{sec:worked}
-For ``Albert Einstein was born in Germany.'' the extractor produces the triple
-\code{(Albert Einstein, birthPlace, Germany)}. The linker maps the subject to Q937 (an instance of human) and the
-value to Q183. The knowledge base returns the stored place of birth Ulm (Q3012). R1 does not apply (Ulm $\neq$
-Germany). Because \code{fc:birthPlace} has the chain axiom \code{(fc:birthPlace fc:locatedIn)}, R3 asks whether Ulm
-reaches Germany through \code{P131}/\code{P17}; it does, so the claim is \SUP{} with the evidence ``Ulm -- located in
--- Germany'', which is stored as a derived fact (Figure~\ref{fig:detail}).
-
-\subsection{Missing facts, invalid input and conflicting information}
-\begin{itemize}
-  \item \textbf{Missing facts:} an unknown entity or an empty property gives \UNV{} (R7), never \CON.
-  \item \textbf{Invalid input:} empty text, gibberish and opinions produce no claim (test cases T18--T20).
-  \item \textbf{Sentences about someone else} (``Stomp the Yard stars an actress born in San Diego'') produce no claim
-        rather than a wrong one (T28).
-  \item \textbf{Conflicting information} inside the paragraph (born 1950, died 1940) is caught by R4 even for people
-        Wikidata does not know; a true fact with an impossible date (married after death) by R5.
-  \item \textbf{Conflicting values in Wikidata} (several recorded birth dates) are all kept; a claim matching any
-        non-deprecated value of the highest stored precision is supported.
-  \item \textbf{Network failures} are retried; a query that hits Wikidata's time limit yields \UNV{} with the reason,
-        and cached answers keep working offline.
-\end{itemize}
+\paragraph{Missing, invalid and conflicting input.} Unknown entities or empty properties give \UNV{} (R7), never
+\CON. Empty text, gibberish, opinions and sentences about someone else produce no claim. R4 catches a paragraph that
+contradicts itself even for people Wikidata does not know, and R5 a true fact with an impossible date. When Wikidata
+holds values of different precision, the most precise ones are used.
 
 % ============================== 5 ARCHITECTURE ==============================
 \section{System Architecture and Implementation}
-\subsection{Architecture}
-Figure~\ref{fig:arch} shows the components. Text flows left to right through extraction, linking and the rule
-engine; the rule engine asks the knowledge base, which answers from its files or fetches from Wikidata once.
+Figure~\ref{fig:arch} shows the components. The rule engine never queries Wikidata directly; it asks the knowledge
+base, which answers from its Turtle files and fetches from Wikidata only once.
 
 \begin{figure}[ht]
 \centering
@@ -346,7 +214,6 @@ engine; the rule engine asks the knowledge base, which answers from its files or
   ui/.style={draw=ForestGreen, rounded corners=2pt, align=center, fill=ForestGreen!7, text width=2.3cm, minimum height=0.9cm},
   arr/.style={-{Stealth[length=2mm]}, thick},
   lookup/.style={-{Stealth[length=2mm]}, dashed}]
-  % row 1: the pipeline
   \node[box] (txt)  at (1.2,0)   {\textbf{LLM-generated}\\\textbf{paragraph}};
   \node[box] (ext1) at (4.55,0)  {\textbf{1. Claim extraction}\\patterns, dates,\\negation, pronouns};
   \node[box] (lnk)  at (7.9,0)   {\textbf{2. Entity linking}\\name $\rightarrow$ item,\\type check};
@@ -356,7 +223,6 @@ engine; the rule engine asks the knowledge base, which answers from its files or
   \draw[arr] (ext1) -- node[above, font=\sffamily\tiny]{triples} (lnk);
   \draw[arr] (lnk) -- (rul);
   \draw[arr] (rul) -- (ver);
-  % row 2: knowledge base
   \node[small] (ont) at (7.0,-2.75)  {\textbf{ontology.ttl}\\classes,\\OWL axioms};
   \node[small] (fac) at (9.0,-2.75)  {\textbf{facts.ttl}\\Wikidata +\\derived facts};
   \node[small] (clm) at (11.0,-2.75) {\textbf{claims.ttl}\\verdicts,\\rules fired};
@@ -365,16 +231,13 @@ engine; the rule engine asks the knowledge base, which answers from its files or
   \end{scope}
   \node[font=\sffamily\scriptsize\bfseries, anchor=south] at (kbbox.north) {Knowledge base (RDF)};
   \draw[arr] (rul.south) -- node[right, align=left]{values, reach,\\lifespan} (rul.south |- kbbox.north);
-  % row 3: Wikidata
   \node[ext] (wd) at (9.0,-5.1) {\textbf{Wikidata} (CC0)\\SPARQL endpoint + search API\\answers cached in \texttt{.cache/}};
   \draw[arr] (kbbox.south) -- node[right]{fetched once, then local} (wd.north);
   \draw[lookup] (lnk.south) .. controls (5.0,-0.8) and (4.6,-4.2) .. node[left, pos=0.55, align=right]{search +\\type check} (wd.west);
-  % right column: interfaces and reasoner
   \node[ui] (ui)  at (14.6,-2.15) {\textbf{Interfaces}\\Streamlit app, CLI};
   \node[ui] (owl) at (14.6,-3.55) {\textbf{OWL 2 RL reasoner}\\owlrl + local SPARQL};
   \draw[arr] (ver) -- (ui);
   \draw[arr] (kbbox.east) -- (owl.west);
-  % left column: evaluation
   \node[ui, text width=2.5cm] (eval) at (1.3,-2.75) {\textbf{Evaluation}\\unit tests, test suite,\\FEVER, KRR demo};
   \draw[lookup] (eval) -- (txt);
 \end{tikzpicture}
@@ -382,336 +245,129 @@ engine; the rule engine asks the knowledge base, which answers from its files or
 \label{fig:arch}
 \end{figure}
 
-\subsection{Technologies}
-\begin{table}[ht]
-\centering\small
-\caption{Technologies and why they were chosen.}
-\label{tab:tech}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.6cm}X@{}}
-\toprule
-\textbf{Technology} & \textbf{Used for} & \textbf{Why} \\
-\midrule
-Python 3.11+ & all code & rich libraries for RDF, web apps and testing \\
-RDF 1.1, Turtle, RDFLib 7 & knowledge base files and graphs & same data model as Wikidata; readable files \\
-OWL 2 (RL profile), owlrl & ontology axioms; entailments & transitivity, property chains, inverses \\
-SPARQL 1.1 & queries to Wikidata and the local graph & standard query language for RDF \\
-Wikidata Query Service, search API & facts and entity linking & large, free (CC0), structured \\
-Streamlit & web interface & a working UI in about 50 lines of Python \\
-pytest, Playwright & tests; screenshots & repeatable evidence \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\paragraph{Technologies and modules.} Python with RDFLib (RDF graphs and Turtle files), owlrl (OWL~2~RL
+reasoning), the Wikidata Query Service and search API, Streamlit (web app) and pytest. The package
+\code{factchecker/} contains \code{extractor.py} (text to claims), \code{linker.py} (names to Wikidata items),
+\code{wikidata.py} (cached SPARQL client), \code{kb.py} (knowledge base that reads the ontology), \code{rules.py}
+(R1--R9) and \code{pipeline.py}; \code{app.py}, \code{evaluate.py}, \code{run\_test\_cases.py} and \code{demo\_krr.py}
+provide the interface, FEVER evaluation, test suite and KRR demonstration.
 
-\subsection{Modules}
-\begin{table}[ht]
-\centering\small
-\caption{Modules, their responsibility and size (non-blank lines).}
-\label{tab:modules}
-\begin{tabularx}{\linewidth}{@{}lXr@{}}
-\toprule
-\textbf{File} & \textbf{Responsibility} & \textbf{Lines} \\
-\midrule
-\code{factchecker/extractor.py} & text $\rightarrow$ claims: sentence patterns, dates, negation, pronouns & 194 \\
-\code{factchecker/dates.py} & dates with precision; parsing text and Wikidata dates; rule R8 & 162 \\
-\code{factchecker/linker.py} & names $\rightarrow$ Wikidata items with type checks and exact-match ranking & 55 \\
-\code{factchecker/wikidata.py} & SPARQL and search client with retries, rate-limit handling and cache & 92 \\
-\code{factchecker/kb.py} & RDF knowledge base; reads the ontology's axioms; fetch, reach, record & 259 \\
-\code{factchecker/rules.py} & rules R1--R9 with explanations and evidence & 213 \\
-\code{factchecker/pipeline.py} & runs extraction, linking, rules and recording in order & 61 \\
-\code{app.py} & Streamlit web interface & 52 \\
-\code{evaluate.py} & FEVER evaluation and metrics & 100 \\
-\code{run\_test\_cases.py} & hand-written test suite & 52 \\
-\code{demo\_krr.py} & KRR demonstration (queries, rules) & 141 \\
-\code{build\_kb.py} & preload countries and capitals & 39 \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\paragraph{Implementation details.} The extractor splits sentences, removes appositives, sets aside leading dates
+(``On August 19, 1945, \dots''), requires the subject to be the name at the start of the sentence (or a pronoun for
+the last person), and reads dates at day, month, year, decade or century precision. The linker keeps Wikidata search
+results of the expected type (a human, or an item with coordinates) and ranks exact name matches first. Wikidata
+requests are cached and retried on rate limits. The web app (Figures~\ref{fig:app} and~\ref{fig:detail}) shows one
+row per claim with its triple, linked items, rules, explanation and evidence.
 
-\subsection{Implementation details}
-\paragraph{Claim extraction.} Sentences are split (keeping initials such as ``Albert S. Ruddy'' intact); brackets and
-appositives (``, whose full name is \dots,'') are removed; a leading date phrase (``On August 19, 1945, \dots'' or
-``1990 was the year \dots'') is set aside. The subject must be the name at the start of the sentence, or a pronoun that
-refers to the last person mentioned; only auxiliaries, negations and capitalised adjectives may stand between it and
-the verb. Trigger words (born, died, married, citizen of, was a, \dots) split the sentence into segments, each
-yielding at most one date and one place. Dates are read with their precision: day, month, year, decade (``the
-1970s''), century, BC years, and month or day without a year. Comparisons (``born after 150 BC'') are not read as
-dates.
-
-\paragraph{Entity linking.} The Wikidata search API returns up to seven candidates; a SPARQL query keeps those of the
-expected type, exact label or alias matches are ranked first, and up to three readings of an ambiguous value are tried
-(for example several places called Princeton).
-
-\paragraph{Wikidata access.} Requests carry a descriptive User-Agent as Wikimedia asks, are retried on rate limits
-and server errors, and are cached by query text. Dates are fetched with their precision and rank
-(\code{p:/psv:/wikibase:timePrecision}), skipping deprecated statements.
-
-\subsection{User interfaces}
-The Streamlit app (Figures~\ref{fig:app}--\ref{fig:capital}) takes a paragraph and shows one row per claim, coloured
-by verdict and expandable to the triple, the linked Wikidata items with links, the rules fired, the explanation and the
-evidence. The command-line interface (Listing~\ref{lst:cli}) prints the same information and can run SPARQL files
-against the local knowledge base, optionally after OWL~2~RL reasoning.
-
-\begin{figure}[p]
+\begin{figure}[ht]
 \centering
-\includegraphics[height=0.82\textheight,keepaspectratio]{figures/app_results.png}
-\caption{Web interface after checking an LLM-style paragraph: counts per verdict and one expandable row per claim.
-Rules and knowledge-base size are listed on the left.}
+\includegraphics[width=0.8\linewidth, trim=0 1442 0 0, clip]{figures/app_results.png}
+\caption{Web interface after checking an LLM-style paragraph: 4 claims supported, 3 contradicted.}
 \label{fig:app}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.95\linewidth]{figures/app_claim_detail.png}
-\caption{One claim opened: the triple, the linked Wikidata items, the rule that fired (R3), the explanation and the
-evidence, including the derived fact.}
+\includegraphics[width=0.85\linewidth]{figures/app_claim_detail.png}
+\caption{One claim opened: triple, linked items, rule R3, explanation and evidence with the derived fact.}
 \label{fig:detail}
 \end{figure}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.95\linewidth]{figures/app_claim_capital.png}
-\caption{Capital consistency (R6) together with the closed-world mismatch (R2) on ``Berlin is the capital of
-France''.}
-\label{fig:capital}
-\end{figure}
-
-\begin{lstlisting}[caption={Command-line interface on the same kind of input.},captionpos=b,label=lst:cli]
-$ python -m factchecker "Albert Einstein was born in Germany in 1879. He died in 1965."
-[SUPPORTED] (Albert Einstein, birthDate, 1879)
-    subject: Albert Einstein (Q937)  |  rules: R1, R8
-    The claimed date of birth 1879 matches Wikidata's 1879-03-14 (compared at year precision).
-    - Wikidata: Albert Einstein (Q937) - date of birth - 1879-03-14
-[SUPPORTED] (Albert Einstein, birthPlace, Germany)
-    subject: Albert Einstein (Q937)  |  rules: R3
-    Wikidata gives Ulm as the place of birth of Albert Einstein, and Ulm is located in Germany
-    (transitively), so the claim follows.
-    - Wikidata: Albert Einstein (Q937) - place of birth - Ulm (Q3012)
-    - Derived: Ulm - located in - Germany
-[CONTRADICTED] (Albert Einstein, deathDate, 1965)
-    subject: Albert Einstein (Q937)  |  rules: R2
-    A person has one date of death; Wikidata records 1955-04-18, not 1965.
-    - Wikidata: Albert Einstein (Q937) - date of death - 1955-04-18
-\end{lstlisting}
-
 % ============================== 6 RESULTS ==============================
 \section{Results and Testing}\label{sec:results}
-\subsection{Unit tests}
-38 pytest tests run without internet: extraction patterns, date handling and every rule against a small fake
-knowledge base that mirrors Wikidata, plus a test that the ontology's axioms are read correctly. All 38 pass.
-
-\subsection{Hand-written test suite}
-Table~\ref{tab:tests} lists 30 cases run against live Wikidata, covering normal cases, reasoning, contradictions,
-open-world cases, missing entities, conflicting information, negation, date forms, wrong subjects and invalid input.
-For each case the expected overall verdict was written before running, and where a specific rule should fire it is
-checked too. All 30 pass.
-
-{\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{6.1cm}lll@{}}
-\caption{Hand-written test suite against live Wikidata (30/30 passed).}\label{tab:tests}\\
-\toprule
-\textbf{ID} & \textbf{Category} & \textbf{Input} & \textbf{Expected} & \textbf{Actual} & \textbf{Rules fired} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{ID} & \textbf{Category} & \textbf{Input} & \textbf{Expected} & \textbf{Actual} & \textbf{Rules fired} \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-T01 & normal & Albert Einstein was born in 1879. & \SUP & \SUP & R1 R8 \\
-T02 & normal & Albert Einstein was born on 14 March 1879. & \SUP & \SUP & R1 \\
-T03 & normal & Albert Einstein was born in Ulm. & \SUP & \SUP & R1 \\
-T04 & reasoning & Albert Einstein was born in Germany. & \SUP & \SUP & R3 \\
-T05 & contradiction & Albert Einstein died in 1965. & \CON & \CON & R2 \\
-T06 & contradiction & Albert Einstein was born on 15 March 1879. & \CON & \CON & R2 \\
-T07 & normal & Albert Einstein was born in Ulm in 1879 and died in Princeton in 1955. & \SUP & \SUP & R1 R8 \\
-T08 & normal & Paris is the capital of France. & \SUP & \SUP & R1 \\
-T09 & contradiction & Berlin is the capital of France. & \CON & \CON & R2 R6 \\
-T10 & contradiction & Sydney is the capital of Australia. & \CON & \CON & R2 \\
-T11 & normal & Ulm is a city in Germany. & \SUP & \SUP & R1 \\
-T12 & reasoning & Albert Einstein was a researcher. & \SUP & \SUP & R3 \\
-T13 & open world & Albert Einstein was a chemist. & \UNV & \UNV & R3 R7 \\
-T14 & missing entity & Zorblax Quintavius was born in 1950. & \UNV & \UNV & R7 \\
-T15 & conflicting & Zorblax Quintavius was born in 1950 and died in 1940. & \CON & \CON & R4 R7 \\
-T16 & conflicting & Albert Einstein married Mileva Maric in 1960. & \CON & \CON & R1 R5 \\
-T17 & pronoun & Marie Curie was born in Warsaw. She died in 1934. & \SUP & \SUP & R1 R8 \\
-T18 & invalid & \textit{(empty input)} & \NOC & \NOC & -- \\
-T19 & invalid & Einstein was the greatest genius who ever lived. & \NOC & \NOC & -- \\
-T20 & invalid & asdf qwerty 12345 & \NOC & \NOC & -- \\
-T21 & negation & Albert Einstein was not born in Ulm. & \CON & \CON & R1 R9 \\
-T22 & negation & Albert Einstein did not die in 1965. & \SUP & \SUP & R2 R9 \\
-T23 & date forms & Albert Einstein was born in the 1870s. & \SUP & \SUP & R1 R8 \\
-T24 & date forms & On 14 March 1879, Albert Einstein was born. & \SUP & \SUP & R1 \\
-T25 & date forms & Albert Einstein was born on March 14. & \SUP & \SUP & R1 R8 \\
-T26 & normal & Marie Curie died. & \SUP & \SUP & R1 \\
-T27 & normal & Albert S. Ruddy was born in 1930. & \SUP & \SUP & R1 R8 \\
-T28 & wrong subject & Stomp the Yard stars an actress born in San Diego. & \NOC & \NOC & -- \\
-T29 & normal & Australia's capital is Canberra. & \SUP & \SUP & R1 \\
-T30 & contradiction & Ulm is located in France. & \CON & \CON & R2 \\
-\end{longtable}
-}
-
-\subsection{Knowledge base and reasoning demonstration}\label{sec:demo}
-\code{python demo\_krr.py} writes \code{results/krr\_demo.md}: example classes, relations and stored and derived
-triples; seven SPARQL queries, each with its expected and actual result; and one worked example per rule, of which 10
-of 10 give the expected verdict with the expected rule. Table~\ref{tab:queries} summarises the queries.
+\paragraph{Tests.} 38 offline unit tests (extraction, dates, every rule, ontology axioms) all pass. A hand-written
+suite of 30 cases against live Wikidata covers normal cases, reasoning, contradictions, open-world cases, missing
+entities, conflicts, negation, date forms, wrong subjects and invalid input; all 30 pass. Table~\ref{tab:tests} shows
+one case per category; the full table is in \code{results/test\_results.csv}.
 
 \begin{table}[ht]
-\centering\small
-\caption{Queries of the KRR demonstration (files in \code{queries/}).}
-\label{tab:queries}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.0cm}X@{}}
+\centering\footnotesize
+\caption{Selected test cases (30/30 passed; expected and actual verdicts agree in every case).}
+\label{tab:tests}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.0cm}Xll@{}}
 \toprule
-\textbf{Query} & \textbf{Runs on} & \textbf{Question and result} \\
+\textbf{ID} & \textbf{Category} & \textbf{Input} & \textbf{Verdict} & \textbf{Rules} \\
 \midrule
-Q1 & Wikidata & Einstein's birth and death facts: 1879-03-14 in Ulm, 1955-04-18 in Princeton. \\
-Q2 & Wikidata & Birth dates with precision code: 11 (day) for Einstein and Marie Curie (rule R8). \\
-Q3 & Wikidata & Everything Ulm lies in through \code{(P131|P17)+}: its region, Baden-W\"urttemberg, Germany (R3). \\
-Q4 & Wikidata & Capitals of France, Australia, Germany and the country each lies in (R1, R2, R6). \\
-Q5 & Wikidata & Einstein's occupations and which are subclasses of researcher (R3 on occupations). \\
-Q6 & local KB & All claims judged CONTRADICTED and the rule responsible (reified claims). \\
-Q7 & local KB + OWL 2 RL & Inferred \code{fc:birthPlace}: Einstein $\rightarrow$ Ulm, T\"ubingen region, Germany. \\
+T01 & normal & Albert Einstein was born in 1879. & \SUP & R1 R8 \\
+T04 & reasoning & Albert Einstein was born in Germany. & \SUP & R3 \\
+T05 & contradiction & Albert Einstein died in 1965. & \CON & R2 \\
+T09 & contradiction & Berlin is the capital of France. & \CON & R2 R6 \\
+T13 & open world & Albert Einstein was a chemist. & \UNV & R3 R7 \\
+T14 & missing entity & Zorblax Quintavius was born in 1950. & \UNV & R7 \\
+T15 & conflicting & Zorblax Quintavius was born in 1950 and died in 1940. & \CON & R4 R7 \\
+T16 & conflicting & Albert Einstein married Mileva Maric in 1960. & \CON & R1 R5 \\
+T19 & invalid & Einstein was the greatest genius who ever lived. & \NOC & -- \\
+T21 & negation & Albert Einstein was not born in Ulm. & \CON & R1 R9 \\
+T25 & date forms & Albert Einstein was born on March 14. & \SUP & R1 R8 \\
+T28 & wrong subject & Stomp the Yard stars an actress born in San Diego. & \NOC & -- \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Evaluation on FEVER}
-\paragraph{Setup.} From the 19,998 claims of FEVER's labelled development set we kept those mentioning born, died,
-capital, citizen, married or located (1,176 claims) and drew a random sample of 300 (seed 42). A claim is predicted
-REFUTES if any of its triples is \CON, SUPPORTS if all are \SUP, and NOT ENOUGH INFO otherwise, including when no
-triple was extracted (137 of 300 claims).
+\paragraph{KRR demonstration.} \code{demo\_krr.py} writes \code{results/krr\_demo.md} with stored and derived
+triples, seven SPARQL queries (five on Wikidata, two on the local knowledge base, one after OWL~2~RL reasoning) with
+expected and actual results, and one example per rule; 10 of 10 rule examples pass.
 
-\paragraph{Results.} Accuracy is 54.7\% on all sampled claims (macro F1 0.551), against 46.0\% for always predicting
-the most frequent label (REFUTES). On the 163 claims with at least one extracted triple, accuracy is 71.2\% (macro F1
-0.602). Precision is 0.816 for REFUTES and 0.741 for SUPPORTS: when the system commits to a verdict it is usually
-right, and most errors are abstentions (Tables~\ref{tab:fever}--\ref{tab:ruleuse}).
+\paragraph{FEVER evaluation.} From FEVER's 19,998 labelled development claims we kept the 1,176 that mention born,
+died, capital, citizen, married or located, and sampled 300 (seed 42). A claim is REFUTES if any triple is
+contradicted, SUPPORTS if all are supported, otherwise NOT ENOUGH INFO (including the 137 claims with no extracted
+triple). Table~\ref{tab:fever} gives the results.
 
 \begin{table}[ht]
 \centering\small
-\caption{FEVER results on 300 sampled in-domain claims (left: all claims; right: the 163 claims with at least one
-extracted triple).}
+\caption{FEVER results (P = precision, R = recall).}
 \label{tab:fever}
-\begin{tabular}{@{}lcccc@{\hspace{1.2cm}}cccc@{}}
+\begin{tabular}{@{}lcccc@{\hspace{1cm}}ccc@{}}
 \toprule
- & \multicolumn{4}{c}{\textbf{All 300 claims}} & \multicolumn{4}{c}{\textbf{163 with a triple}} \\
-\cmidrule(lr){2-5}\cmidrule(l){6-9}
-\textbf{Gold label} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{n} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{n} \\
+ & \multicolumn{4}{c}{\textbf{All 300 claims}} & \multicolumn{3}{c}{\textbf{163 with a triple}} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+\textbf{Gold label} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{n} & \textbf{P} & \textbf{R} & \textbf{F1} \\
 \midrule
-\FS & 0.741 & 0.465 & 0.571 & 86  & 0.741 & 0.870 & 0.800 & 46 \\
-\FR & 0.816 & 0.514 & 0.631 & 138 & 0.816 & 0.798 & 0.807 & 89 \\
-\FN & 0.333 & 0.697 & 0.451 & 76  & 0.227 & 0.179 & 0.200 & 28 \\
+SUPPORTS        & 0.741 & 0.465 & 0.571 & 86  & 0.741 & 0.870 & 0.800 \\
+REFUTES         & 0.816 & 0.514 & 0.631 & 138 & 0.816 & 0.798 & 0.807 \\
+NOT ENOUGH INFO & 0.333 & 0.697 & 0.451 & 76  & 0.227 & 0.179 & 0.200 \\
 \midrule
-Accuracy / macro F1 & \multicolumn{2}{c}{54.7\%} & 0.551 & 300 & \multicolumn{2}{c}{71.2\%} & 0.602 & 163 \\
+Accuracy        & \multicolumn{4}{c}{54.7\% (baseline 46.0\%)} & \multicolumn{3}{c}{71.2\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[ht]
-\centering\small
-\caption{Confusion matrix on all 300 sampled claims (rows: FEVER gold label; columns: prediction).}
-\label{tab:confusion}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-\textbf{Gold $\backslash$ Predicted} & \FS & \FR & \FN \\
-\midrule
-\FS & 40 & 4  & 42 \\
-\FR & 3  & 71 & 64 \\
-\FN & 11 & 12 & 53 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[ht]
-\centering\small
-\caption{How often each rule fired on the FEVER sample.}
-\label{tab:ruleuse}
-\begin{tabular}{@{}lccccccc@{}}
-\toprule
-\textbf{Rule} & R2 & R1 & R8 & R7 & R9 & R3 & R6 \\
-\midrule
-\textbf{Count} & 80 & 62 & 26 & 22 & 8 & 4 & 1 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Error analysis}
-Of the 300 sampled claims, 136 are errors. Table~\ref{tab:errors} groups them.
-
-\begin{table}[ht]
-\centering\small
-\caption{Error categories on the FEVER sample (136 errors).}
-\label{tab:errors}
-\begin{tabularx}{\linewidth}{@{}Xrr@{}}
-\toprule
-\textbf{Category} & \textbf{Errors} & \textbf{Share} \\
-\midrule
-No triple extracted (the claim's wording is outside the patterns) & 89 & 65.4\% \\
-FEVER says NOT ENOUGH INFO, but Wikidata decided the claim & 23 & 16.9\% \\
-Triple extracted, verdict differs from a SUPPORTS/REFUTES label & 24 & 17.6\% \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\paragraph{No triple extracted.} The claim is worded in a way the patterns do not cover, so the system abstains, e.g.
-``A parent of Jed Whedon was born in the month of August.'' (gold \FR), ``In 1986, Tatum O'Neal got married.''
-(gold \FS) and ``Stomp the Yard features an American actress born in 1981 in a prominent role.'' (gold \FS).
-
-\paragraph{FEVER says NOT ENOUGH INFO but Wikidata decides.} FEVER labels are relative to the Wikipedia sentences its
-annotators had; Wikidata often holds the fact anyway, so our verdict can be correct in the world but count as an
-error, e.g. ``Shomu Mukherjee died in Guam.'' (predicted \FR), ``Matteo Renzi was born on January 11th, 1975 in a
-log cabin.'' (predicted \FS) and ``Ricardo Montalb\'an was born in 1920 in France.'' (predicted \FR).
-
-\paragraph{Different verdict on a decided claim.} Only 7 errors call a true claim false or a false claim true; the
-other 17 are abstentions. Typical causes are a namesake or an unlinked name (``Elizabeth of York was married to King
-George.''), details the triple does not capture, such as a weekday (``Harold Macmillan was born on Monday February 10,
-1894.''), and the open-world assumption: ``Warren Beatty married Trevor Griffiths.'' is only \UNV{} because spouse is an
-open-world relation.
-
-\subsection{Discussion}
-The results match the design: the system abstains when it cannot parse a sentence or find evidence, and its committed
-verdicts come with evidence a person can check in one click. Accuracy is limited mainly by the coverage of the
-extractor, not by the reasoning, which is why better extraction is the first item in Section~\ref{sec:limits}. A
-neural FEVER system would score higher on FEVER but could not show which fact and which rule produced its verdict.
+\paragraph{Error analysis.} Of 136 errors, 89 (65\%) are claims with no extracted triple (``In 1986, Tatum O'Neal got
+married.''), 23 (17\%) are claims FEVER marks NOT ENOUGH INFO that Wikidata could decide (``Shomu Mukherjee died in
+Guam.''), and 24 (18\%) are different verdicts, mostly abstentions caused by namesakes, details such as weekdays, or
+open-world relations. Only 7 times did the system call a true claim false or a false claim true. Its accuracy is
+therefore limited by the extractor's coverage, not by the reasoning, and every committed verdict comes with
+checkable evidence.
 
 % ============================== 7 LIMITATIONS ==============================
-\section{Limitations and Future Improvements}\label{sec:limits}
+\section{Limitations and Future Improvements}
 \begin{itemize}
-  \item \textbf{Extraction coverage.} Patterns handle simple sentences only. An LLM could translate free text into the
-        same triples, constrained to the ontology's relations, with the rules unchanged.
-  \item \textbf{Entity disambiguation.} The most likely item of the right type is chosen; context (other names in the
-        paragraph, dates) could choose better.
-  \item \textbf{Time-dependent facts.} Places are judged by today's borders (Ulm in 1879 was in the Kingdom of
-        W\"urttemberg); Wikidata's start- and end-time qualifiers could be used.
-  \item \textbf{Richer claims.} Weekdays, comparisons (``born after''), counts (``married twice'') and ``only'' are not
-        checked yet.
-  \item \textbf{Knowledge base errors.} Wikidata can be wrong or incomplete; a second source (e.g.\ DBpedia) could be
-        consulted when Wikidata has no value.
-  \item \textbf{Scope.} More relations (awards, education, works) only need ontology entries and sentence patterns.
+  \item \textbf{Extraction} handles simple sentences only; an LLM could output triples restricted to the ontology.
+  \item \textbf{Disambiguation} picks the likeliest item of the right type; context could choose better.
+  \item \textbf{Time:} places are judged by today's borders; Wikidata's time qualifiers could be used.
+  \item \textbf{Richer claims} (weekdays, ``only'', ``twice'', ``born after'') are not checked yet.
+  \item \textbf{Wikidata} can be wrong or incomplete; a second source such as DBpedia could help.
 \end{itemize}
 
 % ============================== 8 CONCLUSION ==============================
 \section{Conclusion}
-We built a working fact-checker for LLM output that combines an OWL ontology, a growing RDF knowledge base grounded in
-Wikidata, SPARQL queries and nine explicit rules. It demonstrates core KRR ideas in a practical setting: a structured
-representation shared with a public knowledge graph, closed- versus open-world reasoning per relation, transitive and
-property-chain inference, consistency constraints, temporal reasoning, negation and explainable conclusions. It passes
-its 38 unit tests and 30 of 30 test cases, and reaches 54.7\% accuracy on a FEVER sample (71.2\% where it extracts a
-claim), with every verdict traceable to evidence.
+We built a working fact-checker for LLM output that combines an OWL ontology, an RDF knowledge base grounded in
+Wikidata, SPARQL and nine explicit rules. It demonstrates closed- versus open-world reasoning, transitive and
+property-chain inference, consistency and temporal constraints, negation and explainable conclusions. It passes all
+its tests and reaches 54.7\% accuracy on FEVER (71.2\% where it extracts a claim), with every verdict traceable to
+evidence.
 
 % ============================== REFERENCES ==============================
 \begin{thebibliography}{99}
-\addcontentsline{toc}{section}{References}
+\small
 \bibitem{fever} J.~Thorne, A.~Vlachos, C.~Christodoulopoulos, A.~Mittal. FEVER: a large-scale dataset for Fact
-  Extraction and VERification. \emph{Proc.\ NAACL-HLT}, 2018. Data: \url{https://fever.ai/dataset/fever.html} (CC BY-SA 3.0).
+  Extraction and VERification. \emph{Proc.\ NAACL-HLT}, 2018.
 \bibitem{wikidata} D.~Vrande\v{c}i\'{c}, M.~Kr\"{o}tzsch. Wikidata: a free collaborative knowledgebase.
-  \emph{Communications of the ACM} 57(10):78--85, 2014. Data: \url{https://www.wikidata.org} (CC0).
+  \emph{Communications of the ACM} 57(10):78--85, 2014.
 \bibitem{ji2023} Z.~Ji et al. Survey of hallucination in natural language generation. \emph{ACM Computing Surveys}
   55(12), 2023.
-\bibitem{guo2022} Z.~Guo, M.~Schlichtkrull, A.~Vlachos. A survey on automated fact-checking. \emph{Transactions of
-  the ACL} 10:178--206, 2022.
-\bibitem{claimbuster} N.~Hassan, F.~Arslan, C.~Li, M.~Tremayne. Toward automated fact-checking: detecting
-  check-worthy factual claims by ClaimBuster. \emph{Proc.\ KDD}, 2017.
+\bibitem{guo2022} Z.~Guo, M.~Schlichtkrull, A.~Vlachos. A survey on automated fact-checking. \emph{TACL}
+  10:178--206, 2022.
 \bibitem{ciampaglia} G.~L.~Ciampaglia et al. Computational fact checking from knowledge networks. \emph{PLoS ONE}
   10(6), 2015.
 \bibitem{factscore} S.~Min et al. FActScore: fine-grained atomic evaluation of factual precision in long form text
@@ -719,32 +375,13 @@ claim), with every verdict traceable to evidence.
 \bibitem{rdf} W3C. RDF 1.1 Concepts and Abstract Syntax. W3C Recommendation, 2014.
 \bibitem{owl2} W3C. OWL 2 Web Ontology Language Profiles (Second Edition). W3C Recommendation, 2012.
 \bibitem{sparql} W3C. SPARQL 1.1 Query Language. W3C Recommendation, 2013.
-\bibitem{reiter} R.~Reiter. On closed world data bases. In H.~Gallaire, J.~Minker (eds.), \emph{Logic and Data
-  Bases}, pp.~55--76. Plenum, 1978.
-\bibitem{software} Software: RDFLib (\url{https://rdflib.dev}), owlrl (\url{https://github.com/RDFLib/OWL-RL}),
-  Streamlit (\url{https://streamlit.io}), Wikidata Query Service (\url{https://query.wikidata.org}), pytest, Playwright.
+\bibitem{reiter} R.~Reiter. On closed world data bases. In \emph{Logic and Data Bases}, pp.~55--76. Plenum, 1978.
 \end{thebibliography}
 
-% ============================== APPENDICES ==============================
 \appendix
 \section{Use of AI tools}
-An AI assistant (Claude, by Anthropic) was used to generate the initial code, tests, the demonstration scripts and a
-first draft of this report. The group reviewed, ran and tested the code; all results reported here come from running
-it (Section~\ref{sec:results}). This is acknowledged as required by Section~5 of the project brief.
-
-\section{How to run the project}
-\begin{lstlisting}
-git clone https://github.com/waniyaa-11/llm-fact-checker.git
-cd llm-fact-checker
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run app.py                                      # web app
-python -m factchecker "Paris is the capital of France."   # command line
-python -m pytest                                          # unit tests
-python run_test_cases.py                                  # test suite (live Wikidata)
-python demo_krr.py                                        # KRR demonstration
-python evaluate.py data/shared_task_dev.jsonl --limit 300 # FEVER (see data/README.md)
-\end{lstlisting}
+An AI assistant (Claude, by Anthropic) helped generate the initial code, tests and a first draft of this report. The
+group reviewed, ran and tested the code, and all results come from running it (Section~\ref{sec:results}), as
+Section~5 of the project brief requires.
 
 \end{document}
