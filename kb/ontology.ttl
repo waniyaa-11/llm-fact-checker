@@ -157,5 +157,8 @@ fc:claimedValue   a owl:DatatypeProperty ; rdfs:domain fc:Claim ; rdfs:label "va
 fc:sourceSentence a owl:DatatypeProperty ; rdfs:domain fc:Claim ; rdfs:label "source sentence" .
 fc:firedRule      a owl:DatatypeProperty ; rdfs:domain fc:Claim ; rdfs:label "rule that fired" .
 fc:explanation    a owl:DatatypeProperty ; rdfs:domain fc:Claim ; rdfs:label "explanation" .
+fc:negated        a owl:DatatypeProperty ; rdfs:domain fc:Claim ; rdfs:range xsd:boolean ;
+    rdfs:label "claim is negated" ;
+    rdfs:comment "true for claims such as 'X was not born in Y' (rule R9)." .
 fc:fetched        a owl:AnnotationProperty ;
     rdfs:comment "Bookkeeping: (entity fc:fetched property) means that property was already downloaded from Wikidata for that entity." .

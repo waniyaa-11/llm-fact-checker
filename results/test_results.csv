@@ -19,3 +19,13 @@ T17,pronoun,Marie Curie was born in Warsaw. She died in 1934.,SUPPORTED,SUPPORTE
 T18,invalid,,NO CLAIMS,NO CLAIMS,,,PASS,
 T19,invalid,Einstein was the greatest genius who ever lived.,NO CLAIMS,NO CLAIMS,,,PASS,
 T20,invalid,asdf qwerty 12345,NO CLAIMS,NO CLAIMS,,,PASS,
+T21,negation,Albert Einstein was not born in Ulm.,CONTRADICTED,CONTRADICTED,R9,R1 R9,PASS,"NOT (Albert Einstein, birthPlace, Ulm) = CONTRADICTED"
+T22,negation,Albert Einstein did not die in 1965.,SUPPORTED,SUPPORTED,R9,R2 R9,PASS,"NOT (Albert Einstein, deathDate, 1965) = SUPPORTED"
+T23,date forms,Albert Einstein was born in the 1870s.,SUPPORTED,SUPPORTED,R8,R1 R8,PASS,"(Albert Einstein, birthDate, 1870s) = SUPPORTED"
+T24,date forms,"On 14 March 1879, Albert Einstein was born.",SUPPORTED,SUPPORTED,R1,R1,PASS,"(Albert Einstein, birthDate, 1879-03-14) = SUPPORTED"
+T25,date forms,Albert Einstein was born on March 14.,SUPPORTED,SUPPORTED,R8,R1 R8,PASS,"(Albert Einstein, birthDate, March 14) = SUPPORTED"
+T26,normal,Marie Curie died.,SUPPORTED,SUPPORTED,R1,R1,PASS,"(Marie Curie, deathDate, (some date)) = SUPPORTED"
+T27,normal,Albert S. Ruddy was born in 1930.,SUPPORTED,SUPPORTED,R8,R1 R8,PASS,"(Albert S. Ruddy, birthDate, 1930) = SUPPORTED"
+T28,wrong subject,Stomp the Yard stars an actress born in San Diego.,NO CLAIMS,NO CLAIMS,,,PASS,
+T29,normal,Australia's capital is Canberra.,SUPPORTED,SUPPORTED,R1,R1,PASS,"(Australia, capital, Canberra) = SUPPORTED"
+T30,contradiction,Ulm is located in France.,CONTRADICTED,CONTRADICTED,R2,R2,PASS,"(Ulm, locatedIn, France) = CONTRADICTED"

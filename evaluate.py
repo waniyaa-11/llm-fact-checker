@@ -81,7 +81,7 @@ def main() -> None:
 
     rows = load_fever(args.fever_file, args.limit, args.seed)
     checker = FactChecker()
-    gold, pred, no_claims = [], [], 0
+    gold, pred, n_triples, no_claims = [], [], [], 0
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -92,15 +92,24 @@ def main() -> None:
             no_claims += not results
             gold.append(item["label"])
             pred.append(p)
+            n_triples.append(len(results))
             writer.writerow([item["id"], item["claim"], item["label"], p,
                              "; ".join(f"{r.claim} = {r.verdict.label}" for r in results),
                              "; ".join(",".join(r.verdict.rules) for r in results)])
             print(f"{i}/{len(rows)}  gold={item['label']:<16} pred={p:<16} {item['claim']}")
     checker.kb.save()
-    print()
-    print(report(gold, pred))
-    print(f"\nNo triple extracted for {no_claims} of {len(rows)} claims (counted as NOT ENOUGH INFO).")
-    print(f"Per-claim predictions written to {args.out}")
+    extracted = [(g, p) for g, p, n in zip(gold, pred, n_triples) if n]
+    text = "\n".join([
+        f"FEVER shared_task_dev.jsonl, in-domain claims, random sample (seed {args.seed})", "",
+        "== All sampled claims ==", report(gold, pred), "",
+        f"No triple extracted for {no_claims} of {len(rows)} claims (counted as NOT ENOUGH INFO).", "",
+        "== Only claims where at least one triple was extracted ==",
+        report([g for g, _ in extracted], [p for _, p in extracted]),
+    ])
+    print("\n" + text)
+    report_path = args.out.with_name("fever_report.txt")
+    report_path.write_text(text + "\n", encoding="utf-8")
+    print(f"\nPer-claim predictions written to {args.out}; summary in {report_path}")
 
 
 if __name__ == "__main__":

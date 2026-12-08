@@ -42,6 +42,13 @@ class EntityLinker:
         key = (text.lower(), kind)
         if key in self._memo:
             return self._memo[key][:limit]
+        found = self._search(text, kind)
+        if not found and text.startswith("The "):
+            found = self._search(text[4:], kind)   # "The University of X" -> "University of X"
+        self._memo[key] = found
+        return found[:limit]
+
+    def _search(self, text: str, kind: str) -> list[Entity]:
         results = self.client.search(text)
         ids = [r["id"] for r in results]
         if kind in TYPE_TESTS and ids:
@@ -56,9 +63,7 @@ class EntityLinker:
             return text.lower() in names
 
         results.sort(key=lambda r: not exact(r))  # stable: keeps Wikidata's ranking otherwise
-        found = [Entity(r["id"], r.get("label", r["id"]), r.get("description", "")) for r in results]
-        self._memo[key] = found
-        return found[:limit]
+        return [Entity(r["id"], r.get("label", r["id"]), r.get("description", "")) for r in results]
 
     def link(self, text: str, kind: str) -> Entity | None:
         found = self.candidates(text, kind, limit=1)

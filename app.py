@@ -39,7 +39,8 @@ if st.button("Check facts", type="primary"):
             col.metric(label.capitalize(), sum(r.verdict.label == label for r in results))
         for r in results:
             colour = COLOURS[r.verdict.label]
-            title = (f":{colour}[**{r.verdict.label}**]  {r.claim.subject} - "
+            negated = "NOT " if r.claim.negated else ""
+            title = (f":{colour}[**{r.verdict.label}**]  {negated}{r.claim.subject} - "
                      f"{r.relation.label} - {r.claim.value}")
             with st.expander(title, expanded=r.verdict.label != SUPPORTED):
                 st.markdown(f"**Sentence:** {r.claim.sentence}")

@@ -1,8 +1,10 @@
-"""Dates with a precision (year only, year+month, or full day).
+"""Dates with a precision (century, decade, year, month or day).
 
 Wikidata stores every date with a precision code. Text written by an LLM also
-mixes precisions ("in 1879" vs "on 14 March 1879"). Rule R8 compares two dates
-at the coarser of their two precisions, so "1879" matches "1879-03-14".
+mixes precisions ("in 1879", "in the 1870s", "on 14 March 1879", "in July").
+Rule R8 compares two dates at the coarser of their two precisions, so "1879"
+matches 1879-03-14 and "the 1970s" matches 1978-05-02. A date without a year
+("born on February 5") is compared on month and day only.
 """
 from __future__ import annotations
 
@@ -17,21 +19,13 @@ MONTHS = ["january", "february", "march", "april", "may", "june", "july",
           "august", "september", "october", "november", "december"]
 MONTH_RE = "|".join(m.capitalize() for m in MONTHS)
 
-# A date as it appears in English text. Longest forms first.
-DATE_PATTERN = (
-    rf"(?:\d{{1,2}}\s+(?:{MONTH_RE})\s+\d{{4}}"        # 14 March 1879
-    rf"|(?:{MONTH_RE})\s+\d{{1,2}},?\s+\d{{4}}"        # March 14, 1879
-    rf"|(?:{MONTH_RE})\s+\d{{4}}"                      # March 1879
-    rf"|\b\d{{4}}\b)"                                  # 1879
-)
-
 
 @dataclass(frozen=True)
 class PartialDate:
-    year: int
+    year: int | None                 # None for "born on February 5"
     month: int | None = None
     day: int | None = None
-    precision: int = 0  # filled in automatically when left at 0
+    precision: int = 0               # filled in automatically when left at 0
 
     def __post_init__(self) -> None:
         if self.precision == 0:
@@ -44,6 +38,8 @@ class PartialDate:
             return PartialDate(self.year, self.month, self.day, DAY)
         if precision == MONTH:
             return PartialDate(self.year, self.month, None, MONTH)
+        if self.year is None:
+            return self
         if precision == YEAR:
             return PartialDate(self.year, None, None, YEAR)
         if precision == DECADE:
@@ -52,60 +48,95 @@ class PartialDate:
 
     def key(self) -> tuple[int, int, int]:
         """Sort key; only compare keys of dates with the same precision."""
-        return (self.year, self.month or 0, self.day or 0)
+        return (self.year or 0, self.month or 0, self.day or 0)
 
     def __str__(self) -> str:
+        if self.year is None:
+            month = MONTHS[self.month - 1].capitalize() if self.month else "?"
+            return f"{month} {self.day}" if self.day else month
+        era = " BC" if self.year < 0 else ""
+        year = abs(self.year)
         if self.precision >= DAY:
-            return f"{self.year:04d}-{self.month:02d}-{self.day:02d}"
+            return f"{year:04d}-{self.month:02d}-{self.day:02d}{era}"
         if self.precision == MONTH:
-            return f"{self.year:04d}-{self.month:02d}"
+            return f"{year:04d}-{self.month:02d}{era}"
         if self.precision == DECADE:
-            return f"{self.year}s"
+            return f"{year}s{era}"
         if self.precision <= CENTURY:
-            return f"{self.year}s (century)"
-        return str(self.year)
+            return f"{year // 100 + 1}th century{era}"
+        return f"{year}{era}"
 
 
-def coarser(a: PartialDate, b: PartialDate) -> int:
-    return min(a.precision, b.precision)
-
-
-def same_date(claimed: PartialDate, actual: PartialDate) -> tuple[bool, int]:
-    """Rule R8: compare at the coarser precision. Returns (equal, precision used)."""
-    p = coarser(claimed, actual)
+def compare_dates(claimed: PartialDate, actual: PartialDate) -> tuple[bool | None, int]:
+    """Rule R8. Returns (equal?, precision used); equal? is None when the two cannot be compared."""
+    if claimed.year is None or actual.year is None:
+        if claimed.year is None and actual.year is not None and actual.precision >= claimed.precision:
+            same = claimed.month == actual.month and (claimed.day is None or claimed.day == actual.day)
+            return same, claimed.precision
+        return None, min(claimed.precision, actual.precision)
+    p = min(claimed.precision, actual.precision)
     return claimed.truncate(p) == actual.truncate(p), p
 
 
 def is_before(a: PartialDate, b: PartialDate) -> bool:
     """True only when `a` is certainly earlier than `b` at their shared precision."""
-    p = coarser(a, b)
+    if a.year is None or b.year is None:
+        return False
+    p = min(a.precision, b.precision)
     return a.truncate(p).key() < b.truncate(p).key()
 
 
-_DMY = re.compile(rf"^(\d{{1,2}})\s+({MONTH_RE})\s+(\d{{4}})$", re.I)
-_MDY = re.compile(rf"^({MONTH_RE})\s+(\d{{1,2}}),?\s+(\d{{4}})$", re.I)
-_MY = re.compile(rf"^({MONTH_RE})\s+(\d{{4}})$", re.I)
-_Y = re.compile(r"^(\d{4})$")
-
-
+# ------------------------------------------------------------ reading text
 def _month(name: str) -> int:
     return MONTHS.index(name.lower()) + 1
 
 
-def parse_text_date(text: str) -> PartialDate | None:
-    """Parse a date written in English, e.g. '14 March 1879', 'March 1879', '1879'."""
-    s = text.strip()
-    if m := _DMY.match(s):
-        return PartialDate(int(m[3]), _month(m[2]), int(m[1]))
-    if m := _MDY.match(s):
-        return PartialDate(int(m[3]), _month(m[1]), int(m[2]))
-    if m := _MY.match(s):
-        return PartialDate(int(m[2]), _month(m[1]))
-    if m := _Y.match(s):
-        return PartialDate(int(m[1]))
+_ORD = r"(?:st|nd|rd|th)?"
+# (pattern, builder) pairs, most specific first; find_date uses the first that matches.
+_FORMS = [
+    (rf"\b(\d{{1,2}}){_ORD}\s+(?:of\s+)?({MONTH_RE}),?\s+(\d{{3,4}})\b",          # 14 March 1879
+     lambda m: PartialDate(int(m[3]), _month(m[2]), int(m[1]))),
+    (rf"\b({MONTH_RE})\s+(\d{{1,2}}){_ORD},?\s+(\d{{3,4}})\b",                    # March 14(th), 1879
+     lambda m: PartialDate(int(m[3]), _month(m[1]), int(m[2]))),
+    (rf"\b({MONTH_RE}),?\s+(?:of\s+)?(\d{{4}})\b",                               # March 1879
+     lambda m: PartialDate(int(m[2]), _month(m[1]))),
+    (r"\b(\d{1,4})\s*(?:BC|BCE|B\.C\.)",                                         # 44 BC
+     lambda m: PartialDate(-int(m[1]))),
+    (r"\b(\d{1,2})(?:st|nd|rd|th)\s+century\b",                                  # 20th century
+     lambda m: PartialDate((int(m[1]) - 1) * 100, precision=CENTURY)),
+    (r"\b(\d{3}0)['’]?s\b",                                                      # 1970s, 1970's
+     lambda m: PartialDate(int(m[1]), precision=DECADE)),
+    (r"\b(\d{4})\b",                                                             # 1879
+     lambda m: PartialDate(int(m[1]))),
+    (r"\b(?:in|year)\s+(\d{3})\b",                                               # in 632
+     lambda m: PartialDate(int(m[1]))),
+    (rf"\b({MONTH_RE})\s+(\d{{1,2}}){_ORD}\b",                                    # February 5
+     lambda m: PartialDate(None, _month(m[1]), int(m[2]))),
+    (rf"\b(\d{{1,2}}){_ORD}\s+(?:of\s+)?({MONTH_RE})\b",                          # 5 February
+     lambda m: PartialDate(None, _month(m[2]), int(m[1]))),
+    (rf"\b(?:in|of|during)\s+(?:the\s+month\s+of\s+)?({MONTH_RE})\b",            # in July
+     lambda m: PartialDate(None, _month(m[1]))),
+]
+_FORMS = [(re.compile(p), build) for p, build in _FORMS]
+
+
+def find_date(text: str) -> tuple[str, PartialDate] | None:
+    """The first date mentioned in `text`, as (text as written, parsed date)."""
+    for pattern, build in _FORMS:
+        if m := pattern.search(text):
+            try:
+                return m.group(0).strip(), build(m)
+            except (ValueError, IndexError):
+                continue
     return None
 
 
+def parse_text_date(text: str) -> PartialDate | None:
+    found = find_date(text)
+    return found[1] if found else None
+
+
+# --------------------------------------------------------- Wikidata / RDF
 _WD_TIME = re.compile(r"^([+-]?\d+)-(\d\d)-(\d\d)")
 
 

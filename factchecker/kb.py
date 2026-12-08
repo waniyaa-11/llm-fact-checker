@@ -12,6 +12,7 @@ from facts.ttl when it can and fetches from Wikidata only when it must.
 from __future__ import annotations
 
 import hashlib
+import logging
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -21,6 +22,10 @@ from rdflib.collection import Collection
 from .dates import PartialDate, from_rdf, parse_wikidata_date, to_rdf
 from .linker import Entity
 from .wikidata import WikidataClient, qid_of
+
+# rdflib warns when a BC date such as "-0062-09-21"^^xsd:date has no Python date value;
+# we only use the lexical form, so the warning is noise.
+logging.getLogger("rdflib.term").setLevel(logging.ERROR)
 
 FC = Namespace("http://example.org/factchecker#")
 WD = Namespace("http://www.wikidata.org/entity/")
@@ -241,6 +246,8 @@ class KnowledgeBase:
         add((node, FC.sourceSentence, Literal(claim.sentence)))
         add((node, FC.verdict, FC[verdict.label.capitalize()]))
         add((node, FC.explanation, Literal(verdict.explanation)))
+        if claim.negated:
+            add((node, FC.negated, Literal(True)))
         for rule in verdict.rules:
             add((node, FC.firedRule, Literal(rule)))
         if subject is not None:

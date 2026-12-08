@@ -1,0 +1,33 @@
+FEVER shared_task_dev.jsonl, in-domain claims, random sample (seed 42)
+
+== All sampled claims ==
+Claims evaluated: 300
+Accuracy: 0.547
+
+label             precision  recall      F1  support
+SUPPORTS              0.741   0.465   0.571       86
+REFUTES               0.816   0.514   0.631      138
+NOT ENOUGH INFO       0.333   0.697   0.451       76
+
+Confusion matrix (rows = gold, columns = predicted):
+                   SUPPORTS   REFUTES  NOT ENOU
+SUPPORTS                 40         4        42
+REFUTES                   3        71        64
+NOT ENOUGH INFO          11        12        53
+
+No triple extracted for 137 of 300 claims (counted as NOT ENOUGH INFO).
+
+== Only claims where at least one triple was extracted ==
+Claims evaluated: 163
+Accuracy: 0.712
+
+label             precision  recall      F1  support
+SUPPORTS              0.741   0.870   0.800       46
+REFUTES               0.816   0.798   0.807       89
+NOT ENOUGH INFO       0.227   0.179   0.200       28
+
+Confusion matrix (rows = gold, columns = predicted):
+                   SUPPORTS   REFUTES  NOT ENOU
+SUPPORTS                 40         4         2
+REFUTES                   3        71        15
+NOT ENOUGH INFO          11        12         5
